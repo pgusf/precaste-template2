@@ -94,7 +94,7 @@ function FrontCover({ onOpenBook }) {
       tabIndex={0}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onOpenBook()}
       aria-label="Open Precast Engineers 2026 Product Catalog"
-      className="group relative w-full h-full min-h-[33.75rem] sm:min-h-[38.75rem] bg-[#013366] text-white flex flex-col justify-between p-6 sm:p-9 cursor-pointer select-none overflow-hidden pe-book-cover-shadow pe-corner-peel-right border-l-[1rem] border-l-[#C90B17]"
+      className="group relative w-full h-full min-h-[26.5rem] sm:min-h-[27.5rem] bg-[#013366] text-white flex flex-col justify-between p-5 sm:p-6 cursor-pointer select-none overflow-hidden pe-book-cover-shadow pe-corner-peel-right border-l-[1rem] border-l-[#C90B17]"
     >
       {/* Subtle architectural CAD grid on hardcover */}
       <div
@@ -109,11 +109,11 @@ function FrontCover({ onOpenBook }) {
       <div className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-[#001833]/50 to-transparent" />
 
       {/* Top cover header */}
-      <div className="relative z-10 flex items-start justify-between gap-4 border-b border-white/25 pb-5">
+      <div className="relative z-10 flex items-start justify-between gap-4 border-b border-white/25 pb-3">
         <img
           src="/images/logo-light.png"
           alt="Precast Engineers"
-          className="h-10 sm:h-12 w-auto object-contain"
+          className="h-9 sm:h-10 w-auto object-contain"
         />
         <span className="px-2.5 py-1 bg-[#C90B17] text-white font-mono text-[0.625rem] font-bold uppercase tracking-[0.2em] shrink-0">
           2026 ED.
@@ -121,25 +121,25 @@ function FrontCover({ onOpenBook }) {
       </div>
 
       {/* Title & Hero render plate */}
-      <div className="relative z-10 my-6 flex-1 flex flex-col justify-center">
+      <div className="relative z-10 my-3 flex-1 flex flex-col justify-center">
         <div className="font-mono text-[0.625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.28em] text-[#C90B17] bg-white px-2.5 py-1 w-fit">
           Master Product &amp; Engineering Catalog
         </div>
-        <h3 className="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight leading-[0.95] mt-4">
+        <h3 className="font-display text-2xl sm:text-4xl font-bold uppercase tracking-tight leading-[0.95] mt-2.5">
           Precast Concrete
           <br />
           <span className="text-white/85">Systems Manual</span>
         </h3>
-        <p className="font-mono text-[0.6875rem] sm:text-xs text-white/75 uppercase tracking-wider mt-3">
+        <p className="font-mono text-[0.6875rem] sm:text-xs text-white/75 uppercase tracking-wider mt-2">
           Catch Basins · Manholes · Septic · Trenches · Vaults
         </p>
 
-        <div className="mt-6 bg-white p-4 sm:p-5 border-2 border-white flex items-center justify-between gap-4 shadow-[0.5rem_0.5rem_0_rgba(201,11,23,0.9)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-          <div className="space-y-1.5 text-[#013366]">
+        <div className="mt-4 bg-white p-3.5 sm:p-4 border-2 border-white flex items-center justify-between gap-4 shadow-[0.5rem_0.5rem_0_rgba(201,11,23,0.9)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+          <div className="space-y-1 text-[#013366]">
             <div className="font-mono text-[0.625rem] font-bold uppercase tracking-widest text-[#C90B17]">
               34 Pages · 24 Models
             </div>
-            <div className="font-display text-lg font-bold uppercase leading-tight">
+            <div className="font-display text-base font-bold uppercase leading-tight">
               Specs &amp; CAD Drawing Sheets
             </div>
             <div className="font-mono text-[0.625rem] text-[#013366]/70 uppercase">
@@ -149,13 +149,13 @@ function FrontCover({ onOpenBook }) {
           <img
             src="/images/products/multi-riser-manhole-stack.jpg"
             alt="Precast Manhole Stack"
-            className="w-24 h-24 sm:w-32 sm:h-32 object-contain pe-render-clean shrink-0"
+            className="w-20 h-20 sm:w-24 sm:h-24 object-contain pe-render-clean shrink-0"
           />
         </div>
       </div>
 
       {/* Bottom cover bar */}
-      <div className="relative z-10 flex items-center justify-between gap-3 pt-4 border-t border-white/25">
+      <div className="relative z-10 flex items-center justify-between gap-3 pt-3 border-t border-white/25">
         <span className="font-mono text-[0.625rem] uppercase tracking-[0.2em] text-white/70">
           ASTM · AASHTO · ACI · CSA
         </span>
@@ -170,8 +170,8 @@ function FrontCover({ onOpenBook }) {
 
 function BackCover({ onOpenQuote, onJumpToPage }) {
   return (
-    <div className="relative w-full h-full min-h-[33.75rem] sm:min-h-[38.75rem] bg-[#002247] text-white flex flex-col justify-between p-6 sm:p-9 overflow-hidden pe-book-cover-shadow pe-corner-peel-left border-r-[1rem] border-r-[#C90B17]">
-      <div className="relative z-10 flex items-center justify-between border-b border-white/20 pb-4">
+    <div className="relative w-full h-full min-h-[26.5rem] sm:min-h-[27.5rem] bg-[#002247] text-white flex flex-col justify-between p-5 sm:p-6 overflow-hidden pe-book-cover-shadow pe-corner-peel-left border-r-[1rem] border-r-[#C90B17]">
+      <div className="relative z-10 flex items-center justify-between border-b border-white/20 pb-3">
         <span className="font-mono text-[0.625rem] font-bold uppercase tracking-[0.25em] text-[#C90B17]">
           Back Cover · Engineering Desk
         </span>
@@ -187,17 +187,17 @@ function BackCover({ onOpenQuote, onJumpToPage }) {
         </button>
       </div>
 
-      <div className="relative z-10 my-auto space-y-6 py-6">
+      <div className="relative z-10 my-auto space-y-4 py-3">
         <img
           src="/images/logo-light.png"
           alt="Precast Engineers"
-          className="h-12 sm:h-14 w-auto object-contain"
+          className="h-10 sm:h-11 w-auto object-contain"
         />
-        <p className="text-sm text-white/80 leading-relaxed max-w-sm">
+        <p className="text-xs sm:text-sm text-white/80 leading-snug max-w-sm">
           Dedicated to empowering precast concrete producers across the United States and Canada with PE-stamped engineering, production shop drawings, and modular foundry systems.
         </p>
 
-        <div className="space-y-2.5 font-mono text-xs border-t border-white/15 pt-5">
+        <div className="space-y-1.5 font-mono text-xs border-t border-white/15 pt-3">
           <div className="flex items-center gap-3">
             <Mail className="w-4 h-4 text-[#C90B17] shrink-0" />
             <span>{COMPANY.email}</span>
@@ -218,14 +218,14 @@ function BackCover({ onOpenQuote, onJumpToPage }) {
             e.stopPropagation();
             onOpenQuote(null);
           }}
-          className="h-11 px-6 bg-[#C90B17] hover:bg-white text-white hover:text-[#013366] font-mono text-xs font-bold uppercase tracking-[0.16em] inline-flex items-center gap-2 transition-colors cursor-pointer"
+          className="h-10 px-5 bg-[#C90B17] hover:bg-white text-white hover:text-[#013366] font-mono text-xs font-bold uppercase tracking-[0.16em] inline-flex items-center gap-2 transition-colors cursor-pointer"
         >
           Request Custom Quotation
           <ArrowUpRight className="w-4 h-4" />
         </button>
       </div>
 
-      <div className="relative z-10 pt-4 border-t border-white/20 flex items-center justify-between font-mono text-[0.625rem] text-white/60 uppercase">
+      <div className="relative z-10 pt-3 border-t border-white/20 flex items-center justify-between font-mono text-[0.625rem] text-white/60 uppercase">
         <span>© 2026 Precast Engineers™</span>
         <span>Click Left To Turn Back</span>
       </div>
@@ -235,21 +235,21 @@ function BackCover({ onOpenQuote, onJumpToPage }) {
 
 function CharterPage() {
   return (
-    <div className="w-full h-full min-h-[33.75rem] sm:min-h-[38.75rem] bg-[#F0F4F8] text-[#013366] flex flex-col justify-between p-6 sm:p-8 border border-[#013366]/15">
+    <div className="w-full h-full min-h-[26.5rem] sm:min-h-[27.5rem] bg-[#F0F4F8] text-[#013366] flex flex-col justify-between p-5 sm:p-6 border border-[#013366]/15">
       <div>
-        <div className="flex items-center justify-between pb-3 border-b-2 border-[#013366] font-mono text-[0.625rem] uppercase tracking-[0.2em]">
+        <div className="flex items-center justify-between pb-2.5 border-b-2 border-[#013366] font-mono text-[0.625rem] uppercase tracking-[0.2em]">
           <span className="font-bold text-[#C90B17]">Inside Cover · Notice</span>
           <span>PE-2026 · REV 04</span>
         </div>
 
-        <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight mt-5 leading-tight">
+        <h3 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight mt-3 leading-tight">
           Empowering Precasters With One-Desk Engineering
         </h3>
-        <p className="text-xs sm:text-sm text-[#013366]/80 leading-relaxed mt-3">
+        <p className="text-xs text-[#013366]/80 leading-snug mt-2">
           This 2026 technical catalog documents our 24 core precast concrete assemblies across five infrastructure product lines. All drawings and calculations are issued custom to project site loads, state DOT rules, and soil conditions — no static pricing is listed.
         </p>
 
-        <div className="mt-6 space-y-2">
+        <div className="mt-3.5 space-y-1.5">
           {[
             ['Design Standards', 'ASTM C478 · C857 · C858 · C913 · C1227 · C1433'],
             ['Highway Loadings', 'AASHTO LRFD HL-93 · HS-20 · H-10'],
@@ -259,21 +259,21 @@ function CharterPage() {
           ].map(([k, v]) => (
             <div
               key={k}
-              className="bg-white border border-[#013366]/15 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 font-mono text-[0.6875rem]"
+              className="bg-white border border-[#013366]/15 px-3 py-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 font-mono text-[0.625rem]"
             >
-              <span className="text-[#013366]/65 uppercase text-[0.625rem]">{k}</span>
+              <span className="text-[#013366]/65 uppercase text-[0.5625rem]">{k}</span>
               <span className="font-bold text-[#013366] sm:text-right">{v}</span>
             </div>
           ))}
         </div>
 
-        <div className="mt-5 p-3 bg-[#013366] text-white font-mono text-[0.625rem] flex items-center justify-between gap-2">
+        <div className="mt-3 p-2.5 bg-[#013366] text-white font-mono text-[0.625rem] flex items-center justify-between gap-2">
           <span className="uppercase tracking-wider">Tip: Click any page to turn it</span>
           <span className="text-[#C90B17] font-bold">← PREV | NEXT →</span>
         </div>
       </div>
 
-      <div className="pt-4 border-t border-[#013366]/20 flex items-center justify-between font-mono text-[0.625rem] uppercase text-[#013366]/65">
+      <div className="pt-2.5 border-t border-[#013366]/20 flex items-center justify-between font-mono text-[0.625rem] uppercase text-[#013366]/65">
         <span>Precast Engineers™ Manual</span>
         <span className="font-bold text-[#013366]">Page 02</span>
       </div>
@@ -283,21 +283,21 @@ function CharterPage() {
 
 function TocPage({ page, onJumpToPage }) {
   return (
-    <div className="w-full h-full min-h-[33.75rem] sm:min-h-[38.75rem] bg-white text-[#013366] flex flex-col justify-between p-6 sm:p-8 border border-[#013366]/15">
+    <div className="w-full h-full min-h-[26.5rem] sm:min-h-[27.5rem] bg-white text-[#013366] flex flex-col justify-between p-5 sm:p-6 border border-[#013366]/15">
       <div>
-        <div className="flex items-center justify-between pb-3 border-b-2 border-[#013366] font-mono text-[0.625rem] uppercase tracking-[0.2em]">
+        <div className="flex items-center justify-between pb-2.5 border-b-2 border-[#013366] font-mono text-[0.625rem] uppercase tracking-[0.2em]">
           <span className="font-bold text-[#C90B17]">Catalog Index</span>
           <span>Contents</span>
         </div>
 
-        <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight mt-4">
+        <h3 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight mt-2.5">
           Table of <span className="text-[#C90B17]">Contents</span>
         </h3>
-        <p className="text-xs text-[#013366]/70 mt-1">
+        <p className="text-[0.6875rem] text-[#013366]/70 mt-0.5">
           Select any line to jump straight there — or click the page corner to flip ahead.
         </p>
 
-        <div className="mt-5 border border-[#013366]/20 divide-y divide-[#013366]/15">
+        <div className="mt-3 border border-[#013366]/20 divide-y divide-[#013366]/15">
           {page.entries.map((ent) => (
             <button
               key={ent.id}
@@ -306,26 +306,26 @@ function TocPage({ page, onJumpToPage }) {
                 e.stopPropagation();
                 onJumpToPage(ent.startPage);
               }}
-              className="group w-full px-3.5 py-3.5 flex items-center justify-between gap-3 text-left bg-white hover:bg-[#013366] hover:text-white transition-colors cursor-pointer"
+              className="group w-full px-3 py-2 flex items-center justify-between gap-3 text-left bg-white hover:bg-[#013366] hover:text-white transition-colors cursor-pointer"
             >
-              <div className="flex items-center gap-3 min-w-0">
-                <span className="px-2 py-1 bg-[#C90B17] text-white font-mono text-xs font-bold shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="px-1.5 py-0.5 bg-[#C90B17] text-white font-mono text-[0.6875rem] font-bold shrink-0">
                   {ent.num}
                 </span>
                 <div className="min-w-0">
-                  <div className="font-display text-sm sm:text-base font-bold uppercase truncate">
+                  <div className="font-display text-xs sm:text-sm font-bold uppercase truncate">
                     {ent.title}
                   </div>
-                  <div className="font-mono text-[0.625rem] text-[#013366]/65 group-hover:text-white/75 truncate">
+                  <div className="font-mono text-[0.5625rem] text-[#013366]/65 group-hover:text-white/75 truncate">
                     {ent.standard} · {ent.count} sheets
                   </div>
                 </div>
               </div>
-              <div className="font-mono text-xs font-bold shrink-0 flex items-center gap-2">
+              <div className="font-mono text-[0.6875rem] font-bold shrink-0 flex items-center gap-1.5">
                 <span className="text-[#013366]/55 group-hover:text-white/70">
                   p.{ent.startPage}–{ent.endPage}
                 </span>
-                <ChevronRight className="w-4 h-4 text-[#C90B17] group-hover:text-white" />
+                <ChevronRight className="w-3.5 h-3.5 text-[#C90B17] group-hover:text-white" />
               </div>
             </button>
           ))}
@@ -336,17 +336,17 @@ function TocPage({ page, onJumpToPage }) {
               e.stopPropagation();
               onJumpToPage(33);
             }}
-            className="group w-full px-3.5 py-3 flex items-center justify-between gap-3 text-left bg-[#F0F4F8] hover:bg-[#C90B17] hover:text-white transition-colors cursor-pointer"
+            className="group w-full px-3 py-2 flex items-center justify-between gap-3 text-left bg-[#F0F4F8] hover:bg-[#C90B17] hover:text-white transition-colors cursor-pointer"
           >
-            <div className="font-display text-xs sm:text-sm font-bold uppercase">
+            <div className="font-display text-xs font-bold uppercase">
               Engineering &amp; Quotation Request Guide
             </div>
-            <span className="font-mono text-xs font-bold">p.33</span>
+            <span className="font-mono text-[0.6875rem] font-bold">p.33</span>
           </button>
         </div>
       </div>
 
-      <div className="pt-4 border-t border-[#013366]/20 flex items-center justify-between font-mono text-[0.625rem] uppercase text-[#013366]/65">
+      <div className="pt-2.5 border-t border-[#013366]/20 flex items-center justify-between font-mono text-[0.625rem] uppercase text-[#013366]/65">
         <span>2026 Master Catalog</span>
         <span className="font-bold text-[#013366]">Page 03</span>
       </div>
@@ -357,29 +357,29 @@ function TocPage({ page, onJumpToPage }) {
 function SectionCoverPage({ page }) {
   const { section, unitCount, pageNo } = page;
   return (
-    <div className="relative w-full h-full min-h-[33.75rem] sm:min-h-[38.75rem] bg-[#013366] text-white flex flex-col justify-between p-6 sm:p-8 overflow-hidden border border-[#013366]">
+    <div className="relative w-full h-full min-h-[26.5rem] sm:min-h-[27.5rem] bg-[#013366] text-white flex flex-col justify-between p-5 sm:p-6 overflow-hidden border border-[#013366]">
       <div className="pointer-events-none absolute top-0 left-0 right-0 h-2 bg-[#C90B17]" />
-      <div className="pointer-events-none absolute -right-6 -bottom-10 font-display text-[9.375rem] sm:text-[11.25rem] font-bold leading-none text-white/[0.06] select-none">
+      <div className="pointer-events-none absolute -right-4 -bottom-6 font-display text-[7.5rem] sm:text-[9rem] font-bold leading-none text-white/[0.06] select-none">
         {section.num}
       </div>
 
-      <div className="relative z-10 flex items-center justify-between pb-3 border-b border-white/25 font-mono text-[0.625rem] uppercase tracking-[0.2em]">
+      <div className="relative z-10 flex items-center justify-between pb-2.5 border-b border-white/25 font-mono text-[0.625rem] uppercase tracking-[0.2em]">
         <span className="font-bold text-[#C90B17] bg-white px-2 py-0.5">Section {section.num}</span>
         <span>{unitCount} Product Sheets</span>
       </div>
 
-      <div className="relative z-10 my-5 flex-1 flex flex-col justify-center">
+      <div className="relative z-10 my-3 flex-1 flex flex-col justify-center">
         <div className="font-mono text-[0.625rem] uppercase tracking-[0.22em] text-white/75">
           {section.standard}
         </div>
-        <h3 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight leading-none mt-2">
+        <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight leading-none mt-1.5">
           {section.title}
         </h3>
-        <p className="text-xs sm:text-sm text-white/80 leading-relaxed mt-3 max-w-md">
+        <p className="text-xs text-white/80 leading-snug mt-2 max-w-md line-clamp-2">
           {section.description}
         </p>
 
-        <div className="mt-5 bg-white p-4 flex items-center justify-center aspect-[16/10] border-l-4 border-l-[#C90B17]">
+        <div className="mt-3 bg-white p-2.5 flex items-center justify-center aspect-[16/8] max-h-[11rem] border-l-4 border-l-[#C90B17]">
           <img
             src={section.heroImage}
             alt={section.title}
@@ -387,7 +387,7 @@ function SectionCoverPage({ page }) {
           />
         </div>
 
-        <div className="grid grid-cols-3 gap-2 mt-4">
+        <div className="grid grid-cols-3 gap-1.5 mt-3">
           {section.highlights.map((h) => (
             <div
               key={h}
@@ -411,21 +411,21 @@ function SectionCoverPage({ page }) {
 function ProductDrawingSheet({ page, onOpenQuote, onViewProduct }) {
   const { product, dwgNo, sectionNum, sectionTitle, pageNo } = page;
   return (
-    <div className="w-full h-full min-h-[33.75rem] sm:min-h-[38.75rem] bg-white text-[#013366] flex flex-col justify-between p-4 sm:p-5 border border-[#013366]/20">
+    <div className="w-full h-full min-h-[26.5rem] sm:min-h-[27.5rem] bg-white text-[#013366] flex flex-col justify-between p-3 sm:p-4 border border-[#013366]/20">
       {/* Outer CAD drawing frame border */}
-      <div className="flex-1 flex flex-col justify-between border-2 border-[#013366]/80 p-3.5 sm:p-4 relative">
+      <div className="flex-1 flex flex-col justify-between border-2 border-[#013366]/80 p-3 relative">
         {/* Blueprint micro corner ticks */}
         <span className="pointer-events-none absolute -top-1 -left-1 w-2.5 h-2.5 bg-[#C90B17]" />
         <span className="pointer-events-none absolute -bottom-1 -right-1 w-2.5 h-2.5 bg-[#013366]" />
 
         {/* Running title header */}
         <div>
-          <div className="flex items-start justify-between gap-2 pb-2.5 border-b-2 border-[#013366]">
+          <div className="flex items-start justify-between gap-2 pb-2 border-b-2 border-[#013366]">
             <div className="min-w-0">
               <div className="font-mono text-[0.5625rem] font-bold uppercase tracking-[0.2em] text-[#C90B17]">
                 SEC {sectionNum} · {sectionTitle}
               </div>
-              <h4 className="font-display text-lg sm:text-xl font-bold uppercase leading-tight mt-0.5 truncate">
+              <h4 className="font-display text-base sm:text-lg font-bold uppercase leading-tight mt-0.5 truncate">
                 {product.name}
               </h4>
             </div>
@@ -438,7 +438,7 @@ function ProductDrawingSheet({ page, onOpenQuote, onViewProduct }) {
           </div>
 
           {/* Drawing viewport with crisp CAD callouts */}
-          <div className="relative my-3 bg-white border border-dashed border-[#013366]/25 p-3 aspect-[16/10] flex items-center justify-center">
+          <div className="relative my-2 bg-white border border-dashed border-[#013366]/25 p-2 aspect-[16/8] max-h-[10.5rem] w-full flex items-center justify-center">
             <span className="absolute top-1.5 left-2 px-1.5 py-0.5 bg-[#C90B17] text-white font-mono text-[0.5625rem] font-bold uppercase">
               {product.loadRating}
             </span>
@@ -529,34 +529,34 @@ function ProductDrawingSheet({ page, onOpenQuote, onViewProduct }) {
 
 function QuoteGuidePage({ pageNo, onOpenQuote }) {
   return (
-    <div className="w-full h-full min-h-[33.75rem] sm:min-h-[38.75rem] bg-[#F0F4F8] text-[#013366] flex flex-col justify-between p-6 sm:p-8 border border-[#013366]/15">
+    <div className="w-full h-full min-h-[26.5rem] sm:min-h-[27.5rem] bg-[#F0F4F8] text-[#013366] flex flex-col justify-between p-5 sm:p-6 border border-[#013366]/15">
       <div>
-        <div className="flex items-center justify-between pb-3 border-b-2 border-[#013366] font-mono text-[0.625rem] uppercase tracking-[0.2em]">
+        <div className="flex items-center justify-between pb-2.5 border-b-2 border-[#013366] font-mono text-[0.625rem] uppercase tracking-[0.2em]">
           <span className="font-bold text-[#C90B17]">Ordering &amp; Submittals</span>
           <span>RFQ Guide</span>
         </div>
 
-        <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase leading-tight mt-5">
+        <h3 className="font-display text-xl sm:text-2xl font-bold uppercase leading-tight mt-3">
           Request Stamped Drawings &amp; Custom Quotes
         </h3>
-        <p className="text-xs sm:text-sm text-[#013366]/80 mt-2 leading-relaxed">
+        <p className="text-xs text-[#013366]/80 mt-1.5 leading-snug">
           We quote each precast package directly against your project plans, soil report, pipe inverts, and DOT specification — no guesswork pricing.
         </p>
 
-        <div className="mt-5 space-y-2.5">
+        <div className="mt-3 space-y-1.5">
           {[
             ['01', 'Select Model Code', 'Reference any sheet code (e.g., CB-HD24, MH-EC48, ST-1500-2B) from this catalog.'],
             ['02', 'Share Project Scope', 'Include state DOT jurisdiction, quantity, burial depth, and pipe stub sizes.'],
             ['03', 'Receive Proposal', 'Written quotation & engineering schedule delivered within 24 business hours.'],
             ['04', 'PE-Stamped Release', 'Final DWG, PDF shop sheets, rebar schedules, and stamped calcs ready for pour.'],
           ].map(([n, t, d]) => (
-            <div key={n} className="bg-white border border-[#013366]/15 p-3 flex items-start gap-3">
-              <span className="w-7 h-7 bg-[#013366] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">
+            <div key={n} className="bg-white border border-[#013366]/15 p-2 flex items-start gap-2.5">
+              <span className="w-6 h-6 bg-[#013366] text-white font-mono text-[0.6875rem] font-bold flex items-center justify-center shrink-0">
                 {n}
               </span>
               <div>
-                <div className="font-display text-sm font-bold uppercase">{t}</div>
-                <div className="text-[0.6875rem] text-[#013366]/75 leading-snug mt-0.5">{d}</div>
+                <div className="font-display text-xs font-bold uppercase">{t}</div>
+                <div className="text-[0.625rem] text-[#013366]/75 leading-snug mt-0.5">{d}</div>
               </div>
             </div>
           ))}
@@ -568,7 +568,7 @@ function QuoteGuidePage({ pageNo, onOpenQuote }) {
             e.stopPropagation();
             onOpenQuote(null);
           }}
-          className="mt-5 w-full h-11 bg-[#C90B17] hover:bg-[#013366] text-white font-mono text-xs font-bold uppercase tracking-[0.16em] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+          className="mt-3 w-full h-9 bg-[#C90B17] hover:bg-[#013366] text-white font-mono text-xs font-bold uppercase tracking-[0.16em] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
         >
           <ShieldCheck className="w-4 h-4" />
           Open Quotation Form
@@ -837,21 +837,21 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
       id="flipbook"
       ref={containerRef}
       className={`w-full pe-grid-dark text-white border-b-4 border-[#C90B17] scroll-mt-24 ${
-        isFullscreen ? 'fixed inset-0 z-[200] overflow-y-auto py-6' : 'py-16 sm:py-20 md:py-24'
+        isFullscreen ? 'fixed inset-0 z-[200] overflow-y-auto py-3' : 'py-6 sm:py-8 md:py-9'
       }`}
     >
       <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8">
         {/* Heading + Quick Actions */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-6 border-b border-white/20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-3 border-b border-white/20">
           <div>
             <div className="inline-flex items-center gap-2 font-mono text-[0.6875rem] font-bold uppercase tracking-[0.22em] text-[#C90B17]">
               <BookOpen className="w-4 h-4" />
               Interactive 3D Master Product Catalog
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tight leading-none mt-2">
+            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight leading-none mt-1">
               Precast Catalog <span className="bg-[#C90B17] px-2 inline-block">Flipbook</span>
             </h2>
-            <p className="text-sm text-white/80 mt-2.5 max-w-2xl">
+            <p className="text-xs sm:text-sm text-white/80 mt-1 max-w-2xl">
               Click directly on the <strong className="text-white">right page</strong> to turn forward, the <strong className="text-white">left page</strong> to turn back, or swipe and scrub through all 34 CAD drawing pages.
             </p>
           </div>
@@ -877,7 +877,7 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
         </div>
 
         {/* Binder Section Bookmark Tabs */}
-        <div className="mt-5 flex flex-wrap gap-1.5">
+        <div className="mt-3 flex flex-wrap gap-1.5">
           {[
             { id: 'cover', label: 'Cover', page: 1 },
             { id: 'index', label: 'Index', page: 3 },
@@ -894,7 +894,7 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
                 key={tab.id}
                 type="button"
                 onClick={() => jumpToPage(tab.page)}
-                className={`px-3 py-2 font-mono text-[0.625rem] font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
+                className={`px-2.5 py-1.5 font-mono text-[0.625rem] font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
                   active
                     ? 'bg-white text-[#013366] border-white border-b-[0.1875rem] border-b-[#C90B17]'
                     : 'bg-[#002247] text-white/75 border-white/20 hover:border-[#C90B17] hover:text-white'
@@ -910,7 +910,7 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
         <div
           onPointerDown={onPointerDown}
           onPointerUp={onPointerUp}
-          className="relative mt-5 bg-[#001833] border-2 border-white/25 px-3 sm:px-8 md:px-14 py-8 sm:py-11 overflow-hidden"
+          className="relative mt-3 bg-[#001833] border-2 border-white/25 px-3 sm:px-8 md:px-12 py-4 sm:py-5 overflow-hidden"
         >
           {/* Floating Left Edge Arrow */}
           <button
@@ -943,7 +943,7 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
           </button>
 
           {/* Top subtle interaction hint pill */}
-          <div className="mb-4 flex items-center justify-between font-mono text-[0.625rem] uppercase tracking-[0.18em] text-white/60">
+          <div className="mb-2 flex items-center justify-between font-mono text-[0.625rem] uppercase tracking-[0.18em] text-white/60">
             <span>{canPrev ? '← Click Left Page: Prev' : 'Start of Catalog'}</span>
             <span className="hidden md:inline text-white/80 font-bold">
               {isSoloPage ? (currentPageNo === 1 ? 'Front Hardcover' : 'Back Hardcover') : `Spread: Pages ${activeIndices[0] + 1}–${activeIndices[1] + 1}`}
@@ -1064,7 +1064,7 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
           </div>
 
           {/* Interactive Page Scrubber Slider */}
-          <div className="mt-7 flex items-center gap-3">
+          <div className="mt-3 flex items-center gap-3">
             <span className="font-mono text-[0.625rem] font-bold text-white/65 shrink-0">01</span>
             <input
               type="range"
@@ -1082,7 +1082,7 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
         </div>
 
         {/* BOTTOM INDUSTRIAL FLIPBOOK TOOLBAR */}
-        <div className="bg-[#002247] border-x-2 border-b-2 border-white/25 px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="bg-[#002247] border-x-2 border-b-2 border-white/25 px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-3">
           {/* Pagination controls */}
           <div className="flex items-center gap-1.5">
             <button
@@ -1236,7 +1236,7 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-9 md:grid-cols-12 gap-2 max-h-[16.25rem] overflow-y-auto pr-1">
+            <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-12 gap-2 max-h-[16.25rem] overflow-y-auto pr-1">
               {pages.map((p, idx) => {
                 const isActive = activeIndices.includes(idx);
                 return (

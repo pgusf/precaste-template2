@@ -28,7 +28,7 @@ export default function HeroSection({ onOpenQuote }) {
   return (
     <section
       id="hero"
-      className="relative w-full pe-hero-shell flex flex-col justify-between bg-[#001833] text-white overflow-hidden pt-[7.75rem] sm:pt-[10.75rem] md:pt-[11.125rem] border-b-4 border-[#C90B17]"
+      className="relative w-full pe-hero-shell flex flex-col justify-between bg-[#001833] text-white overflow-hidden pt-[7.5rem] sm:pt-[9rem] md:pt-[9.25rem] border-b-4 border-[#C90B17]"
     >
       {/* Full-length looping precast factory background video */}
       <video
@@ -42,24 +42,24 @@ export default function HeroSection({ onOpenQuote }) {
         className="absolute inset-0 w-full h-full object-cover object-center pe-hero-video"
       />
 
-      {/* Subtle logo-blue filter veil — keeps video clear while boosting text contrast */}
+      {/* Very light logo-blue veil — keeps video clear while preserving text contrast */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(100deg, rgba(0,24,51,0.68) 0%, rgba(1,51,102,0.42) 52%, rgba(0,24,51,0.18) 100%)',
+            'linear-gradient(100deg, rgba(0,24,51,0.44) 0%, rgba(1,51,102,0.18) 48%, rgba(0,24,51,0.03) 100%)',
         }}
       />
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(to top, rgba(0,24,51,0.62) 0%, rgba(0,24,51,0.08) 40%, rgba(0,24,51,0.32) 100%)',
+            'linear-gradient(to top, rgba(0,24,51,0.38) 0%, rgba(0,24,51,0.0) 38%, rgba(0,24,51,0.14) 100%)',
         }}
       />
 
       {/* Subtle architectural CAD framing hairlines */}
-      <div className="pointer-events-none absolute inset-6 sm:inset-8 md:inset-10 top-[8.75rem] sm:top-[11.75rem] border border-white/12">
+      <div className="pointer-events-none absolute inset-5 sm:inset-6 md:inset-8 top-[8.25rem] sm:top-[9.75rem] border border-white/12">
         <span className="absolute -top-[1px] -left-[1px] w-5 h-5 border-t-[0.1875rem] border-l-[0.1875rem] border-[#C90B17]" />
         <span className="absolute -top-[1px] -right-[1px] w-5 h-5 border-t-[0.1875rem] border-r-[0.1875rem] border-white/60" />
         <span className="absolute -bottom-[1px] -left-[1px] w-5 h-5 border-b-[0.1875rem] border-l-[0.1875rem] border-white/60" />
@@ -67,9 +67,9 @@ export default function HeroSection({ onOpenQuote }) {
       </div>
 
       {/* Main Content Floating Directly Over Full-Length Video */}
-      <div className="relative z-10 flex-1 flex items-center max-w-[90rem] w-full mx-auto px-6 sm:px-10 md:px-14 py-12 sm:py-16">
-        <div className="max-w-3xl space-y-6">
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-[#013366]/85 backdrop-blur-[0.125rem] border border-white/30 font-mono text-[0.625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.24em] text-white">
+      <div className="relative z-10 flex-1 flex items-center max-w-[90rem] w-full mx-auto px-6 sm:px-10 md:px-14 py-6 sm:py-8">
+        <div className="max-w-3xl space-y-4">
+          <div className="inline-flex items-center gap-2.5 px-3 py-1 bg-[#013366]/85 backdrop-blur-[0.125rem] border border-white/30 font-mono text-[0.625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.24em] text-white">
             <span className="relative flex w-2 h-2">
               <span className="absolute inset-0 bg-[#C90B17] animate-ping" />
               <span className="relative w-2 h-2 bg-[#C90B17]" />
@@ -77,7 +77,7 @@ export default function HeroSection({ onOpenQuote }) {
             Precast Engineers™ · {COMPANY.regionLine}
           </div>
 
-          <h1 className="font-display text-[2.75rem] sm:text-6xl md:text-[4.5rem] md:text-[5.2rem] font-bold uppercase tracking-tight leading-[0.93] drop-shadow-[0_0.25rem_1.5rem_rgba(0,24,51,0.55)]">
+          <h1 className="font-display text-[2.4rem] sm:text-5xl md:text-[4.25rem] font-bold uppercase tracking-tight leading-[0.94] drop-shadow-[0_0.25rem_1.5rem_rgba(0,24,51,0.55)]">
             Engineered{' '}
             <span className="inline-block bg-[#C90B17] text-white px-3 py-0.5 border border-white/25">
               Precast
@@ -86,7 +86,7 @@ export default function HeroSection({ onOpenQuote }) {
             From Plant To Field
           </h1>
 
-          <p className="text-base sm:text-lg md:text-xl text-white/90 font-medium leading-relaxed max-w-2xl drop-shadow-[0_0.125rem_0.75rem_rgba(0,24,51,0.65)]">
+          <p className="text-sm sm:text-base md:text-lg text-white/95 font-medium leading-relaxed max-w-2xl drop-shadow-[0_0.125rem_0.75rem_rgba(0,24,51,0.65)]">
             Industrial precast concrete engineering, <strong className="text-white">50-state PE-stamped shop drawings</strong>, automated steel formwork simulations, and DOT-ready infrastructure assemblies — engineered under one roof.
           </p>
 
@@ -106,11 +106,11 @@ export default function HeroSection({ onOpenQuote }) {
           </div>
 
           {/* Primary CTAs */}
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <button
               type="button"
               onClick={() => onOpenQuote(null)}
-              className="group inline-flex items-center gap-2.5 h-13 px-7 bg-[#C90B17] hover:bg-white text-white hover:text-[#013366] font-mono text-xs font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer shadow-[0.375rem_0.375rem_0_rgba(1,51,102,0.55)]"
+              className="group inline-flex items-center gap-2.5 h-11 px-6 bg-[#C90B17] hover:bg-white text-white hover:text-[#013366] font-mono text-xs font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer shadow-[0.375rem_0.375rem_0_rgba(1,51,102,0.55)]"
             >
               Request Quotation
               <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -118,7 +118,7 @@ export default function HeroSection({ onOpenQuote }) {
 
             <a
               href="#mold-studio"
-              className="inline-flex items-center gap-2 h-13 px-6 bg-[#013366]/85 hover:bg-white text-white hover:text-[#013366] border border-white/45 font-mono text-xs font-bold uppercase tracking-[0.16em] transition-colors"
+              className="inline-flex items-center gap-2 h-11 px-5 bg-[#013366]/85 hover:bg-white text-white hover:text-[#013366] border border-white/45 font-mono text-xs font-bold uppercase tracking-[0.16em] transition-colors"
             >
               Watch 3D Molds
               <ArrowDown className="w-4 h-4" />
@@ -126,7 +126,7 @@ export default function HeroSection({ onOpenQuote }) {
 
             <a
               href="#flipbook"
-              className="inline-flex items-center gap-2 h-13 px-6 bg-transparent hover:bg-white/15 text-white border border-white/40 font-mono text-xs font-bold uppercase tracking-[0.16em] transition-colors"
+              className="inline-flex items-center gap-2 h-11 px-5 bg-transparent hover:bg-white/15 text-white border border-white/40 font-mono text-xs font-bold uppercase tracking-[0.16em] transition-colors"
             >
               34-Page Catalog
             </a>
@@ -144,7 +144,7 @@ export default function HeroSection({ onOpenQuote }) {
               { val: 'HL-93', lbl: 'Max Traffic Load' },
               { val: '3–5 Days', lbl: 'Shop Drawing Turnaround' },
             ].map((stat) => (
-              <div key={stat.lbl} className="px-4 sm:px-6 py-4 flex items-center gap-3">
+              <div key={stat.lbl} className="px-4 sm:px-6 py-2.5 sm:py-3 flex items-center gap-3">
                 <span className="w-1 h-8 bg-[#C90B17] shrink-0" />
                 <div>
                   <div className="font-display text-xl sm:text-2xl font-bold text-white leading-none">

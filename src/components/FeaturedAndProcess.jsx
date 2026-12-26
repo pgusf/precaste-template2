@@ -160,16 +160,16 @@ export function ProcessWorkflow() {
   return (
     <section
       id="process"
-      className="w-full bg-white py-16 sm:py-20 md:py-24 border-b border-[#013366]/15 scroll-mt-24"
+      className="w-full bg-white py-8 sm:py-10 md:py-12 border-b border-[#013366]/15 scroll-mt-24"
     >
       <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b-2 border-[#013366]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b-2 border-[#013366]">
           <div>
             <div className="inline-flex items-center gap-2 font-mono text-[0.6875rem] font-bold uppercase tracking-[0.22em] text-[#C90B17]">
               <Workflow className="w-4 h-4" />
               From Sketch To Cast-Ready Pour
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tight text-[#013366] mt-2 leading-none">
+            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight text-[#013366] mt-1.5 leading-none">
               Drawn · Stamped · <span className="text-[#C90B17]">Cast</span>
             </h2>
           </div>
@@ -178,11 +178,11 @@ export function ProcessWorkflow() {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-4 border border-[#013366]/20 divide-y md:divide-y-0 md:divide-x divide-[#013366]/20">
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-4 border border-[#013366]/20 divide-y md:divide-y-0 md:divide-x divide-[#013366]/20">
           {PROCESS_STEPS.map((st, idx) => (
             <div
               key={st.num}
-              className="group p-6 sm:p-7 bg-white hover:bg-[#F0F4F8] transition-colors flex flex-col justify-between relative"
+              className="group p-5 sm:p-6 bg-white hover:bg-[#F0F4F8] transition-colors flex flex-col justify-between relative"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
@@ -209,7 +209,7 @@ export function ProcessWorkflow() {
                 </p>
               </div>
 
-              <div className="mt-6 pt-3 border-t border-[#013366]/15 font-mono text-[0.625rem] uppercase">
+              <div className="mt-4 pt-2.5 border-t border-[#013366]/15 font-mono text-[0.625rem] uppercase">
                 <span className="text-[#013366]/55 block">Deliverable</span>
                 <span className="font-bold text-[#013366] mt-0.5 block">{st.deliverable}</span>
               </div>

@@ -105,11 +105,11 @@ export default function MoldShowcaseSection({ onOpenQuote }) {
       </div>
 
       {/* Main asymmetric split (previous hero layout moved cleanly into Section 2!) */}
-      <div className="relative z-10 max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 pt-14 sm:pt-20 pb-12 md:pb-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
+      <div className="relative z-10 max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 pt-8 sm:pt-10 pb-6 md:pb-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
           {/* LEFT: Commanding industrial copy */}
-          <div className="md:col-span-5 space-y-5 sm:space-y-6">
-            <div className="inline-flex items-center gap-2.5 px-3 py-1.5 bg-white/10 border border-white/25 font-mono text-[0.625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.22em] text-white">
+          <div className="md:col-span-5 space-y-3.5 sm:space-y-4">
+            <div className="inline-flex items-center gap-2.5 px-3 py-1 bg-white/10 border border-white/25 font-mono text-[0.625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.22em] text-white">
               <span className="relative flex w-2 h-2">
                 <span className={`absolute inset-0 bg-[#C90B17] ${paused ? '' : 'animate-ping'}`} />
                 <span className="relative w-2 h-2 bg-[#C90B17]" />
@@ -117,7 +117,7 @@ export default function MoldShowcaseSection({ onOpenQuote }) {
               {paused ? 'Sequence Paused' : 'Live 3D Mold & Demolding Studio'}
             </div>
 
-            <h2 className="font-display text-[2.3rem] sm:text-5xl md:text-[3.5rem] font-bold uppercase tracking-tight leading-[0.95]">
+            <h2 className="font-display text-[2rem] sm:text-4xl md:text-[2.9rem] font-bold uppercase tracking-tight leading-[0.95]">
               Engineered{' '}
               <span className="inline-block bg-[#C90B17] text-white px-2.5 py-0.5 border border-white/20">
                 Steel
@@ -156,14 +156,14 @@ export default function MoldShowcaseSection({ onOpenQuote }) {
               <button
                 type="button"
                 onClick={() => onOpenQuote(null)}
-                className="group inline-flex items-center gap-2.5 h-12 px-6 bg-[#C90B17] hover:bg-white text-white hover:text-[#013366] font-mono text-xs font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer"
+                className="group inline-flex items-center gap-2.5 h-10 px-5 bg-[#C90B17] hover:bg-white text-white hover:text-[#013366] font-mono text-xs font-bold uppercase tracking-[0.16em] transition-colors cursor-pointer"
               >
                 Request Mold Quote
                 <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
               <a
                 href="#catalog"
-                className="inline-flex items-center gap-2 h-12 px-5 bg-transparent hover:bg-white/10 text-white border border-white/40 font-mono text-xs font-bold uppercase tracking-[0.16em] transition-colors"
+                className="inline-flex items-center gap-2 h-10 px-4 bg-transparent hover:bg-white/10 text-white border border-white/40 font-mono text-xs font-bold uppercase tracking-[0.16em] transition-colors"
               >
                 Inspect Unit Specs
               </a>
@@ -177,7 +177,7 @@ export default function MoldShowcaseSection({ onOpenQuote }) {
               ].map((stat, i) => (
                 <div
                   key={stat.lbl}
-                  className={`px-3.5 py-3 ${i < 2 ? 'border-r border-white/15' : ''}`}
+                  className={`px-3 py-2 ${i < 2 ? 'border-r border-white/15' : ''}`}
                 >
                   <div className="font-display text-xl sm:text-2xl font-bold text-white leading-none">
                     {stat.val}
@@ -193,7 +193,7 @@ export default function MoldShowcaseSection({ onOpenQuote }) {
           {/* RIGHT: 3D Steel Mold Animation Cinema Stage */}
           <div className="md:col-span-7">
             <div className="pe-brackets pe-brackets-light border-2 border-white/35 bg-[#001833] shadow-[0.875rem_0.875rem_0_rgba(201,11,23,0.5)]">
-              <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-[#001833] border-b border-white/15 font-mono text-[0.625rem] sm:text-[0.6875rem]">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 bg-[#001833] border-b border-white/15 font-mono text-[0.625rem] sm:text-[0.6875rem]">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <span className={`w-2 h-2 bg-[#C90B17] shrink-0 ${paused ? '' : 'animate-pulse'}`} />
                   <span className="text-white font-bold uppercase tracking-wider truncate">
@@ -245,7 +245,7 @@ export default function MoldShowcaseSection({ onOpenQuote }) {
                 </div>
               </div>
 
-              <div className="relative bg-white aspect-[16/11] sm:aspect-[16/10] flex items-center justify-center overflow-hidden">
+              <div className="relative bg-white aspect-[16/10] sm:aspect-[16/9] max-h-[26rem] w-full flex items-center justify-center overflow-hidden">
                 <div className="pointer-events-none absolute inset-3 border border-dashed border-[#013366]/15 z-10" />
                 <div className="pointer-events-none absolute top-4 left-4 z-10 flex items-center gap-2">
                   <span className="font-mono text-[0.5625rem] font-bold uppercase tracking-widest text-white bg-[#013366] px-2 py-1">
@@ -291,7 +291,7 @@ export default function MoldShowcaseSection({ onOpenQuote }) {
                 </div>
               </div>
 
-              <div className="px-4 sm:px-5 py-3.5 bg-[#001833] border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="px-4 sm:px-5 py-2.5 bg-[#001833] border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <p className="text-xs text-white/80 leading-relaxed max-w-lg">
                   {active.description}
                 </p>
@@ -326,7 +326,7 @@ export default function MoldShowcaseSection({ onOpenQuote }) {
                   key={m.id}
                   type="button"
                   onClick={() => selectSlide(idx)}
-                  className={`relative text-left px-4 sm:px-5 pt-3.5 pb-4 border-b sm:border-b-0 sm:border-r border-white/15 cursor-pointer transition-colors ${
+                  className={`relative text-left px-4 sm:px-5 pt-2.5 pb-2.5 border-b sm:border-b-0 sm:border-r border-white/15 cursor-pointer transition-colors ${
                     isCurr ? 'bg-[#013366]' : 'hover:bg-white/5'
                   }`}
                 >

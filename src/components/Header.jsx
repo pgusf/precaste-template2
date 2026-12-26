@@ -80,7 +80,7 @@ export default function Header({
     >
       {/* TIER 1: Top Utility Bar */}
       <div className="bg-[#013366] text-white border-b border-[#C90B17]/40">
-        <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 h-9 flex items-center justify-between gap-4 text-[0.6875rem] font-mono">
+        <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 h-8 flex items-center justify-between gap-4 text-[0.6875rem] font-mono">
           <div className="flex items-center gap-4 min-w-0">
             <a
               href={`mailto:${COMPANY.email}`}
@@ -172,7 +172,7 @@ export default function Header({
       {/* TIER 2: Brand Identity Band (condenses smoothly on scroll) */}
       <div
         className={`bg-white transition-all duration-300 overflow-hidden ${
-          scrolled ? 'h-0 opacity-0 border-b-0' : 'h-[4.625rem] sm:h-[5.25rem] opacity-100 border-b border-[#013366]/10'
+          scrolled ? 'h-0 opacity-0 border-b-0' : 'h-[3.75rem] sm:h-[4.25rem] opacity-100 border-b border-[#013366]/10'
         }`}
       >
         <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 h-full flex items-center justify-between gap-6">
@@ -180,7 +180,7 @@ export default function Header({
             <img
               src="/images/logo.png"
               alt="Precast Engineers — Empowering Precasters"
-              className="h-12 sm:h-14 md:h-[3.75rem] w-auto object-contain"
+              className="h-10 sm:h-11 md:h-[3rem] w-auto object-contain"
             />
           </a>
 
@@ -210,7 +210,7 @@ export default function Header({
 
       {/* TIER 3: Square Primary Mega-Menu Navigation Bar */}
       <div className="bg-white relative">
-        <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 h-12 sm:h-[3.25rem] flex items-center justify-between gap-2">
+        <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 h-11 sm:h-[2.75rem] flex items-center justify-between gap-2">
           {/* Compact logo appears in navbar once scrolled */}
           <a
             href="#hero"

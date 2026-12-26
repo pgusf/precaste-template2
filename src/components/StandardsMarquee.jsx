@@ -99,14 +99,14 @@ export default function StandardsMarquee() {
   return (
     <section
       id="standards"
-      className="w-full pe-grid-light py-12 sm:py-16 border-b border-[#013366]/15"
+      className="w-full pe-grid-light py-7 sm:py-9 border-b border-[#013366]/15"
     >
       <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8">
         {/* Clean architectural card matching reference layout — strictly in logo blue & red */}
         <div className="relative bg-white border border-[#013366]/15 border-t-[0.25rem] border-t-[#C90B17] shadow-[0.625rem_0.625rem_0_rgba(1,51,102,0.08)]">
           <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
             {/* LEFT COLUMN: Eyebrow + Headline + Description + CTA */}
-            <div className="md:col-span-4 p-7 sm:p-9 md:p-10 flex flex-col justify-between gap-6 border-b md:border-b-0 md:border-r border-[#013366]/12">
+            <div className="md:col-span-4 p-5 sm:p-6 md:p-7 flex flex-col justify-between gap-4 border-b md:border-b-0 md:border-r border-[#013366]/12">
               <div>
                 <div className="inline-flex items-center gap-2.5 font-mono text-[0.625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.22em] text-[#013366]">
                   <span className="w-5 h-[0.125rem] bg-[#C90B17]" />
@@ -138,7 +138,7 @@ export default function StandardsMarquee() {
 
             {/* CENTER COLUMN: Interactive Standards Carousel with Arrows */}
             <div
-              className="md:col-span-6 p-7 sm:p-9 md:p-10 flex flex-col justify-between gap-7 border-b md:border-b-0 md:border-r border-[#013366]/12"
+              className="md:col-span-6 p-5 sm:p-6 md:p-7 flex flex-col justify-between gap-5 border-b md:border-b-0 md:border-r border-[#013366]/12"
               onMouseEnter={() => setPaused(true)}
               onMouseLeave={() => setPaused(false)}
             >
@@ -177,7 +177,7 @@ export default function StandardsMarquee() {
                     <a
                       key={item.code}
                       href="#specs"
-                      className="group relative bg-white border border-[#013366]/18 hover:border-[#C90B17] p-5 flex flex-col items-center justify-center text-center min-h-[9.125rem] transition-all hover:-translate-y-0.5 hover:shadow-[0.375rem_0.375rem_0_rgba(1,51,102,0.1)] fade-slide-up"
+                      className="group relative bg-white border border-[#013366]/18 hover:border-[#C90B17] p-4 flex flex-col items-center justify-center text-center min-h-[7.5rem] transition-all hover:-translate-y-0.5 hover:shadow-[0.375rem_0.375rem_0_rgba(1,51,102,0.1)] fade-slide-up"
                     >
                       <span
                         className={`absolute top-0 inset-x-0 h-[0.1875rem] ${
@@ -242,7 +242,7 @@ export default function StandardsMarquee() {
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="p-5 sm:p-6 md:px-7 flex flex-col justify-center text-center md:text-left"
+                  className="p-4 sm:p-5 md:px-6 flex flex-col justify-center text-center md:text-left"
                 >
                   <div
                     className={`font-display text-3xl sm:text-4xl font-bold leading-none ${

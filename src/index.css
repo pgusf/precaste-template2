@@ -72,13 +72,13 @@
 
 @media (min-width: 768px) {
   .pe-hero-shell {
-    min-height: min(100svh, 56.25rem);
+    min-height: min(100svh, 45rem);
   }
 }
 
-/* Subtle filter on full-bleed hero video so foreground text remains sharp & legible */
+/* Very subtle filter on hero background video so footage stays vivid while text reads clearly */
 .pe-hero-video {
-  filter: brightness(0.74) contrast(1.06) saturate(0.88);
+  filter: brightness(0.9) contrast(1.03) saturate(0.96);
 }
 
 /* Blueprint & Engineering Grids (strictly using logo blue/red) */
