@@ -66,14 +66,14 @@
   }
 }
 
-/* Hero sits directly after the header in flow and fits cleanly inside one screen */
+/* Hero sits directly after the header in flow with balanced single-screen height */
 .pe-hero-shell {
-  min-height: calc(100svh - 8.5rem);
+  min-height: calc(100svh - 6rem);
 }
 
 @media (min-width: 768px) {
   .pe-hero-shell {
-    min-height: min(calc(100svh - 9.25rem), 40rem);
+    min-height: 44rem;
   }
 }
 

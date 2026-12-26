@@ -67,7 +67,7 @@ export default function HeroSection({ onOpenQuote }) {
       </div>
 
       {/* Main Content Floating Directly Over Full-Length Video */}
-      <div className="relative z-10 flex-1 flex items-center max-w-[90rem] w-full mx-auto px-6 sm:px-10 md:px-14 py-6 sm:py-8">
+      <div className="relative z-10 flex-1 flex items-center max-w-[90rem] w-full mx-auto px-6 sm:px-10 md:px-14 py-8 sm:py-10">
         <div className="max-w-3xl space-y-4">
           <div className="inline-flex items-center gap-2.5 px-3 py-1 bg-[#013366]/85 backdrop-blur-[0.125rem] border border-white/30 font-mono text-[0.625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.24em] text-white">
             <span className="relative flex w-2 h-2">
