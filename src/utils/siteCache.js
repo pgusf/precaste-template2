@@ -1,0 +1,134 @@
+import { PRODUCT_CATEGORIES, PRODUCTS } from '../data/catalog';
+import { COMPANY, HERO_MODES, REGIONS } from '../data/siteContent';
+
+const STORAGE_KEY = 'precast_site_cache_v1';
+const CACHE_VERSION = 'v1';
+
+export function collectSiteMediaUrls() {
+  const urls = new Set([
+    '/images/logo.png',
+    '/images/logo-light.png',
+    '/video/hero-v1.mp4',
+  ]);
+
+  for (const mode of HERO_MODES) {
+    if (mode.video) urls.add(mode.video);
+    if (mode.poster) urls.add(mode.poster);
+  }
+
+  for (const product of PRODUCTS) {
+    if (product.image) urls.add(product.image);
+  }
+
+  return Array.from(urls);
+}
+
+function writeManifest(patch) {
+  try {
+    const existingRaw = window.localStorage.getItem(STORAGE_KEY);
+    const existing = existingRaw ? JSON.parse(existingRaw) : {};
+    const next = {
+      ...existing,
+      ...patch,
+      version: CACHE_VERSION,
+      updatedAt: new Date().toISOString(),
+    };
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    return next;
+  } catch {
+    return null;
+  }
+}
+
+function readManifest() {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function runWhenIdle(fn) {
+  const schedule = () => {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(fn, { timeout: 2500 });
+    } else {
+      window.setTimeout(fn, 1200);
+    }
+  };
+
+  if (document.readyState === 'complete') {
+    schedule();
+  } else {
+    window.addEventListener('load', schedule, { once: true });
+  }
+}
+
+export function initSiteCache() {
+  if (typeof window === 'undefined') return;
+
+  const mediaUrls = collectSiteMediaUrls();
+  const existing = readManifest();
+
+  // Persist compact site content metadata & catalog snapshot in localStorage
+  writeManifest({
+    company: {
+      name: COMPANY.name,
+      email: COMPANY.email,
+      phone: COMPANY.phone,
+      address: COMPANY.address,
+    },
+    regions: REGIONS.map((r) => ({ code: r.code, label: r.label, standards: r.standards })),
+    categories: PRODUCT_CATEGORIES.map((c) => ({ id: c.id, label: c.label })),
+    productCount: PRODUCTS.length,
+    mediaUrls,
+    mediaWarmed: existing?.version === CACHE_VERSION ? Boolean(existing.mediaWarmed) : false,
+    cachedCount: existing?.version === CACHE_VERSION ? existing.cachedCount || 0 : 0,
+    totalAssets: mediaUrls.length,
+  });
+
+  // Service Worker + Cache Storage is only active in production builds so Vite HMR stays fresh
+  if (!import.meta.env.PROD || !('serviceWorker' in navigator)) {
+    return;
+  }
+
+  runWhenIdle(async () => {
+    try {
+      const registration = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+
+      navigator.serviceWorker.addEventListener('message', (event) => {
+        const data = event.data;
+        if (!data || data.type !== 'CACHE_COMPLETE') return;
+        writeManifest({
+          mediaWarmed: data.failedCount === 0,
+          cachedCount: data.cachedCount,
+          totalAssets: data.total,
+          warmedAt: new Date().toISOString(),
+        });
+      });
+
+      const sendWarmMessage = (worker) => {
+        if (!worker) return;
+        worker.postMessage({ type: 'WARM_CACHE', urls: mediaUrls });
+      };
+
+      const activeWorker = registration.active || navigator.serviceWorker.controller;
+      if (activeWorker) {
+        sendWarmMessage(activeWorker);
+        return;
+      }
+
+      const pending = registration.installing || registration.waiting;
+      if (pending) {
+        pending.addEventListener('statechange', () => {
+          if (pending.state === 'activated') {
+            sendWarmMessage(pending);
+          }
+        });
+      }
+    } catch {
+      // Ignore registration failures (e.g., restricted browser context)
+    }
+  });
+}

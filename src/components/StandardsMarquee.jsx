@@ -101,19 +101,19 @@ export default function StandardsMarquee() {
       id="standards"
       className="w-full pe-grid-light py-12 sm:py-16 border-b border-[#013366]/15"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8">
         {/* Clean architectural card matching reference layout — strictly in logo blue & red */}
-        <div className="relative bg-white border border-[#013366]/15 border-t-[4px] border-t-[#C90B17] shadow-[10px_10px_0_rgba(1,51,102,0.08)]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <div className="relative bg-white border border-[#013366]/15 border-t-[0.25rem] border-t-[#C90B17] shadow-[0.625rem_0.625rem_0_rgba(1,51,102,0.08)]">
+          <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
             {/* LEFT COLUMN: Eyebrow + Headline + Description + CTA */}
-            <div className="lg:col-span-4 p-7 sm:p-9 lg:p-10 flex flex-col justify-between gap-6 border-b lg:border-b-0 lg:border-r border-[#013366]/12">
+            <div className="md:col-span-4 p-7 sm:p-9 md:p-10 flex flex-col justify-between gap-6 border-b md:border-b-0 md:border-r border-[#013366]/12">
               <div>
-                <div className="inline-flex items-center gap-2.5 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#013366]">
-                  <span className="w-5 h-[2px] bg-[#C90B17]" />
+                <div className="inline-flex items-center gap-2.5 font-mono text-[0.625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.22em] text-[#013366]">
+                  <span className="w-5 h-[0.125rem] bg-[#C90B17]" />
                   Trusted Nationwide
                 </div>
 
-                <h2 className="font-display text-3xl sm:text-[2.15rem] xl:text-[2.4rem] font-bold uppercase tracking-tight leading-[0.98] text-[#013366] mt-4">
+                <h2 className="font-display text-3xl sm:text-[2.15rem] md:text-[2.4rem] font-bold uppercase tracking-tight leading-[0.98] text-[#013366] mt-4">
                   Complying to{' '}
                   <span className="text-[#C90B17]">Every</span>
                   <br />
@@ -128,7 +128,7 @@ export default function StandardsMarquee() {
               <div>
                 <a
                   href="#specs"
-                  className="group inline-flex items-center gap-2.5 px-5 py-3 border border-[#013366] bg-white hover:bg-[#C90B17] hover:border-[#C90B17] text-[#013366] hover:text-white font-mono text-[11px] font-bold uppercase tracking-[0.16em] transition-colors"
+                  className="group inline-flex items-center gap-2.5 px-5 py-3 border border-[#013366] bg-white hover:bg-[#C90B17] hover:border-[#C90B17] text-[#013366] hover:text-white font-mono text-[0.6875rem] font-bold uppercase tracking-[0.16em] transition-colors"
                 >
                   View All Certifications
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -138,7 +138,7 @@ export default function StandardsMarquee() {
 
             {/* CENTER COLUMN: Interactive Standards Carousel with Arrows */}
             <div
-              className="lg:col-span-6 p-7 sm:p-9 lg:p-10 flex flex-col justify-between gap-7 border-b lg:border-b-0 lg:border-r border-[#013366]/12"
+              className="md:col-span-6 p-7 sm:p-9 md:p-10 flex flex-col justify-between gap-7 border-b md:border-b-0 md:border-r border-[#013366]/12"
               onMouseEnter={() => setPaused(true)}
               onMouseLeave={() => setPaused(false)}
             >
@@ -154,7 +154,7 @@ export default function StandardsMarquee() {
                 </button>
 
                 <div className="text-center">
-                  <div className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.26em] text-[#013366]/70">
+                  <div className="font-mono text-[0.625rem] sm:text-[0.6875rem] font-bold uppercase tracking-[0.26em] text-[#013366]/70">
                     Industry Standards
                   </div>
                 </div>
@@ -177,15 +177,15 @@ export default function StandardsMarquee() {
                     <a
                       key={item.code}
                       href="#specs"
-                      className="group relative bg-white border border-[#013366]/18 hover:border-[#C90B17] p-5 flex flex-col items-center justify-center text-center min-h-[146px] transition-all hover:-translate-y-0.5 hover:shadow-[6px_6px_0_rgba(1,51,102,0.1)] fade-slide-up"
+                      className="group relative bg-white border border-[#013366]/18 hover:border-[#C90B17] p-5 flex flex-col items-center justify-center text-center min-h-[9.125rem] transition-all hover:-translate-y-0.5 hover:shadow-[0.375rem_0.375rem_0_rgba(1,51,102,0.1)] fade-slide-up"
                     >
                       <span
-                        className={`absolute top-0 inset-x-0 h-[3px] ${
+                        className={`absolute top-0 inset-x-0 h-[0.1875rem] ${
                           isRed ? 'bg-[#C90B17]' : 'bg-[#013366]'
                         }`}
                       />
                       <div
-                        className={`inline-flex items-center gap-1.5 px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest mb-2.5 ${
+                        className={`inline-flex items-center gap-1.5 px-2 py-0.5 font-mono text-[0.5625rem] font-bold uppercase tracking-widest mb-2.5 ${
                           isRed
                             ? 'bg-[#FCEDEE] text-[#C90B17]'
                             : 'bg-[#F0F4F8] text-[#013366]'
@@ -201,7 +201,7 @@ export default function StandardsMarquee() {
                       >
                         {item.title}
                       </div>
-                      <div className="text-[11px] text-[#013366]/70 leading-snug mt-2">
+                      <div className="text-[0.6875rem] text-[#013366]/70 leading-snug mt-2">
                         {item.subtitle}
                       </div>
                     </a>
@@ -226,15 +226,15 @@ export default function StandardsMarquee() {
                     />
                   ))}
                 </div>
-                <div className="inline-flex items-center gap-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#013366]/75">
-                  <span className="w-6 h-[2px] bg-[#C90B17]" />
+                <div className="inline-flex items-center gap-2.5 font-mono text-[0.625rem] font-bold uppercase tracking-[0.22em] text-[#013366]/75">
+                  <span className="w-6 h-[0.125rem] bg-[#C90B17]" />
                   Global Standards. Local Impact.
                 </div>
               </div>
             </div>
 
             {/* RIGHT COLUMN: Stacked 3-Metric KPI Rail */}
-            <div className="lg:col-span-2 grid grid-cols-3 lg:grid-cols-1 divide-x lg:divide-x-0 lg:divide-y divide-[#013366]/12 bg-[#F0F4F8]/55">
+            <div className="md:col-span-2 grid grid-cols-3 md:grid-cols-1 divide-x md:divide-x-0 md:divide-y divide-[#013366]/12 bg-[#F0F4F8]/55">
               {[
                 { val: '50+', label: 'States & Projects', red: false },
                 { val: '100%', label: 'Standards Compliance', red: true },
@@ -242,7 +242,7 @@ export default function StandardsMarquee() {
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="p-5 sm:p-6 lg:px-7 flex flex-col justify-center text-center lg:text-left"
+                  className="p-5 sm:p-6 md:px-7 flex flex-col justify-center text-center md:text-left"
                 >
                   <div
                     className={`font-display text-3xl sm:text-4xl font-bold leading-none ${
@@ -251,7 +251,7 @@ export default function StandardsMarquee() {
                   >
                     {stat.val}
                   </div>
-                  <div className="font-mono text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#013366]/70 mt-1.5 leading-snug">
+                  <div className="font-mono text-[0.5625rem] sm:text-[0.625rem] font-bold uppercase tracking-wider text-[#013366]/70 mt-1.5 leading-snug">
                     {stat.label}
                   </div>
                 </div>

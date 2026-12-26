@@ -30,7 +30,7 @@ export default function Header({
   const headerRef = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 44);
+    const onScroll = () => setScrolled(window.scrollY > Math.max(24, window.innerWidth * 0.03));
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -76,11 +76,11 @@ export default function Header({
   return (
     <header
       ref={headerRef}
-      className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-[#013366]/15 shadow-[0_6px_28px_rgba(1,51,102,0.08)]"
+      className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-[#013366]/15 shadow-[0_0.375rem_1.75rem_rgba(1,51,102,0.08)]"
     >
       {/* TIER 1: Top Utility Bar */}
       <div className="bg-[#013366] text-white border-b border-[#C90B17]/40">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4 text-[11px] font-mono">
+        <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 h-9 flex items-center justify-between gap-4 text-[0.6875rem] font-mono">
           <div className="flex items-center gap-4 min-w-0">
             <a
               href={`mailto:${COMPANY.email}`}
@@ -108,7 +108,7 @@ export default function Header({
                 value={searchValue}
                 onChange={(e) => setSearchValue(e.target.value)}
                 placeholder="Search units, ASTM..."
-                className="w-40 lg:w-48 bg-transparent text-white placeholder:text-white/50 px-2 py-1 text-[11px] focus:outline-none"
+                className="w-40 md:w-48 bg-transparent text-white placeholder:text-white/50 px-2 py-1 text-[0.6875rem] focus:outline-none"
                 aria-label="Search precast catalog and specs"
               />
             </form>
@@ -125,13 +125,13 @@ export default function Header({
               >
                 <Globe className="w-3 h-3" />
                 <span>{activeRegion.code}</span>
-                <span className="hidden lg:inline text-white/75 font-normal">· {activeRegion.label}</span>
+                <span className="hidden md:inline text-white/75 font-normal">· {activeRegion.label}</span>
                 <ChevronDown className={`w-3 h-3 transition-transform ${regionOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {regionOpen && (
-                <div className="absolute right-0 top-full mt-1 w-64 bg-white text-[#013366] border-2 border-[#013366] shadow-[8px_8px_0_rgba(1,51,102,0.18)] z-50">
-                  <div className="px-3.5 py-2 bg-[#013366] text-white text-[10px] font-bold uppercase tracking-[0.18em]">
+                <div className="absolute right-0 top-full mt-1 w-64 bg-white text-[#013366] border-2 border-[#013366] shadow-[0.5rem_0.5rem_0_rgba(1,51,102,0.18)] z-50">
+                  <div className="px-3.5 py-2 bg-[#013366] text-white text-[0.625rem] font-bold uppercase tracking-[0.18em]">
                     Select Region &amp; Standards
                   </div>
                   {REGIONS.map((reg) => {
@@ -150,10 +150,10 @@ export default function Header({
                       >
                         <div>
                           <div className="text-xs font-bold uppercase">{reg.label}</div>
-                          <div className="text-[10px] text-[#013366]/70">{reg.standards}</div>
+                          <div className="text-[0.625rem] text-[#013366]/70">{reg.standards}</div>
                         </div>
                         <span
-                          className={`px-1.5 py-0.5 text-[10px] font-bold ${
+                          className={`px-1.5 py-0.5 text-[0.625rem] font-bold ${
                             active ? 'bg-[#C90B17] text-white' : 'bg-[#013366]/10 text-[#013366]'
                           }`}
                         >
@@ -172,36 +172,36 @@ export default function Header({
       {/* TIER 2: Brand Identity Band (condenses smoothly on scroll) */}
       <div
         className={`bg-white transition-all duration-300 overflow-hidden ${
-          scrolled ? 'h-0 opacity-0 border-b-0' : 'h-[74px] sm:h-[84px] opacity-100 border-b border-[#013366]/10'
+          scrolled ? 'h-0 opacity-0 border-b-0' : 'h-[4.625rem] sm:h-[5.25rem] opacity-100 border-b border-[#013366]/10'
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center justify-between gap-6">
+        <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 h-full flex items-center justify-between gap-6">
           <a href="#hero" className="flex items-center shrink-0">
             <img
               src="/images/logo.png"
               alt="Precast Engineers — Empowering Precasters"
-              className="h-12 sm:h-14 lg:h-[60px] w-auto object-contain"
+              className="h-12 sm:h-14 md:h-[3.75rem] w-auto object-contain"
             />
           </a>
 
           <div className="hidden md:flex items-center gap-6">
             <div className="text-right leading-tight">
-              <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#C90B17]">
+              <div className="font-mono text-[0.625rem] font-bold uppercase tracking-[0.2em] text-[#C90B17]">
                 Engineering + Drawings · One Desk
               </div>
-              <div className="font-display text-sm lg:text-base font-bold uppercase tracking-wide text-[#013366] mt-0.5">
+              <div className="font-display text-sm md:text-base font-bold uppercase tracking-wide text-[#013366] mt-0.5">
                 PE-Stamped · Precaster-Ready Systems
               </div>
               <div className="text-xs text-[#013366]/70">
                 Certified precast engineering and production drawings, from one desk.
               </div>
             </div>
-            <div className="w-[2px] h-11 bg-[#C90B17]" />
+            <div className="w-[0.125rem] h-11 bg-[#C90B17]" />
             <div className="flex items-center gap-2.5 bg-[#F0F4F8] border border-[#013366]/15 px-3.5 py-2">
               <ShieldCheck className="w-5 h-5 text-[#C90B17] shrink-0" />
               <div className="leading-tight">
-                <div className="font-mono text-[10px] font-bold uppercase text-[#013366]">50-State Seal</div>
-                <div className="font-mono text-[10px] text-[#013366]/70">US &amp; Canada DOT</div>
+                <div className="font-mono text-[0.625rem] font-bold uppercase text-[#013366]">50-State Seal</div>
+                <div className="font-mono text-[0.625rem] text-[#013366]/70">US &amp; Canada DOT</div>
               </div>
             </div>
           </div>
@@ -210,7 +210,7 @@ export default function Header({
 
       {/* TIER 3: Square Primary Mega-Menu Navigation Bar */}
       <div className="bg-white relative">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-12 sm:h-[52px] flex items-center justify-between gap-2">
+        <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 h-12 sm:h-[3.25rem] flex items-center justify-between gap-2">
           {/* Compact logo appears in navbar once scrolled */}
           <a
             href="#hero"
@@ -226,7 +226,7 @@ export default function Header({
           </a>
 
           {/* Desktop square tabs */}
-          <nav className="hidden lg:flex items-stretch h-full flex-1" aria-label="Primary navigation">
+          <nav className="hidden md:flex items-stretch h-full flex-1" aria-label="Primary navigation">
             {MEGA_MENUS.map((menu) => {
               const isOpen = openMenu === menu.title;
               return (
@@ -237,7 +237,7 @@ export default function Header({
                       setOpenMenu(isOpen ? null : menu.title);
                       setRegionOpen(false);
                     }}
-                    className={`px-3.5 xl:px-4 h-full flex items-center gap-1.5 font-display text-[12px] font-bold uppercase tracking-wider border-t-[3px] border-r border-r-[#013366]/10 first:border-l first:border-l-[#013366]/10 transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`px-3.5 md:px-4 h-full flex items-center gap-1.5 font-display text-[0.75rem] font-bold uppercase tracking-wider border-t-[0.1875rem] border-r border-r-[#013366]/10 first:border-l first:border-l-[#013366]/10 transition-colors cursor-pointer whitespace-nowrap ${
                       isOpen
                         ? 'border-t-[#C90B17] bg-[#013366] text-white'
                         : 'border-t-transparent text-[#013366] hover:bg-[#F0F4F8] hover:border-t-[#C90B17]'
@@ -248,8 +248,8 @@ export default function Header({
                   </button>
 
                   {isOpen && (
-                    <div className="absolute left-0 top-full w-[420px] bg-white border-2 border-[#013366] border-t-[4px] border-t-[#C90B17] shadow-[10px_10px_0_rgba(1,51,102,0.16)] z-50 p-4">
-                      <div className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#C90B17] pb-2 mb-2 border-b border-[#013366]/15">
+                    <div className="absolute left-0 top-full w-[26.25rem] bg-white border-2 border-[#013366] border-t-[0.25rem] border-t-[#C90B17] shadow-[0.625rem_0.625rem_0_rgba(1,51,102,0.16)] z-50 p-4">
+                      <div className="font-mono text-[0.625rem] font-bold uppercase tracking-[0.2em] text-[#C90B17] pb-2 mb-2 border-b border-[#013366]/15">
                         {menu.title}
                       </div>
                       <div className="grid grid-cols-1 gap-1">
@@ -281,13 +281,13 @@ export default function Header({
 
             <a
               href="#catalog"
-              className="px-3.5 xl:px-4 h-full flex items-center font-display text-[12px] font-bold uppercase tracking-wider text-[#013366] border-t-[3px] border-t-transparent border-r border-r-[#013366]/10 hover:bg-[#F0F4F8] hover:border-t-[#C90B17] transition-colors whitespace-nowrap"
+              className="px-3.5 md:px-4 h-full flex items-center font-display text-[0.75rem] font-bold uppercase tracking-wider text-[#013366] border-t-[0.1875rem] border-t-transparent border-r border-r-[#013366]/10 hover:bg-[#F0F4F8] hover:border-t-[#C90B17] transition-colors whitespace-nowrap"
             >
               Catalog
             </a>
             <a
               href="#flipbook"
-              className="px-3.5 xl:px-4 h-full flex items-center font-display text-[12px] font-bold uppercase tracking-wider text-[#013366] border-t-[3px] border-t-transparent border-r border-r-[#013366]/10 hover:bg-[#F0F4F8] hover:border-t-[#C90B17] transition-colors whitespace-nowrap"
+              className="px-3.5 md:px-4 h-full flex items-center font-display text-[0.75rem] font-bold uppercase tracking-wider text-[#013366] border-t-[0.1875rem] border-t-transparent border-r border-r-[#013366]/10 hover:bg-[#F0F4F8] hover:border-t-[#C90B17] transition-colors whitespace-nowrap"
             >
               Flipbook
             </a>
@@ -297,14 +297,14 @@ export default function Header({
           <div className="flex items-center gap-2 shrink-0">
             <a
               href="#contact"
-              className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 bg-[#013366] text-white hover:bg-[#002247] font-mono text-[11px] font-bold uppercase tracking-wider transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 bg-[#013366] text-white hover:bg-[#002247] font-mono text-[0.6875rem] font-bold uppercase tracking-wider transition-colors"
             >
               Contact
             </a>
             <button
               type="button"
               onClick={() => onOpenQuote(null)}
-              className="inline-flex items-center gap-1.5 h-9 px-4 bg-[#C90B17] text-white hover:bg-[#9F0812] font-mono text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-9 px-4 bg-[#C90B17] text-white hover:bg-[#9F0812] font-mono text-[0.6875rem] font-bold uppercase tracking-wider transition-colors cursor-pointer"
             >
               Request Quote
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -313,7 +313,7 @@ export default function Header({
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 bg-[#013366] text-white hover:bg-[#C90B17] transition-colors cursor-pointer"
+              className="md:hidden inline-flex items-center justify-center w-9 h-9 bg-[#013366] text-white hover:bg-[#C90B17] transition-colors cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -323,9 +323,9 @@ export default function Header({
 
       {/* Mobile slide-over drawer */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-[120] lg:hidden">
+        <div className="fixed inset-0 z-[120] md:hidden">
           <div
-            className="absolute inset-0 bg-[#001833]/70 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-[#001833]/70 backdrop-blur-[0.125rem]"
             onClick={() => setMobileOpen(false)}
           />
           <div className="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-white flex flex-col border-l-4 border-[#C90B17] shadow-2xl">
@@ -390,7 +390,7 @@ export default function Header({
                             className="block py-2 border-b border-[#013366]/10 last:border-b-0"
                           >
                             <div className="text-xs font-bold uppercase text-[#013366]">{item.label}</div>
-                            <div className="text-[11px] text-[#013366]/65">{item.desc}</div>
+                            <div className="text-[0.6875rem] text-[#013366]/65">{item.desc}</div>
                           </a>
                         ))}
                       </div>
@@ -427,8 +427,8 @@ export default function Header({
               </div>
             </div>
 
-            <div className="p-4 bg-[#002247] text-white text-[11px] font-mono space-y-1">
-              <div className="text-white/60 uppercase tracking-widest text-[10px]">Region Code</div>
+            <div className="p-4 bg-[#002247] text-white text-[0.6875rem] font-mono space-y-1">
+              <div className="text-white/60 uppercase tracking-widest text-[0.625rem]">Region Code</div>
               <div className="font-bold">{activeRegion.label} — {activeRegion.standards}</div>
               <div className="text-white/75 pt-1">{COMPANY.phone}</div>
             </div>

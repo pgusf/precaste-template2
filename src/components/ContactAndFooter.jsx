@@ -31,18 +31,18 @@ export function ContactTerminal() {
   return (
     <section
       id="contact"
-      className="w-full pe-grid-dark text-white py-16 sm:py-20 lg:py-24 border-b-4 border-[#C90B17] scroll-mt-24"
+      className="w-full pe-grid-dark text-white py-16 sm:py-20 md:py-24 border-b-4 border-[#C90B17] scroll-mt-24"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
           {/* LEFT: Direct desk selector */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="md:col-span-5 space-y-6">
             <div>
-              <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#C90B17]">
+              <div className="inline-flex items-center gap-2 font-mono text-[0.6875rem] font-bold uppercase tracking-[0.22em] text-[#C90B17]">
                 <ShieldCheck className="w-4 h-4" />
                 Contact Terminal
               </div>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-white mt-2 leading-none">
+              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tight text-white mt-2 leading-none">
                 What Do You <span className="bg-[#C90B17] px-2 inline-block">Need?</span>
               </h2>
               <p className="text-sm text-white/80 leading-relaxed mt-3">
@@ -75,14 +75,14 @@ export function ContactTerminal() {
               })}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 pt-2 font-mono text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-3 pt-2 font-mono text-xs">
               <a
                 href={`mailto:${COMPANY.email}`}
                 className="flex items-center gap-3 p-3.5 bg-[#001833] border border-white/20 hover:border-[#C90B17] transition-colors"
               >
                 <Mail className="w-4 h-4 text-[#C90B17] shrink-0" />
                 <div>
-                  <div className="text-[9px] text-white/55 uppercase">General &amp; RFQs</div>
+                  <div className="text-[0.5625rem] text-white/55 uppercase">General &amp; RFQs</div>
                   <div className="font-bold text-white">{COMPANY.email}</div>
                 </div>
               </a>
@@ -92,14 +92,14 @@ export function ContactTerminal() {
               >
                 <Phone className="w-4 h-4 text-[#C90B17] shrink-0" />
                 <div>
-                  <div className="text-[9px] text-white/55 uppercase">Phone (USA)</div>
+                  <div className="text-[0.5625rem] text-white/55 uppercase">Phone (USA)</div>
                   <div className="font-bold text-white">{COMPANY.phone}</div>
                 </div>
               </a>
               <div className="flex items-center gap-3 p-3.5 bg-[#001833] border border-white/20">
                 <MapPin className="w-4 h-4 text-[#C90B17] shrink-0" />
                 <div>
-                  <div className="text-[9px] text-white/55 uppercase">USA Head Office</div>
+                  <div className="text-[0.5625rem] text-white/55 uppercase">USA Head Office</div>
                   <div className="font-bold text-white">{COMPANY.address}</div>
                 </div>
               </div>
@@ -107,12 +107,12 @@ export function ContactTerminal() {
           </div>
 
           {/* RIGHT: Inline Intake Form */}
-          <div className="lg:col-span-7 bg-white text-[#013366] border-2 border-white shadow-[12px_12px_0_rgba(201,11,23,0.45)]">
+          <div className="md:col-span-7 bg-white text-[#013366] border-2 border-white shadow-[0.75rem_0.75rem_0_rgba(201,11,23,0.45)]">
             <div className="px-6 py-4 bg-[#001833] text-white flex items-center justify-between gap-2 border-b-2 border-[#C90B17]">
               <span className="font-mono text-xs font-bold uppercase tracking-wider">
                 Topic: <span className="text-[#C90B17]">{selectedNeed}</span>
               </span>
-              <span className="font-mono text-[10px] text-white/60 uppercase">24-HR Desk</span>
+              <span className="font-mono text-[0.625rem] text-white/60 uppercase">24-HR Desk</span>
             </div>
 
             {submitted ? (
@@ -153,7 +153,7 @@ export function ContactTerminal() {
               <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#013366] mb-1">
+                    <label className="block font-mono text-[0.625rem] font-bold uppercase tracking-wider text-[#013366] mb-1">
                       Full Name *
                     </label>
                     <input
@@ -166,7 +166,7 @@ export function ContactTerminal() {
                     />
                   </div>
                   <div>
-                    <label className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#013366] mb-1">
+                    <label className="block font-mono text-[0.625rem] font-bold uppercase tracking-wider text-[#013366] mb-1">
                       Company / Plant *
                     </label>
                     <input
@@ -181,7 +181,7 @@ export function ContactTerminal() {
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#013366] mb-1">
+                  <label className="block font-mono text-[0.625rem] font-bold uppercase tracking-wider text-[#013366] mb-1">
                     Work Email *
                   </label>
                   <input
@@ -195,7 +195,7 @@ export function ContactTerminal() {
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[10px] font-bold uppercase tracking-wider text-[#013366] mb-1">
+                  <label className="block font-mono text-[0.625rem] font-bold uppercase tracking-wider text-[#013366] mb-1">
                     Project Brief / Load Requirements *
                   </label>
                   <textarea
@@ -209,7 +209,7 @@ export function ContactTerminal() {
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                  <span className="font-mono text-[10px] uppercase text-[#013366]/65">
+                  <span className="font-mono text-[0.625rem] uppercase text-[#013366]/65">
                     NDA &amp; confidential project review supported
                   </span>
                   <button
@@ -233,8 +233,8 @@ export function Footer() {
   return (
     <footer className="w-full bg-[#002247] text-white select-none">
       {/* Top Identity Row */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 border-b border-white/15">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 py-12 border-b border-white/15">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-3 max-w-xl">
             <img
               src="/images/logo-light.png"
@@ -248,15 +248,15 @@ export function Footer() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
             <div className="p-3.5 bg-[#001833] border border-white/15">
-              <div className="text-[9px] text-[#C90B17] font-bold uppercase tracking-widest">Inquiries</div>
+              <div className="text-[0.5625rem] text-[#C90B17] font-bold uppercase tracking-widest">Inquiries</div>
               <div className="font-bold text-white mt-1 break-all">{COMPANY.email}</div>
             </div>
             <div className="p-3.5 bg-[#001833] border border-white/15">
-              <div className="text-[9px] text-[#C90B17] font-bold uppercase tracking-widest">Phone (USA)</div>
+              <div className="text-[0.5625rem] text-[#C90B17] font-bold uppercase tracking-widest">Phone (USA)</div>
               <div className="font-bold text-white mt-1">{COMPANY.phone}</div>
             </div>
             <div className="p-3.5 bg-[#001833] border border-white/15">
-              <div className="text-[9px] text-[#C90B17] font-bold uppercase tracking-widest">Head Office</div>
+              <div className="text-[0.5625rem] text-[#C90B17] font-bold uppercase tracking-widest">Head Office</div>
               <div className="font-bold text-white mt-1">Melville, NY 11747</div>
             </div>
           </div>
@@ -264,11 +264,11 @@ export function Footer() {
       </div>
 
       {/* 6-Column Directory */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 border-b border-white/15">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8">
+      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 py-12 border-b border-white/15">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-8">
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.title}>
-              <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#C90B17] pb-2 mb-3 border-b border-white/15">
+              <h3 className="font-mono text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-[#C90B17] pb-2 mb-3 border-b border-white/15">
                 {col.title}
               </h3>
               <ul className="space-y-2">
@@ -289,16 +289,16 @@ export function Footer() {
       </div>
 
       {/* Group Portals Band */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 border-b border-white/15">
+      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 py-8 border-b border-white/15">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-white/70">
+          <span className="font-mono text-[0.625rem] font-bold uppercase tracking-[0.22em] text-white/70">
             Our Group Dedicated to Precast
           </span>
-          <span className="font-mono text-[10px] uppercase text-[#C90B17] font-bold">
+          <span className="font-mono text-[0.625rem] uppercase text-[#C90B17] font-bold">
             Select Portal Plate
           </span>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
           {GROUP_PORTALS.map((p) => (
             <a
               key={p.code}
@@ -306,7 +306,7 @@ export function Footer() {
               className="group p-3 bg-[#001833] border border-white/15 hover:border-[#C90B17] transition-colors flex flex-col justify-between"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="px-1.5 py-0.5 bg-[#C90B17] text-white font-mono text-[10px] font-bold">
+                <span className="px-1.5 py-0.5 bg-[#C90B17] text-white font-mono text-[0.625rem] font-bold">
                   {p.code}
                 </span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-white/40 group-hover:text-white" />
@@ -314,7 +314,7 @@ export function Footer() {
               <div className="font-display text-sm font-bold uppercase text-white mt-2.5 leading-tight">
                 {p.name}
               </div>
-              <div className="text-[10px] text-white/60 mt-1 leading-snug">{p.tagline}</div>
+              <div className="text-[0.625rem] text-white/60 mt-1 leading-snug">{p.tagline}</div>
             </a>
           ))}
         </div>
@@ -322,7 +322,7 @@ export function Footer() {
 
       {/* Legal Bar */}
       <div className="bg-[#001833]">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-wider text-white/65">
+        <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 py-5 flex flex-col md:flex-row items-center justify-between gap-3 font-mono text-[0.625rem] uppercase tracking-wider text-white/65">
           <div>
             © 2026 PRECAST ENGINEERS™ • EMPOWERING PRECASTERS • ALL RIGHTS RESERVED
           </div>
@@ -342,7 +342,7 @@ export function FloatingDock({ onOpenQuote }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 360);
+    const onScroll = () => setVisible(window.scrollY > Math.max(200, window.innerWidth * 0.25));
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -350,7 +350,7 @@ export function FloatingDock({ onOpenQuote }) {
   if (!visible) return null;
 
   return (
-    <div className="fixed right-4 bottom-4 z-40 flex flex-col border-2 border-[#013366] shadow-[6px_6px_0_rgba(1,51,102,0.22)]">
+    <div className="fixed right-4 bottom-4 z-40 flex flex-col border-2 border-[#013366] shadow-[0.375rem_0.375rem_0_rgba(1,51,102,0.22)]">
       <a
         href={COMPANY.phoneHref}
         aria-label="Call Precast Engineers"
