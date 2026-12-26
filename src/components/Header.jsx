@@ -27,17 +27,28 @@ export default function Header({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState(null);
   const [searchValue, setSearchValue] = useState('');
-  const headerRef = useRef(null);
+  const topRef = useRef(null);
+  const navRef = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > Math.max(24, window.innerWidth * 0.03));
+    const onScroll = () => {
+      const rootPx = window.innerWidth >= 768 ? window.innerWidth / 90 : 16;
+      setScrolled(window.scrollY > rootPx * 6.25);
+    };
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   useEffect(() => {
     const onClickOutside = (e) => {
-      if (headerRef.current && !headerRef.current.contains(e.target)) {
+      const inTop = topRef.current && topRef.current.contains(e.target);
+      const inNav = navRef.current && navRef.current.contains(e.target);
+      if (!inTop && !inNav) {
         setOpenMenu(null);
         setRegionOpen(false);
       }
@@ -74,12 +85,11 @@ export default function Header({
   };
 
   return (
-    <header
-      ref={headerRef}
-      className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-[#013366]/15 shadow-[0_0.375rem_1.75rem_rgba(1,51,102,0.08)]"
-    >
-      {/* TIER 1: Top Utility Bar */}
-      <div className="bg-[#013366] text-white border-b border-[#C90B17]/40">
+    <>
+      {/* TIER 1 & 2: Normal-flow header top so the hero starts cleanly right below it */}
+      <header ref={topRef} className="relative z-[55] bg-white">
+        {/* TIER 1: Top Utility Bar */}
+        <div className="bg-[#013366] text-white border-b border-[#C90B17]/40">
         <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 h-8 flex items-center justify-between gap-4 text-[0.6875rem] font-mono">
           <div className="flex items-center gap-4 min-w-0">
             <a
@@ -169,12 +179,8 @@ export default function Header({
         </div>
       </div>
 
-      {/* TIER 2: Brand Identity Band (condenses smoothly on scroll) */}
-      <div
-        className={`bg-white transition-all duration-300 overflow-hidden ${
-          scrolled ? 'h-0 opacity-0 border-b-0' : 'h-[3.75rem] sm:h-[4.25rem] opacity-100 border-b border-[#013366]/10'
-        }`}
-      >
+      {/* TIER 2: Brand Identity Band (scrolls away naturally with zero layout shift) */}
+      <div className="bg-white h-[3.75rem] sm:h-[4.25rem] border-b border-[#013366]/10">
         <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 h-full flex items-center justify-between gap-6">
           <a href="#hero" className="flex items-center shrink-0">
             <img
@@ -208,8 +214,13 @@ export default function Header({
         </div>
       </div>
 
-      {/* TIER 3: Square Primary Mega-Menu Navigation Bar */}
-      <div className="bg-white relative">
+      </header>
+
+      {/* TIER 3: Sticky Square Primary Mega-Menu Navigation Bar */}
+      <div
+        ref={navRef}
+        className="sticky top-0 z-50 bg-white border-b border-[#013366]/15 shadow-[0_0.375rem_1.75rem_rgba(1,51,102,0.08)]"
+      >
         <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 h-11 sm:h-[2.75rem] flex items-center justify-between gap-2">
           {/* Compact logo appears in navbar once scrolled */}
           <a
@@ -435,6 +446,6 @@ export default function Header({
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }

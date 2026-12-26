@@ -28,7 +28,7 @@ export default function HeroSection({ onOpenQuote }) {
   return (
     <section
       id="hero"
-      className="relative w-full pe-hero-shell flex flex-col justify-between bg-[#001833] text-white overflow-hidden pt-[7.5rem] sm:pt-[9rem] md:pt-[9.25rem] border-b-4 border-[#C90B17]"
+      className="relative w-full pe-hero-shell flex flex-col justify-between bg-[#001833] text-white overflow-hidden border-b-4 border-[#C90B17]"
     >
       {/* Full-length looping precast factory background video */}
       <video
@@ -59,7 +59,7 @@ export default function HeroSection({ onOpenQuote }) {
       />
 
       {/* Subtle architectural CAD framing hairlines */}
-      <div className="pointer-events-none absolute inset-5 sm:inset-6 md:inset-8 top-[8.25rem] sm:top-[9.75rem] border border-white/12">
+      <div className="pointer-events-none absolute inset-4 sm:inset-5 md:inset-6 border border-white/12">
         <span className="absolute -top-[1px] -left-[1px] w-5 h-5 border-t-[0.1875rem] border-l-[0.1875rem] border-[#C90B17]" />
         <span className="absolute -top-[1px] -right-[1px] w-5 h-5 border-t-[0.1875rem] border-r-[0.1875rem] border-white/60" />
         <span className="absolute -bottom-[1px] -left-[1px] w-5 h-5 border-b-[0.1875rem] border-l-[0.1875rem] border-white/60" />
