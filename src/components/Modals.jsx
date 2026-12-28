@@ -25,7 +25,7 @@ export function ProductSpecModal({ product, onClose, onRequestQuote }) {
   return (
     <div className="fixed inset-0 z-[150] flex items-center justify-center p-4 bg-[#001833]/80 backdrop-blur-[0.125rem]">
       <div className="absolute inset-0" onClick={onClose} />
-      <div className="relative z-10 w-full max-w-4xl bg-white border-2 border-[#013366] border-t-4 border-t-[#C90B17] shadow-[0.875rem_0.875rem_0_rgba(201,11,23,0.3)] max-h-[90vh] flex flex-col overflow-hidden">
+      <div className="relative z-10 w-full max-w-3xl bg-white border border-[#013366]/12 rounded-[0.375rem] shadow-[0_1.25rem_3rem_rgba(0,18,41,0.3)] max-h-[88vh] flex flex-col overflow-hidden">
         {/* Header bar */}
         <div className="px-5 py-3.5 bg-[#013366] text-white flex items-center justify-between gap-4 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
@@ -48,72 +48,72 @@ export function ProductSpecModal({ product, onClose, onRequestQuote }) {
 
         {/* Content */}
         <div className="overflow-y-auto grid grid-cols-1 md:grid-cols-12">
-          <div className="md:col-span-5 bg-white p-6 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-[#013366]/15 relative">
-            <span className="self-start font-mono text-[0.625rem] font-bold uppercase tracking-widest text-[#C90B17] bg-[#FCEDEE] px-2 py-1 border border-[#C90B17]/30 mb-3">
+          <div className="md:col-span-5 bg-white p-4 border-b border-[#013366]/8 md:border-b-0 md:border-r md:border-r-[#013366]/8 flex flex-col items-center justify-center relative">
+            <span className="self-start font-mono text-[0.5625rem] font-bold uppercase tracking-widest text-[#C90B17] bg-[#FCEDEE] px-2 py-0.5 mb-2">
               {product.loadRating}
             </span>
             <img
               src={product.image}
               alt={product.name}
-              className="w-full max-h-[18.75rem] object-contain pe-render-clean"
+              className="w-full max-h-[14rem] object-contain pe-render-clean"
             />
-            <div className="w-full mt-4 pt-3 border-t border-[#013366]/15 flex items-center justify-between font-mono text-[0.625rem] uppercase text-[#013366]/70">
+            <div className="w-full mt-3 pt-2 flex items-center justify-between font-mono text-[0.5625rem] uppercase text-[#013366]/70">
               <span>{product.drawingFormat}</span>
               <span className="font-bold text-[#013366]">{product.standard}</span>
             </div>
           </div>
 
-          <div className="md:col-span-7 p-6 bg-[#F0F4F8] flex flex-col justify-between gap-5">
+          <div className="md:col-span-7 p-4 bg-[#F0F4F8] flex flex-col justify-between gap-3">
             <div>
-              <div className="font-mono text-[0.625rem] font-bold uppercase tracking-[0.2em] text-[#C90B17]">
+              <div className="font-mono text-[0.5625rem] font-bold uppercase tracking-[0.2em] text-[#C90B17]">
                 {product.categoryLabel} · Technical Data Sheet
               </div>
-              <p className="text-sm text-[#013366]/85 leading-relaxed mt-2">
+              <p className="text-xs text-[#013366]/85 leading-snug mt-1.5">
                 {product.summary}
               </p>
 
-              <div className="grid grid-cols-2 gap-2 mt-4">
-                <div className="bg-white border border-[#013366]/15 p-2.5">
+              <div className="grid grid-cols-2 gap-1.5 mt-3">
+                <div className="bg-white border border-[#013366]/8 rounded-[0.25rem] p-2">
                   <div className="font-mono text-[0.5625rem] uppercase text-[#013366]/60">Dimensions</div>
-                  <div className="font-mono text-xs font-bold text-[#013366] mt-0.5">{product.dimensions}</div>
+                  <div className="font-mono text-[0.6875rem] font-bold text-[#013366] mt-0.5">{product.dimensions}</div>
                 </div>
-                <div className="bg-white border border-[#013366]/15 p-2.5">
+                <div className="bg-white border border-[#013366]/8 rounded-[0.25rem] p-2">
                   <div className="font-mono text-[0.5625rem] uppercase text-[#013366]/60">Pipe Compatibility</div>
-                  <div className="font-mono text-xs font-bold text-[#013366] mt-0.5">{product.pipeRange}</div>
+                  <div className="font-mono text-[0.6875rem] font-bold text-[#013366] mt-0.5">{product.pipeRange}</div>
                 </div>
               </div>
 
-              <div className="mt-4 bg-white border border-[#013366]/20 divide-y divide-[#013366]/10 font-mono text-xs">
+              <div className="mt-3 bg-white border border-[#013366]/8 rounded-[0.25rem] divide-y divide-[#013366]/6 overflow-hidden font-mono text-[0.6875rem]">
                 {product.specs.map((s, i) => (
                   <div
                     key={s.label}
-                    className={`flex items-center justify-between gap-4 px-3.5 py-2 ${
-                      i % 2 === 1 ? 'bg-[#F0F4F8]/60' : ''
-                    }`}
+                    className={`flex items-center justify-between gap-4 px-2.5 py-1 ${
+ i % 2 === 1 ? 'bg-[#F0F4F8]/60' : ''
+ }`}
                   >
-                    <span className="text-[#013366]/65 uppercase text-[0.6875rem]">{s.label}</span>
+                    <span className="text-[#013366]/65 uppercase text-[0.625rem]">{s.label}</span>
                     <span className="font-bold text-[#013366] text-right">{s.value}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-2 pt-1.5">
               <button
                 type="button"
                 onClick={() => {
                   onClose();
                   onRequestQuote(product);
                 }}
-                className="flex-1 min-w-[11.25rem] h-11 px-5 bg-[#C90B17] hover:bg-[#9F0812] text-white font-mono text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="flex-1 min-w-[10rem] h-9 px-4 bg-[#C90B17] hover:bg-[#9F0812] text-white font-mono text-[0.6875rem] font-bold uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 Request Stamped Quote
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
               <button
                 type="button"
                 onClick={onClose}
-                className="h-11 px-5 bg-white border border-[#013366] text-[#013366] hover:bg-[#013366] hover:text-white font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                className="h-9 px-4 bg-white text-[#013366] hover:bg-[#013366] hover:text-white font-mono text-[0.6875rem] font-bold uppercase tracking-wider transition-colors cursor-pointer"
               >
                 Close
               </button>
@@ -168,7 +168,7 @@ export function QuoteModal({ open, initialProduct, onClose }) {
   return (
     <div className="fixed inset-0 z-[160] flex items-center justify-center p-4 bg-[#001833]/80 backdrop-blur-[0.125rem]">
       <div className="absolute inset-0" onClick={onClose} />
-      <div className="relative z-10 w-full max-w-2xl bg-white border-2 border-[#013366] border-t-4 border-t-[#C90B17] shadow-[0.875rem_0.875rem_0_rgba(201,11,23,0.3)] max-h-[92vh] overflow-y-auto">
+      <div className="relative z-10 w-full max-w-xl bg-white border border-[#013366]/12 rounded-[0.375rem] shadow-[0_1.25rem_3rem_rgba(0,18,41,0.3)] max-h-[90vh] overflow-y-auto">
         <div className="px-5 py-4 bg-[#013366] text-white flex items-center justify-between gap-4">
           <div>
             <div className="font-mono text-[0.625rem] uppercase tracking-[0.22em] text-[#C90B17] font-bold">
@@ -213,16 +213,16 @@ export function QuoteModal({ open, initialProduct, onClose }) {
               <button
                 type="button"
                 onClick={onClose}
-                className="h-10 px-5 border border-[#013366] text-[#013366] font-mono text-xs font-bold uppercase tracking-wider cursor-pointer"
+                className="h-10 px-5 text-[#013366] font-mono text-xs font-bold uppercase tracking-wider cursor-pointer"
               >
                 Done
               </button>
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-4">
+          <form onSubmit={handleSubmit} className="p-4 space-y-2.5">
             {initialProduct && (
-              <div className="flex items-center gap-3 p-3 bg-[#F0F4F8] border border-[#013366]/20">
+              <div className="flex items-center gap-3 p-3 bg-[#F0F4F8]">
                 <ShieldCheck className="w-5 h-5 text-[#C90B17] shrink-0" />
                 <div className="font-mono text-xs text-[#013366]">
                   Selected unit: <strong>{initialProduct.code}</strong> — {initialProduct.name}
@@ -241,7 +241,7 @@ export function QuoteModal({ open, initialProduct, onClose }) {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="John Miller"
-                  className="w-full h-10 px-3 border border-[#013366]/25 focus:border-[#C90B17] text-sm text-[#013366] focus:outline-none"
+                  className="w-full h-10 px-3 text-sm bg-[#F7FAFD] border border-[#013366]/12 rounded-[0.25rem] text-[#013366] focus:outline-none focus:border-[#C90B17]/50"
                 />
               </div>
               <div>
@@ -254,7 +254,7 @@ export function QuoteModal({ open, initialProduct, onClose }) {
                   value={form.company}
                   onChange={(e) => setForm({ ...form, company: e.target.value })}
                   placeholder="Precast Plant / Contractor"
-                  className="w-full h-10 px-3 border border-[#013366]/25 focus:border-[#C90B17] text-sm text-[#013366] focus:outline-none"
+                  className="w-full h-10 px-3 text-sm bg-[#F7FAFD] border border-[#013366]/12 rounded-[0.25rem] text-[#013366] focus:outline-none focus:border-[#C90B17]/50"
                 />
               </div>
               <div>
@@ -267,7 +267,7 @@ export function QuoteModal({ open, initialProduct, onClose }) {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="you@company.com"
-                  className="w-full h-10 px-3 border border-[#013366]/25 focus:border-[#C90B17] text-sm text-[#013366] focus:outline-none"
+                  className="w-full h-10 px-3 text-sm bg-[#F7FAFD] border border-[#013366]/12 rounded-[0.25rem] text-[#013366] focus:outline-none focus:border-[#C90B17]/50"
                 />
               </div>
               <div>
@@ -279,7 +279,7 @@ export function QuoteModal({ open, initialProduct, onClose }) {
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   placeholder="+1 (000) 000-0000"
-                  className="w-full h-10 px-3 border border-[#013366]/25 focus:border-[#C90B17] text-sm text-[#013366] focus:outline-none"
+                  className="w-full h-10 px-3 text-sm bg-[#F7FAFD] border border-[#013366]/12 rounded-[0.25rem] text-[#013366] focus:outline-none focus:border-[#C90B17]/50"
                 />
               </div>
               <div>
@@ -291,7 +291,7 @@ export function QuoteModal({ open, initialProduct, onClose }) {
                   value={form.state}
                   onChange={(e) => setForm({ ...form, state: e.target.value })}
                   placeholder="e.g. NY DOT, TX DOT, Ontario"
-                  className="w-full h-10 px-3 border border-[#013366]/25 focus:border-[#C90B17] text-sm text-[#013366] focus:outline-none"
+                  className="w-full h-10 px-3 text-sm bg-[#F7FAFD] border border-[#013366]/12 rounded-[0.25rem] text-[#013366] focus:outline-none focus:border-[#C90B17]/50"
                 />
               </div>
               <div>
@@ -303,7 +303,7 @@ export function QuoteModal({ open, initialProduct, onClose }) {
                   value={form.quantity}
                   onChange={(e) => setForm({ ...form, quantity: e.target.value })}
                   placeholder="e.g. 12 Units / Full Project"
-                  className="w-full h-10 px-3 border border-[#013366]/25 focus:border-[#C90B17] text-sm text-[#013366] focus:outline-none"
+                  className="w-full h-10 px-3 text-sm bg-[#F7FAFD] border border-[#013366]/12 rounded-[0.25rem] text-[#013366] focus:outline-none focus:border-[#C90B17]/50"
                 />
               </div>
             </div>
@@ -315,7 +315,7 @@ export function QuoteModal({ open, initialProduct, onClose }) {
               <select
                 value={form.service}
                 onChange={(e) => setForm({ ...form, service: e.target.value })}
-                className="w-full h-10 px-3 border border-[#013366]/25 focus:border-[#C90B17] text-sm text-[#013366] bg-white focus:outline-none"
+                className="w-full h-10 px-3 text-sm text-[#013366] bg-[#F7FAFD] border border-[#013366]/12 rounded-[0.25rem] focus:outline-none focus:border-[#C90B17]/50"
               >
                 <option>Shop Drawings &amp; PE Stamping</option>
                 <option>Precast Product Manufacturing / Supply</option>
@@ -335,11 +335,11 @@ export function QuoteModal({ open, initialProduct, onClose }) {
                 value={form.details}
                 onChange={(e) => setForm({ ...form, details: e.target.value })}
                 placeholder="Share load rating (HS-20 / HL-93), burial depth, pipe sizes, or target delivery date..."
-                className="w-full p-3 border border-[#013366]/25 focus:border-[#C90B17] text-sm text-[#013366] focus:outline-none"
+                className="w-full p-3 text-sm bg-[#F7FAFD] border border-[#013366]/12 rounded-[0.25rem] text-[#013366] focus:outline-none focus:border-[#C90B17]/50"
               />
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#013366]/15">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
               <span className="font-mono text-[0.625rem] text-[#013366]/65 uppercase">
                 Response Desk: {COMPANY.phone}
               </span>
@@ -375,7 +375,7 @@ export function BulletinModal({ bulletin, onClose, onOpenQuote }) {
   return (
     <div className="fixed inset-0 z-[150] flex items-center justify-center p-4 bg-[#001833]/80 backdrop-blur-[0.125rem]">
       <div className="absolute inset-0" onClick={onClose} />
-      <div className="relative z-10 w-full max-w-2xl bg-white border-2 border-[#013366] border-t-4 border-t-[#C90B17] shadow-[0.875rem_0.875rem_0_rgba(1,51,102,0.28)] max-h-[90vh] overflow-y-auto">
+      <div className="relative z-10 w-full max-w-xl bg-white border border-[#013366]/12 rounded-[0.375rem] shadow-[0_1.25rem_3rem_rgba(0,18,41,0.3)] max-h-[88vh] overflow-y-auto">
         <div className="px-5 py-3.5 bg-[#013366] text-white flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5 font-mono text-xs">
             <FileText className="w-4 h-4 text-[#C90B17]" />
@@ -393,11 +393,11 @@ export function BulletinModal({ bulletin, onClose, onOpenQuote }) {
           </button>
         </div>
 
-        <div className="bg-[#F0F4F8] p-6 border-b border-[#013366]/15 flex items-center justify-center max-h-[16.25rem]">
-          <img src={bulletin.image} alt={bulletin.title} className="max-h-[13.125rem] object-contain pe-render-clean" />
+        <div className="bg-[#F0F4F8] p-4 flex items-center justify-center max-h-[12rem]">
+          <img src={bulletin.image} alt={bulletin.title} className="max-h-[10rem] object-contain pe-render-clean" />
         </div>
 
-        <div className="p-6 space-y-4">
+        <div className="p-4 space-y-3">
           <div className="flex items-center gap-2 font-mono text-[0.625rem] font-bold uppercase tracking-widest">
             <span className="px-2 py-0.5 bg-[#C90B17] text-white">{bulletin.category}</span>
             <span className="text-[#013366]/65">{bulletin.readTime}</span>
@@ -410,7 +410,7 @@ export function BulletinModal({ bulletin, onClose, onOpenQuote }) {
               <p key={i}>{para}</p>
             ))}
           </div>
-          <div className="pt-4 border-t border-[#013366]/15 flex flex-wrap items-center justify-between gap-3">
+          <div className="pt-4 flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => {
@@ -425,7 +425,7 @@ export function BulletinModal({ bulletin, onClose, onOpenQuote }) {
             <button
               type="button"
               onClick={onClose}
-              className="h-10 px-5 border border-[#013366] text-[#013366] font-mono text-xs font-bold uppercase tracking-wider cursor-pointer"
+              className="h-10 px-5 text-[#013366] font-mono text-xs font-bold uppercase tracking-wider cursor-pointer"
             >
               Close
             </button>

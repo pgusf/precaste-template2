@@ -89,7 +89,7 @@ export default function Header({
       {/* TIER 1 & 2: Normal-flow header top so the hero starts cleanly right below it */}
       <header ref={topRef} className="relative z-[55] bg-white">
         {/* TIER 1: Top Utility Bar */}
-        <div className="bg-[#013366] text-white border-b border-[#C90B17]/40">
+        <div className="bg-[#013366] text-white border-b border-white/10">
         <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 h-8 flex items-center justify-between gap-4 text-[0.6875rem] font-mono">
           <div className="flex items-center gap-4 min-w-0">
             <a
@@ -111,7 +111,7 @@ export default function Header({
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <form onSubmit={handleSearchSubmit} className="hidden md:flex items-center bg-[#002247] border border-white/20">
+            <form onSubmit={handleSearchSubmit} className="hidden md:flex items-center bg-[#002247] border border-white/12 rounded-[0.25rem] focus-within:border-white/30 transition-colors">
               <Search className="w-3 h-3 text-white/60 ml-2.5 shrink-0" />
               <input
                 type="text"
@@ -131,7 +131,7 @@ export default function Header({
                   setRegionOpen((v) => !v);
                   setOpenMenu(null);
                 }}
-                className="flex items-center gap-1.5 px-2.5 py-1 bg-[#002247] hover:bg-[#C90B17] border border-white/20 transition-colors cursor-pointer uppercase font-bold tracking-wider"
+                className="flex items-center gap-1.5 px-2.5 py-1 bg-[#002247] hover:bg-[#C90B17] border border-white/12 rounded-[0.25rem] transition-colors cursor-pointer uppercase font-bold tracking-wider"
               >
                 <Globe className="w-3 h-3" />
                 <span>{activeRegion.code}</span>
@@ -140,7 +140,7 @@ export default function Header({
               </button>
 
               {regionOpen && (
-                <div className="absolute right-0 top-full mt-1 w-64 bg-white text-[#013366] border-2 border-[#013366] shadow-[0.5rem_0.5rem_0_rgba(1,51,102,0.18)] z-50">
+                <div className="absolute right-0 top-full mt-1.5 w-64 bg-white text-[#013366] border border-[#013366]/10 rounded-[0.375rem] shadow-[0_0.75rem_2rem_rgba(1,51,102,0.14)] z-50 overflow-hidden">
                   <div className="px-3.5 py-2 bg-[#013366] text-white text-[0.625rem] font-bold uppercase tracking-[0.18em]">
                     Select Region &amp; Standards
                   </div>
@@ -154,9 +154,9 @@ export default function Header({
                           onSelectRegion(reg);
                           setRegionOpen(false);
                         }}
-                        className={`w-full px-3.5 py-2.5 text-left flex items-center justify-between border-b border-[#013366]/10 last:border-b-0 transition-colors cursor-pointer ${
-                          active ? 'bg-[#FCEDEE] text-[#C90B17]' : 'hover:bg-[#F0F4F8]'
-                        }`}
+                        className={`w-full px-3.5 py-2.5 text-left flex items-center justify-between transition-colors cursor-pointer ${
+ active ? 'bg-[#FCEDEE] text-[#C90B17]' : 'hover:bg-[#F0F4F8]'
+ }`}
                       >
                         <div>
                           <div className="text-xs font-bold uppercase">{reg.label}</div>
@@ -164,8 +164,8 @@ export default function Header({
                         </div>
                         <span
                           className={`px-1.5 py-0.5 text-[0.625rem] font-bold ${
-                            active ? 'bg-[#C90B17] text-white' : 'bg-[#013366]/10 text-[#013366]'
-                          }`}
+ active ? 'bg-[#C90B17] text-white' : 'bg-[#013366]/10 text-[#013366]'
+ }`}
                         >
                           {reg.code}
                         </span>
@@ -180,7 +180,7 @@ export default function Header({
       </div>
 
       {/* TIER 2: Brand Identity Band (scrolls away naturally with zero layout shift) */}
-      <div className="bg-white h-[3.75rem] sm:h-[4.25rem] border-b border-[#013366]/10">
+      <div className="bg-white h-[3.75rem] sm:h-[4.25rem] border-b border-[#013366]/8">
         <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 h-full flex items-center justify-between gap-6">
           <a href="#hero" className="flex items-center shrink-0">
             <img
@@ -202,8 +202,7 @@ export default function Header({
                 Certified precast engineering and production drawings, from one desk.
               </div>
             </div>
-            <div className="w-[0.125rem] h-11 bg-[#C90B17]" />
-            <div className="flex items-center gap-2.5 bg-[#F0F4F8] border border-[#013366]/15 px-3.5 py-2">
+            <div className="flex items-center gap-2 bg-[#F4F8FC] border border-[#013366]/10 px-3 py-1.5 rounded-[0.375rem]">
               <ShieldCheck className="w-5 h-5 text-[#C90B17] shrink-0" />
               <div className="leading-tight">
                 <div className="font-mono text-[0.625rem] font-bold uppercase text-[#013366]">50-State Seal</div>
@@ -219,15 +218,15 @@ export default function Header({
       {/* TIER 3: Sticky Square Primary Mega-Menu Navigation Bar */}
       <div
         ref={navRef}
-        className="sticky top-0 z-50 bg-white border-b border-[#013366]/15 shadow-[0_0.375rem_1.75rem_rgba(1,51,102,0.08)]"
+        className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-[#013366]/10 shadow-[0_0.25rem_1.25rem_rgba(1,51,102,0.05)]"
       >
         <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 h-11 sm:h-[2.75rem] flex items-center justify-between gap-2">
           {/* Compact logo appears in navbar once scrolled */}
           <a
             href="#hero"
             className={`items-center shrink-0 transition-all duration-200 ${
-              scrolled ? 'flex mr-2' : 'flex md:hidden'
-            }`}
+ scrolled ? 'flex mr-2' : 'flex md:hidden'
+ }`}
           >
             <img
               src="/images/logo.png"
@@ -248,10 +247,10 @@ export default function Header({
                       setOpenMenu(isOpen ? null : menu.title);
                       setRegionOpen(false);
                     }}
-                    className={`px-3.5 md:px-4 h-full flex items-center gap-1.5 font-display text-[0.75rem] font-bold uppercase tracking-wider border-t-[0.1875rem] border-r border-r-[#013366]/10 first:border-l first:border-l-[#013366]/10 transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`px-3.5 md:px-4 h-full flex items-center gap-1.5 font-display text-[0.75rem] font-bold uppercase tracking-wider border-b transition-colors cursor-pointer whitespace-nowrap ${
                       isOpen
-                        ? 'border-t-[#C90B17] bg-[#013366] text-white'
-                        : 'border-t-transparent text-[#013366] hover:bg-[#F0F4F8] hover:border-t-[#C90B17]'
+                        ? 'border-b-[#C90B17] bg-[#F4F8FC] text-[#C90B17]'
+                        : 'border-b-transparent text-[#013366] hover:bg-[#F4F8FC] hover:text-[#C90B17]'
                     }`}
                   >
                     <span>{menu.title}</span>
@@ -259,8 +258,8 @@ export default function Header({
                   </button>
 
                   {isOpen && (
-                    <div className="absolute left-0 top-full w-[26.25rem] bg-white border-2 border-[#013366] border-t-[0.25rem] border-t-[#C90B17] shadow-[0.625rem_0.625rem_0_rgba(1,51,102,0.16)] z-50 p-4">
-                      <div className="font-mono text-[0.625rem] font-bold uppercase tracking-[0.2em] text-[#C90B17] pb-2 mb-2 border-b border-[#013366]/15">
+                    <div className="absolute left-0 top-full mt-1 w-[26.25rem] bg-white border border-[#013366]/10 rounded-[0.375rem] shadow-[0_0.875rem_2.25rem_rgba(1,51,102,0.14)] z-50 p-3.5">
+                      <div className="font-mono text-[0.625rem] font-bold uppercase tracking-[0.2em] text-[#C90B17] pb-2 mb-2 border-b border-[#013366]/8">
                         {menu.title}
                       </div>
                       <div className="grid grid-cols-1 gap-1">
@@ -272,7 +271,7 @@ export default function Header({
                               if (item.category && onSelectCategory) onSelectCategory(item.category);
                               setOpenMenu(null);
                             }}
-                            className="group flex items-start justify-between gap-3 p-2.5 border border-transparent hover:border-[#013366]/20 hover:bg-[#F0F4F8] transition-colors"
+                            className="group flex items-start justify-between gap-3 p-2.5 rounded-[0.25rem] hover:bg-[#F4F8FC] transition-colors"
                           >
                             <div>
                               <div className="font-display text-sm font-bold uppercase text-[#013366] group-hover:text-[#C90B17] transition-colors">
@@ -292,13 +291,19 @@ export default function Header({
 
             <a
               href="#catalog"
-              className="px-3.5 md:px-4 h-full flex items-center font-display text-[0.75rem] font-bold uppercase tracking-wider text-[#013366] border-t-[0.1875rem] border-t-transparent border-r border-r-[#013366]/10 hover:bg-[#F0F4F8] hover:border-t-[#C90B17] transition-colors whitespace-nowrap"
+              className="px-3.5 md:px-4 h-full flex items-center font-display text-[0.75rem] font-bold uppercase tracking-wider text-[#013366] border-b border-b-transparent hover:border-b-[#C90B17] hover:bg-[#F4F8FC] hover:text-[#C90B17] transition-colors whitespace-nowrap"
             >
               Catalog
             </a>
             <a
+              href="#calendar-flipbook"
+              className="px-3.5 md:px-4 h-full flex items-center font-display text-[0.75rem] font-bold uppercase tracking-wider text-[#013366] border-b border-b-transparent hover:border-b-[#C90B17] hover:bg-[#F4F8FC] hover:text-[#C90B17] transition-colors whitespace-nowrap"
+            >
+              Calendar
+            </a>
+            <a
               href="#flipbook"
-              className="px-3.5 md:px-4 h-full flex items-center font-display text-[0.75rem] font-bold uppercase tracking-wider text-[#013366] border-t-[0.1875rem] border-t-transparent border-r border-r-[#013366]/10 hover:bg-[#F0F4F8] hover:border-t-[#C90B17] transition-colors whitespace-nowrap"
+              className="px-3.5 md:px-4 h-full flex items-center font-display text-[0.75rem] font-bold uppercase tracking-wider text-[#013366] border-b border-b-transparent hover:border-b-[#C90B17] hover:bg-[#F4F8FC] hover:text-[#C90B17] transition-colors whitespace-nowrap"
             >
               Flipbook
             </a>
@@ -308,14 +313,14 @@ export default function Header({
           <div className="flex items-center gap-2 shrink-0">
             <a
               href="#contact"
-              className="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 bg-[#013366] text-white hover:bg-[#002247] font-mono text-[0.6875rem] font-bold uppercase tracking-wider transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 h-8 px-3.5 bg-white border border-[#013366]/15 text-[#013366] hover:bg-[#013366] hover:border-[#013366] hover:text-white rounded-[0.25rem] font-mono text-[0.625rem] font-bold uppercase tracking-wider transition-colors"
             >
               Contact
             </a>
             <button
               type="button"
               onClick={() => onOpenQuote(null)}
-              className="inline-flex items-center gap-1.5 h-9 px-4 bg-[#C90B17] text-white hover:bg-[#9F0812] font-mono text-[0.6875rem] font-bold uppercase tracking-wider transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-8 px-3.5 bg-[#C90B17] text-white hover:bg-[#9F0812] rounded-[0.25rem] font-mono text-[0.625rem] font-bold uppercase tracking-wider transition-colors cursor-pointer"
             >
               Request Quote
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -324,7 +329,7 @@ export default function Header({
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
-              className="md:hidden inline-flex items-center justify-center w-9 h-9 bg-[#013366] text-white hover:bg-[#C90B17] transition-colors cursor-pointer"
+              className="md:hidden inline-flex items-center justify-center w-8 h-8 bg-[#013366] text-white hover:bg-[#C90B17] rounded-[0.25rem] transition-colors cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -339,7 +344,7 @@ export default function Header({
             className="absolute inset-0 bg-[#001833]/70 backdrop-blur-[0.125rem]"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-white flex flex-col border-l-4 border-[#C90B17] shadow-2xl">
+          <div className="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-white flex flex-col shadow-2xl">
             <div className="bg-[#013366] text-white p-4 flex items-center justify-between">
               <img
                 src="/images/logo-light.png"
@@ -356,8 +361,8 @@ export default function Header({
               </button>
             </div>
 
-            <form onSubmit={handleSearchSubmit} className="p-4 border-b border-[#013366]/15 bg-[#F0F4F8]">
-              <div className="flex bg-white border border-[#013366]/25">
+            <form onSubmit={handleSearchSubmit} className="p-4 bg-[#F0F4F8]">
+              <div className="flex bg-white">
                 <input
                   type="text"
                   value={searchValue}
@@ -371,7 +376,7 @@ export default function Header({
               </div>
             </form>
 
-            <div className="flex-1 overflow-y-auto divide-y divide-[#013366]/10">
+            <div className="flex-1 overflow-y-auto">
               {MEGA_MENUS.map((menu) => {
                 const expanded = mobileExpanded === menu.title;
                 return (
@@ -398,7 +403,7 @@ export default function Header({
                               if (item.category && onSelectCategory) onSelectCategory(item.category);
                               setMobileOpen(false);
                             }}
-                            className="block py-2 border-b border-[#013366]/10 last:border-b-0"
+                            className="block py-2"
                           >
                             <div className="text-xs font-bold uppercase text-[#013366]">{item.label}</div>
                             <div className="text-[0.6875rem] text-[#013366]/65">{item.desc}</div>
@@ -419,9 +424,16 @@ export default function Header({
                   Systems Guide &amp; Quote
                 </a>
                 <a
+                  href="#calendar-flipbook"
+                  onClick={() => setMobileOpen(false)}
+                  className="block w-full py-2.5 px-4 text-center font-mono text-xs font-bold uppercase border border-[#013366]/15 bg-[#F4F8FC] text-[#013366]"
+                >
+                  Calendar Catalog (15 Sheets)
+                </a>
+                <a
                   href="#flipbook"
                   onClick={() => setMobileOpen(false)}
-                  className="block w-full py-2.5 px-4 text-center font-mono text-xs font-bold uppercase border-2 border-[#013366] text-[#013366]"
+                  className="block w-full py-2.5 px-4 text-center font-mono text-xs font-bold uppercase text-[#013366]"
                 >
                   Digital Flipbook Catalog
                 </a>

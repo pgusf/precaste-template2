@@ -2,19 +2,19 @@
 
 /*
  * PRECAST ENGINEERS™ — STRICT LOGO BRAND PALETTE
- * Exact dominant colors sampled from the uploaded logo:
+ * Exact dominant colors sampled from the logo:
  *   Logo Navy Blue: #013366
  *   Logo Crimson Red: #C90B17
- * All derived tints & shades come strictly from #013366, #C90B17, and #FFFFFF.
+ * Derived tints & shades come strictly from #013366, #C90B17, and #FFFFFF.
  */
 @theme {
   --color-pe-blue: #013366;
   --color-pe-blue-dark: #002247;
   --color-pe-blue-deep: #001833;
   --color-pe-blue-mid: #0b437d;
-  --color-pe-blue-ice: #f0f4f8;
-  --color-pe-blue-mist: #dce5ef;
-  --color-pe-blue-line: #c4d3e3;
+  --color-pe-blue-ice: #f4f8fc;
+  --color-pe-blue-mist: #e6edf5;
+  --color-pe-blue-line: #d4e0ec;
 
   --color-pe-red: #c90b17;
   --color-pe-red-dark: #9f0812;
@@ -39,7 +39,7 @@
     overflow-x: clip;
   }
 
-  /* Scale root font-size proportionally from the 1440px laptop canvas (90rem = 100vw)
+  /* Proportional viewport scaling anchored to the 1440px laptop canvas (90rem = 100vw)
    * on all non-mobile screens (>= 768px), keeping the exact same layout up to 2500px+ & 4K. */
   @media (min-width: 768px) {
     html {
@@ -66,7 +66,7 @@
   }
 }
 
-/* Hero sits directly after the header in flow with balanced single-screen height */
+/* Hero sits directly after header in flow with balanced height */
 .pe-hero-shell {
   min-height: calc(100svh - 6rem);
 }
@@ -82,49 +82,132 @@
   filter: brightness(0.9) contrast(1.03) saturate(0.96);
 }
 
-/* Blueprint & Engineering Grids (strictly using logo blue/red) */
+/* Clean modern brand surfaces (subtle radial spotlight on dark — zero heavy grid lines) */
 .pe-grid-dark {
   background-color: #013366;
+  background-image: radial-gradient(
+    ellipse 65% 55% at 72% 28%,
+    rgba(255, 255, 255, 0.065) 0%,
+    transparent 70%
+  );
+}
+
+/* Architectural square CAD grid & precast blueprint background for hero (ultra-thin 1px hairlines) */
+.pe-hero-blueprint {
+  background-color: #013366;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(to right, rgba(255, 255, 255, 0.11) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+    /* Ambient spotlights: subtle cool glow behind 3D stage + whisper of crimson accent at top-left */
+    radial-gradient(ellipse 46% 62% at 74% 48%, rgba(255, 255, 255, 0.095) 0%, transparent 72%),
+    radial-gradient(ellipse 38% 48% at 14% 26%, rgba(201, 11, 23, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 45% at 50% 105%, rgba(0, 24, 51, 0.55) 0%, transparent 70%),
+    /* Major structural square boxes (every 9rem = 4 minor squares) */
+    linear-gradient(to right, rgba(255, 255, 255, 0.072) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.072) 1px, transparent 1px),
+    /* Fine drafting square boxes (every 2.25rem) */
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
   background-size:
-    2rem 2rem,
-    2rem 2rem,
-    8rem 8rem,
-    8rem 8rem;
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    9rem 9rem,
+    9rem 9rem,
+    2.25rem 2.25rem,
+    2.25rem 2.25rem;
+}
+
+@keyframes peBlueprintFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.375rem);
+  }
+}
+
+.pe-bp-float {
+  animation: peBlueprintFloat 11s ease-in-out infinite;
+}
+
+.pe-bp-float-slow {
+  animation: peBlueprintFloat 15s ease-in-out -4s infinite;
+}
+
+/* Uninterrupted vertical auto-scroll reel inside silver MacBook & iPhone mockups */
+@keyframes peDeviceReelScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.pe-device-reel {
+  animation: peDeviceReelScroll 28s linear infinite;
+  will-change: transform;
+}
+
+.pe-device-reel--phone {
+  animation: peDeviceReelScroll 24s linear infinite;
+  will-change: transform;
+}
+
+.pe-device-reel--paused {
+  animation-play-state: paused;
 }
 
 .pe-grid-light {
-  background-color: #f0f4f8;
-  background-image:
-    linear-gradient(to right, rgba(1, 51, 102, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(1, 51, 102, 0.055) 1px, transparent 1px),
-    linear-gradient(to right, rgba(1, 51, 102, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(1, 51, 102, 0.1) 1px, transparent 1px);
-  background-size:
-    1.75rem 1.75rem,
-    1.75rem 1.75rem,
-    7rem 7rem,
-    7rem 7rem;
+  background-color: #f4f8fc;
 }
 
 .pe-grid-white {
   background-color: #ffffff;
-  background-image:
-    linear-gradient(to right, rgba(1, 51, 102, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(1, 51, 102, 0.035) 1px, transparent 1px);
-  background-size: 3rem 3rem;
 }
 
 .pe-grid-red {
   background-color: #c90b17;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 2.5rem 2.5rem;
+  background-image: radial-gradient(
+    ellipse 60% 90% at 50% 0%,
+    rgba(255, 255, 255, 0.09) 0%,
+    transparent 70%
+  );
+}
+
+/* Refined eyebrow badges with whisper-thin hairline accent */
+.pe-eyebrow-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.625rem;
+  background-color: #f0f4f8;
+  color: #c90b17;
+  border: 1px solid rgba(1, 51, 102, 0.08);
+  border-left: 1px solid #c90b17;
+  border-radius: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+.pe-eyebrow-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.625rem;
+  background-color: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 1px solid #c90b17;
+  border-radius: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
 }
 
 /* Seamless blend for #F7F7F7 studio JPEGs — removes faint gray square halo */
@@ -140,11 +223,8 @@
 
 .pe-book-cover-shadow {
   box-shadow:
-    0.25rem 0 0 #f0f4f8,
-    0.4375rem 0 0 #c4d3e3,
-    0.625rem 0 0 #ffffff,
-    0.875rem 0 0 #9f0812,
-    1.5rem 1.75rem 3.375rem rgba(0, 24, 51, 0.58);
+    0 0.875rem 2.5rem rgba(0, 24, 51, 0.36),
+    0 0.125rem 0.375rem rgba(0, 24, 51, 0.18);
 }
 
 /* Physical center-hinge 3D turning leaf */
@@ -323,37 +403,6 @@
   animation: peCoverOpen 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Signature CAD corner brackets */
-.pe-brackets {
-  position: relative;
-}
-.pe-brackets::before,
-.pe-brackets::after {
-  content: "";
-  position: absolute;
-  width: 0.875rem;
-  height: 0.875rem;
-  pointer-events: none;
-  z-index: 2;
-}
-.pe-brackets::before {
-  top: -1px;
-  left: -1px;
-  border-top: 0.1875rem solid #c90b17;
-  border-left: 0.1875rem solid #c90b17;
-}
-.pe-brackets::after {
-  bottom: -1px;
-  right: -1px;
-  border-bottom: 0.1875rem solid #013366;
-  border-right: 0.1875rem solid #013366;
-}
-
-.pe-brackets-light::after {
-  border-bottom-color: #ffffff;
-  border-right-color: #ffffff;
-}
-
 /* Animations */
 @keyframes heroGhostScroll {
   0% {
@@ -378,11 +427,25 @@
   }
 }
 
+@keyframes stdTickerReverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
 .std-marquee-track {
-  animation: stdTicker 34s linear infinite;
+  animation: stdTicker 58s linear infinite;
   will-change: transform;
 }
-.std-marquee-track:hover {
+.std-marquee-track--right {
+  animation: stdTickerReverse 58s linear infinite;
+  will-change: transform;
+}
+.std-marquee-track--paused,
+.std-marquee-wrap:hover .std-marquee-track {
   animation-play-state: paused;
 }
 
@@ -430,13 +493,127 @@
   animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Vertical wall-calendar flipbook binder rings, hanger & upward 3D flip animations */
+.pe-cal-stage {
+  perspective: 112.5rem;
+}
+
+.pe-cal-hanger {
+  width: 5.5rem;
+  height: 1.125rem;
+  border-top: 0.1875rem solid #9bb0c6;
+  border-left: 0.1875rem solid #9bb0c6;
+  border-right: 0.1875rem solid #9bb0c6;
+  border-top-left-radius: 2.75rem;
+  border-top-right-radius: 2.75rem;
+  position: relative;
+}
+
+.pe-cal-hanger::after {
+  content: "";
+  position: absolute;
+  top: -0.3125rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 9999px;
+  background: #c90b17;
+  box-shadow: 0 0 0 0.125rem #ffffff;
+}
+
+.pe-cal-rings {
+  height: 1.375rem;
+  background-color: #013366;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent 0.95rem,
+    #dce5ef 0.95rem,
+    #dce5ef 1.15rem,
+    #94a8be 1.15rem,
+    #94a8be 1.28rem,
+    transparent 1.28rem,
+    transparent 2.15rem
+  );
+  background-position: center bottom;
+  background-repeat: repeat-x;
+  border-top-left-radius: 0.25rem;
+  border-top-right-radius: 0.25rem;
+  position: relative;
+}
+
+.pe-cal-rings::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.1875rem;
+  height: 0.375rem;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent 0.85rem,
+    #001833 0.85rem,
+    #001833 1.38rem,
+    transparent 1.38rem,
+    transparent 2.15rem
+  );
+  opacity: 0.7;
+}
+
+@keyframes peCalFlipUpNext {
+  0% {
+    transform: rotateX(0deg);
+    opacity: 1;
+    box-shadow: 0 0.75rem 2rem rgba(0, 24, 51, 0.24);
+  }
+  55% {
+    opacity: 0.92;
+    box-shadow: 0 1.5rem 3rem rgba(0, 24, 51, 0.36);
+  }
+  100% {
+    transform: rotateX(102deg);
+    opacity: 0;
+    box-shadow: 0 0 0 rgba(0, 24, 51, 0);
+  }
+}
+
+@keyframes peCalFlipDownPrev {
+  0% {
+    transform: rotateX(102deg);
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.94;
+    box-shadow: 0 1.5rem 3rem rgba(0, 24, 51, 0.32);
+  }
+  100% {
+    transform: rotateX(0deg);
+    opacity: 1;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 24, 51, 0.18);
+  }
+}
+
+.pe-cal-leaf-next {
+  transform-origin: top center;
+  backface-visibility: hidden;
+  animation: peCalFlipUpNext 0.56s cubic-bezier(0.32, 0.04, 0.22, 1) forwards;
+}
+
+.pe-cal-leaf-prev {
+  transform-origin: top center;
+  backface-visibility: hidden;
+  animation: peCalFlipDownPrev 0.56s cubic-bezier(0.22, 0.65, 0.32, 1) forwards;
+}
+
 /* Subtle custom scrollbar strictly in logo blue */
 ::-webkit-scrollbar {
   width: 0.5625rem;
   height: 0.5625rem;
 }
 ::-webkit-scrollbar-track {
-  background: #f0f4f8;
+  background: #f4f8fc;
 }
 ::-webkit-scrollbar-thumb {
   background: #013366;

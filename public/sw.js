@@ -4,7 +4,7 @@
  * so repeat visits load instantly without re-downloading large media files.
  */
 
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v6';
 const STATIC_CACHE = `pe-static-${CACHE_VERSION}`;
 const MEDIA_CACHE = `pe-media-${CACHE_VERSION}`;
 const ACTIVE_CACHES = [STATIC_CACHE, MEDIA_CACHE];

@@ -1,8 +1,44 @@
 import { PRODUCT_CATEGORIES, PRODUCTS } from '../data/catalog';
 import { COMPANY, HERO_MODES, REGIONS } from '../data/siteContent';
 
-const STORAGE_KEY = 'precast_site_cache_v1';
-const CACHE_VERSION = 'v1';
+const STORAGE_KEY = 'precast_site_cache_v6';
+const CACHE_VERSION = 'v6';
+
+const VAULT_MEDIA = [
+  '/video/peg/e24-v1.mp4',
+  '/video/peg/h812-mh.mp4',
+  '/video/peg/mh-72-drop.mp4',
+  '/video/peg/st-2000-gal.mp4',
+  '/video/peg/trench-12ft-black-grate.mp4',
+  '/video/peg/db-6-box.mp4',
+  '/images/peg-posters/e24-v1.webp',
+  '/images/peg-posters/h812-mh.webp',
+  '/images/peg-posters/mh-72-drop.webp',
+  '/images/peg-posters/st-2000-gal.webp',
+  '/images/peg-posters/trench-12ft-black-grate.webp',
+  '/images/peg-posters/db-6-box.webp',
+];
+
+const DRAWING_SHEETS = [
+  '/images/drawings/temp-04.webp',
+  '/images/drawings/peg-template-4-blue.webp',
+  '/images/drawings/temp-08-1.webp',
+  '/images/drawings/temp-10.webp',
+];
+
+const CATEGORY_IMAGES = [
+  '/images/categories/sanitary-ring.webp',
+  '/images/categories/catch-basin.webp',
+  '/images/categories/septic-tank.webp',
+  '/images/categories/leaching-galley.webp',
+  '/images/categories/solid-ring.webp',
+  '/images/categories/distribution-box.webp',
+  '/images/categories/storm-ring.webp',
+  '/images/categories/high-dome.webp',
+  '/images/categories/curb-stop.webp',
+  '/images/categories/precast-slab.webp',
+  '/images/categories/stone-block.png',
+];
 
 export function collectSiteMediaUrls() {
   const urls = new Set([
@@ -10,6 +46,26 @@ export function collectSiteMediaUrls() {
     '/images/logo-light.png',
     '/video/hero-v1.mp4',
   ]);
+
+  for (let i = 1; i <= 28; i += 1) {
+    urls.add(`/images/associations/${i}.jpg`);
+  }
+
+  for (const img of CATEGORY_IMAGES) {
+    urls.add(img);
+  }
+
+  for (const sheet of DRAWING_SHEETS) {
+    urls.add(sheet);
+  }
+
+  for (const m of VAULT_MEDIA) {
+    urls.add(m);
+  }
+
+  for (let i = 1; i <= 15; i += 1) {
+    urls.add(`/images/flipbook-peg/page-${String(i).padStart(3, '0')}.png`);
+  }
 
   for (const mode of HERO_MODES) {
     if (mode.video) urls.add(mode.video);
@@ -67,6 +123,8 @@ function runWhenIdle(fn) {
 
 export function initSiteCache() {
   if (typeof window === 'undefined') return;
+  // Avoid redundant SW registration inside embedded device preview iframes
+  if (window.self !== window.top) return;
 
   const mediaUrls = collectSiteMediaUrls();
   const existing = readManifest();

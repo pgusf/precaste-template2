@@ -1,10 +1,14 @@
 import { useState } from 'react';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
-import MoldShowcaseSection from './components/MoldShowcaseSection';
+import CategoryStripSection from './components/CategoryStripSection';
+import EngineeringDrawings3D from './components/EngineeringDrawings3D';
 import StandardsMarquee from './components/StandardsMarquee';
 import CatalogSection from './components/CatalogSection';
+import CalendarFlipbookSection from './components/CalendarFlipbookSection';
 import FlipbookSection from './components/FlipbookSection';
+import DeviceShowcaseSection from './components/DeviceShowcaseSection';
+import InfrastructureVaultShowcase from './components/InfrastructureVaultShowcase';
 import ServicesSection from './components/ServicesSection';
 import { ProcessWorkflow } from './components/FeaturedAndProcess';
 import { BulletinsSection, KpiBanner, SpecWizard } from './components/SpecsAndBulletins';
@@ -44,15 +48,21 @@ export default function App() {
 
       <main className="flex-1">
         <HeroSection onOpenQuote={handleOpenQuote} />
-        <MoldShowcaseSection onOpenQuote={handleOpenQuote} />
+        <CategoryStripSection onSelectCategory={setActiveCategory} />
+        <EngineeringDrawings3D onOpenQuote={handleOpenQuote} />
         <StandardsMarquee />
-        <CatalogSection
-          activeCat={activeCategory}
-          onSelectCat={setActiveCategory}
-          externalQuery={externalSearch}
-          onClearExternalQuery={() => setExternalSearch('')}
-          onViewProduct={(p) => setActiveProduct(p)}
-        />
+        <div className="md:hidden">
+          <CatalogSection
+            activeCat={activeCategory}
+            onSelectCat={setActiveCategory}
+            externalQuery={externalSearch}
+            onClearExternalQuery={() => setExternalSearch('')}
+            onViewProduct={(p) => setActiveProduct(p)}
+          />
+        </div>
+        <InfrastructureVaultShowcase onOpenQuote={handleOpenQuote} />
+        <DeviceShowcaseSection onOpenQuote={handleOpenQuote} />
+        <CalendarFlipbookSection onOpenQuote={handleOpenQuote} />
         <FlipbookSection
           onOpenQuote={handleOpenQuote}
           onViewProduct={(p) => setActiveProduct(p)}

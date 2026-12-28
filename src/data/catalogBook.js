@@ -162,18 +162,16 @@ export function buildCatalogBook() {
 }
 
 export function buildSpreadIndices(totalPages) {
-  // Returns array of spreads:
-  // spread 0 => [0] (solo front cover)
-  // middle spreads => [1,2], [3,4], ...
-  // last spread => [totalPages-1] (solo back cover if even total)
-  const spreads = [[0]];
-  let i = 1;
-  while (i < totalPages - 1) {
-    spreads.push([i, i + 1]);
-    i += 2;
-  }
-  if (i === totalPages - 1) {
-    spreads.push([totalPages - 1]);
+  // Always pair into 2-page horizontal spreads so spread 0 shows
+  // the Precast Catalog Front Cover on the left and Charter on the right
+  // (no lonely single page on horizontal desktop view).
+  const spreads = [];
+  for (let i = 0; i < totalPages; i += 2) {
+    if (i + 1 < totalPages) {
+      spreads.push([i, i + 1]);
+    } else {
+      spreads.push([i]);
+    }
   }
   return spreads;
 }

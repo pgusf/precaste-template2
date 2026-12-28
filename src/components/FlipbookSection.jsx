@@ -94,22 +94,13 @@ function FrontCover({ onOpenBook }) {
       tabIndex={0}
       onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onOpenBook()}
       aria-label="Open Precast Engineers 2026 Product Catalog"
-      className="group relative w-full h-full min-h-[26.5rem] sm:min-h-[27.5rem] bg-[#013366] text-white flex flex-col justify-between p-5 sm:p-6 cursor-pointer select-none overflow-hidden pe-book-cover-shadow pe-corner-peel-right border-l-[1rem] border-l-[#C90B17]"
+      className="group relative w-full h-full min-h-[23rem] sm:min-h-[24rem] bg-[#013366] text-white flex flex-col justify-between p-4 sm:p-5 cursor-pointer select-none overflow-hidden pe-book-cover-shadow pe-corner-peel-right"
     >
-      {/* Subtle architectural CAD grid on hardcover */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-20"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)',
-          backgroundSize: '2.25rem 2.25rem',
-        }}
-      />
       {/* Embossed red spine highlight */}
       <div className="pointer-events-none absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-[#001833]/50 to-transparent" />
 
       {/* Top cover header */}
-      <div className="relative z-10 flex items-start justify-between gap-4 border-b border-white/25 pb-3">
+      <div className="relative z-10 flex items-start justify-between gap-4 pb-3">
         <img
           src="/images/logo-light.png"
           alt="Precast Engineers"
@@ -134,7 +125,7 @@ function FrontCover({ onOpenBook }) {
           Catch Basins · Manholes · Septic · Trenches · Vaults
         </p>
 
-        <div className="mt-4 bg-white p-3.5 sm:p-4 border-2 border-white flex items-center justify-between gap-4 shadow-[0.5rem_0.5rem_0_rgba(201,11,23,0.9)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+        <div className="mt-4 bg-white p-3.5 sm:p-4 flex items-center justify-between gap-4 shadow-[0_0.5rem_1.75rem_rgba(1,51,102,0.08)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
           <div className="space-y-1 text-[#013366]">
             <div className="font-mono text-[0.625rem] font-bold uppercase tracking-widest text-[#C90B17]">
               34 Pages · 24 Models
@@ -149,13 +140,13 @@ function FrontCover({ onOpenBook }) {
           <img
             src="/images/products/multi-riser-manhole-stack.jpg"
             alt="Precast Manhole Stack"
-            className="w-20 h-20 sm:w-24 sm:h-24 object-contain pe-render-clean shrink-0"
+            className="w-16 h-16 sm:w-20 sm:h-20 object-contain pe-render-clean shrink-0"
           />
         </div>
       </div>
 
       {/* Bottom cover bar */}
-      <div className="relative z-10 flex items-center justify-between gap-3 pt-3 border-t border-white/25">
+      <div className="relative z-10 flex items-center justify-between gap-3 pt-3">
         <span className="font-mono text-[0.625rem] uppercase tracking-[0.2em] text-white/70">
           ASTM · AASHTO · ACI · CSA
         </span>
@@ -170,8 +161,8 @@ function FrontCover({ onOpenBook }) {
 
 function BackCover({ onOpenQuote, onJumpToPage }) {
   return (
-    <div className="relative w-full h-full min-h-[26.5rem] sm:min-h-[27.5rem] bg-[#002247] text-white flex flex-col justify-between p-5 sm:p-6 overflow-hidden pe-book-cover-shadow pe-corner-peel-left border-r-[1rem] border-r-[#C90B17]">
-      <div className="relative z-10 flex items-center justify-between border-b border-white/20 pb-3">
+    <div className="relative w-full h-full min-h-[23rem] sm:min-h-[24rem] bg-[#002247] text-white flex flex-col justify-between p-4 sm:p-5 overflow-hidden pe-book-cover-shadow pe-corner-peel-left">
+      <div className="relative z-10 flex items-center justify-between pb-3">
         <span className="font-mono text-[0.625rem] font-bold uppercase tracking-[0.25em] text-[#C90B17]">
           Back Cover · Engineering Desk
         </span>
@@ -197,7 +188,7 @@ function BackCover({ onOpenQuote, onJumpToPage }) {
           Dedicated to empowering precast concrete producers across the United States and Canada with PE-stamped engineering, production shop drawings, and modular foundry systems.
         </p>
 
-        <div className="space-y-1.5 font-mono text-xs border-t border-white/15 pt-3">
+        <div className="space-y-1.5 font-mono text-xs pt-3">
           <div className="flex items-center gap-3">
             <Mail className="w-4 h-4 text-[#C90B17] shrink-0" />
             <span>{COMPANY.email}</span>
@@ -225,7 +216,7 @@ function BackCover({ onOpenQuote, onJumpToPage }) {
         </button>
       </div>
 
-      <div className="relative z-10 pt-3 border-t border-white/20 flex items-center justify-between font-mono text-[0.625rem] text-white/60 uppercase">
+      <div className="relative z-10 pt-3 flex items-center justify-between font-mono text-[0.625rem] text-white/60 uppercase">
         <span>© 2026 Precast Engineers™</span>
         <span>Click Left To Turn Back</span>
       </div>
@@ -235,9 +226,9 @@ function BackCover({ onOpenQuote, onJumpToPage }) {
 
 function CharterPage() {
   return (
-    <div className="w-full h-full min-h-[26.5rem] sm:min-h-[27.5rem] bg-[#F0F4F8] text-[#013366] flex flex-col justify-between p-5 sm:p-6 border border-[#013366]/15">
+    <div className="w-full h-full min-h-[23rem] sm:min-h-[24rem] bg-[#F0F4F8] text-[#013366] flex flex-col justify-between p-4 sm:p-5">
       <div>
-        <div className="flex items-center justify-between pb-2.5 border-b-2 border-[#013366] font-mono text-[0.625rem] uppercase tracking-[0.2em]">
+        <div className="flex items-center justify-between pb-2.5 font-mono text-[0.625rem] uppercase tracking-[0.2em]">
           <span className="font-bold text-[#C90B17]">Inside Cover · Notice</span>
           <span>PE-2026 · REV 04</span>
         </div>
@@ -259,7 +250,7 @@ function CharterPage() {
           ].map(([k, v]) => (
             <div
               key={k}
-              className="bg-white border border-[#013366]/15 px-3 py-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 font-mono text-[0.625rem]"
+              className="bg-white px-3 py-1.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 font-mono text-[0.625rem]"
             >
               <span className="text-[#013366]/65 uppercase text-[0.5625rem]">{k}</span>
               <span className="font-bold text-[#013366] sm:text-right">{v}</span>
@@ -273,7 +264,7 @@ function CharterPage() {
         </div>
       </div>
 
-      <div className="pt-2.5 border-t border-[#013366]/20 flex items-center justify-between font-mono text-[0.625rem] uppercase text-[#013366]/65">
+      <div className="pt-2.5 flex items-center justify-between font-mono text-[0.625rem] uppercase text-[#013366]/65">
         <span>Precast Engineers™ Manual</span>
         <span className="font-bold text-[#013366]">Page 02</span>
       </div>
@@ -283,9 +274,9 @@ function CharterPage() {
 
 function TocPage({ page, onJumpToPage }) {
   return (
-    <div className="w-full h-full min-h-[26.5rem] sm:min-h-[27.5rem] bg-white text-[#013366] flex flex-col justify-between p-5 sm:p-6 border border-[#013366]/15">
+    <div className="w-full h-full min-h-[23rem] sm:min-h-[24rem] bg-white text-[#013366] flex flex-col justify-between p-4 sm:p-5">
       <div>
-        <div className="flex items-center justify-between pb-2.5 border-b-2 border-[#013366] font-mono text-[0.625rem] uppercase tracking-[0.2em]">
+        <div className="flex items-center justify-between pb-2.5 font-mono text-[0.625rem] uppercase tracking-[0.2em]">
           <span className="font-bold text-[#C90B17]">Catalog Index</span>
           <span>Contents</span>
         </div>
@@ -297,7 +288,7 @@ function TocPage({ page, onJumpToPage }) {
           Select any line to jump straight there — or click the page corner to flip ahead.
         </p>
 
-        <div className="mt-3 border border-[#013366]/20 divide-y divide-[#013366]/15">
+        <div className="mt-3">
           {page.entries.map((ent) => (
             <button
               key={ent.id}
@@ -346,7 +337,7 @@ function TocPage({ page, onJumpToPage }) {
         </div>
       </div>
 
-      <div className="pt-2.5 border-t border-[#013366]/20 flex items-center justify-between font-mono text-[0.625rem] uppercase text-[#013366]/65">
+      <div className="pt-2.5 flex items-center justify-between font-mono text-[0.625rem] uppercase text-[#013366]/65">
         <span>2026 Master Catalog</span>
         <span className="font-bold text-[#013366]">Page 03</span>
       </div>
@@ -357,13 +348,12 @@ function TocPage({ page, onJumpToPage }) {
 function SectionCoverPage({ page }) {
   const { section, unitCount, pageNo } = page;
   return (
-    <div className="relative w-full h-full min-h-[26.5rem] sm:min-h-[27.5rem] bg-[#013366] text-white flex flex-col justify-between p-5 sm:p-6 overflow-hidden border border-[#013366]">
-      <div className="pointer-events-none absolute top-0 left-0 right-0 h-2 bg-[#C90B17]" />
+    <div className="relative w-full h-full min-h-[23rem] sm:min-h-[24rem] bg-[#013366] text-white flex flex-col justify-between p-4 sm:p-5 overflow-hidden">
       <div className="pointer-events-none absolute -right-4 -bottom-6 font-display text-[7.5rem] sm:text-[9rem] font-bold leading-none text-white/[0.06] select-none">
         {section.num}
       </div>
 
-      <div className="relative z-10 flex items-center justify-between pb-2.5 border-b border-white/25 font-mono text-[0.625rem] uppercase tracking-[0.2em]">
+      <div className="relative z-10 flex items-center justify-between pb-2.5 font-mono text-[0.625rem] uppercase tracking-[0.2em]">
         <span className="font-bold text-[#C90B17] bg-white px-2 py-0.5">Section {section.num}</span>
         <span>{unitCount} Product Sheets</span>
       </div>
@@ -379,7 +369,7 @@ function SectionCoverPage({ page }) {
           {section.description}
         </p>
 
-        <div className="mt-3 bg-white p-2.5 flex items-center justify-center aspect-[16/8] max-h-[11rem] border-l-4 border-l-[#C90B17]">
+        <div className="mt-2.5 bg-white p-2 flex items-center justify-center aspect-[16/8] max-h-[8.5rem]">
           <img
             src={section.heroImage}
             alt={section.title}
@@ -391,7 +381,7 @@ function SectionCoverPage({ page }) {
           {section.highlights.map((h) => (
             <div
               key={h}
-              className="px-2 py-1.5 bg-[#002247] border border-white/20 font-mono text-[0.5625rem] uppercase text-center font-bold flex items-center justify-center gap-1"
+              className="px-2 py-1.5 bg-[#002247] font-mono text-[0.5625rem] uppercase text-center font-bold flex items-center justify-center gap-1"
             >
               <Check className="w-3 h-3 text-[#C90B17] shrink-0" />
               <span className="leading-tight">{h}</span>
@@ -400,7 +390,7 @@ function SectionCoverPage({ page }) {
         </div>
       </div>
 
-      <div className="relative z-10 pt-3 border-t border-white/20 flex items-center justify-between font-mono text-[0.625rem] uppercase text-white/65">
+      <div className="relative z-10 pt-3 flex items-center justify-between font-mono text-[0.625rem] uppercase text-white/65">
         <span>Section Divider</span>
         <span className="font-bold text-white">Page {String(pageNo).padStart(2, '0')}</span>
       </div>
@@ -411,16 +401,12 @@ function SectionCoverPage({ page }) {
 function ProductDrawingSheet({ page, onOpenQuote, onViewProduct }) {
   const { product, dwgNo, sectionNum, sectionTitle, pageNo } = page;
   return (
-    <div className="w-full h-full min-h-[26.5rem] sm:min-h-[27.5rem] bg-white text-[#013366] flex flex-col justify-between p-3 sm:p-4 border border-[#013366]/20">
-      {/* Outer CAD drawing frame border */}
-      <div className="flex-1 flex flex-col justify-between border-2 border-[#013366]/80 p-3 relative">
-        {/* Blueprint micro corner ticks */}
-        <span className="pointer-events-none absolute -top-1 -left-1 w-2.5 h-2.5 bg-[#C90B17]" />
-        <span className="pointer-events-none absolute -bottom-1 -right-1 w-2.5 h-2.5 bg-[#013366]" />
-
+    <div className="w-full h-full min-h-[23rem] sm:min-h-[24rem] bg-white text-[#013366] flex flex-col justify-between p-2.5 sm:p-3">
+      {/* Subtle 1px CAD drawing frame */}
+      <div className="flex-1 flex flex-col justify-between border border-[#013366]/12 rounded-[0.25rem] p-2.5 relative">
         {/* Running title header */}
         <div>
-          <div className="flex items-start justify-between gap-2 pb-2 border-b-2 border-[#013366]">
+          <div className="flex items-start justify-between gap-2 pb-2 border-b border-[#013366]/10">
             <div className="min-w-0">
               <div className="font-mono text-[0.5625rem] font-bold uppercase tracking-[0.2em] text-[#C90B17]">
                 SEC {sectionNum} · {sectionTitle}
@@ -438,11 +424,11 @@ function ProductDrawingSheet({ page, onOpenQuote, onViewProduct }) {
           </div>
 
           {/* Drawing viewport with crisp CAD callouts */}
-          <div className="relative my-2 bg-white border border-dashed border-[#013366]/25 p-2 aspect-[16/8] max-h-[10.5rem] w-full flex items-center justify-center">
+          <div className="relative my-1.5 bg-[#FAFCFF] border border-[#013366]/8 rounded-[0.25rem] p-1.5 aspect-[16/8] max-h-[8.25rem] w-full flex items-center justify-center">
             <span className="absolute top-1.5 left-2 px-1.5 py-0.5 bg-[#C90B17] text-white font-mono text-[0.5625rem] font-bold uppercase">
               {product.loadRating}
             </span>
-            <span className="absolute top-1.5 right-2 px-1.5 py-0.5 bg-[#F0F4F8] border border-[#013366]/20 font-mono text-[0.5rem] font-bold uppercase text-[#013366]">
+            <span className="absolute top-1.5 right-2 px-1.5 py-0.5 bg-[#F0F4F8] font-mono text-[0.5rem] font-bold uppercase text-[#013366]">
               ISO 3D · REV 04
             </span>
             <img
@@ -465,7 +451,7 @@ function ProductDrawingSheet({ page, onOpenQuote, onViewProduct }) {
 
         {/* Authentic CAD Title-Block Spec Table (ZERO prices!) */}
         <div className="mt-3 space-y-2.5">
-          <div className="border border-[#013366]/30 grid grid-cols-2 text-[0.625rem] font-mono">
+          <div className="grid grid-cols-2 border border-[#013366]/10 rounded-[0.25rem] overflow-hidden text-[0.625rem] font-mono">
             {[
               ['Governing Code', product.standard],
               ['Concrete Mix', product.strength],
@@ -474,9 +460,9 @@ function ProductDrawingSheet({ page, onOpenQuote, onViewProduct }) {
             ].map(([k, v], i) => (
               <div
                 key={k}
-                className={`px-2.5 py-1.5 ${i % 2 === 0 ? 'border-r border-[#013366]/20' : ''} ${
-                  i < 2 ? 'border-b border-[#013366]/20' : ''
-                } ${i === 0 || i === 3 ? 'bg-[#F0F4F8]' : 'bg-white'}`}
+                className={`px-2.5 py-1.5 ${i % 2 === 0 ? 'border-r border-[#013366]/8' : ''} ${
+                  i < 2 ? 'border-b border-[#013366]/8' : ''
+                } ${i === 0 || i === 3 ? 'bg-[#F4F8FC]' : 'bg-white'}`}
               >
                 <span className="block text-[0.5rem] uppercase text-[#013366]/55">{k}</span>
                 <span className="font-bold text-[#013366] truncate block">{v}</span>
@@ -484,7 +470,7 @@ function ProductDrawingSheet({ page, onOpenQuote, onViewProduct }) {
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#013366]/25">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#013366]/8">
             <span className="font-mono text-[0.5625rem] uppercase text-[#013366]/65 truncate">
               {product.drawingFormat} · No Public Price
             </span>
@@ -496,7 +482,7 @@ function ProductDrawingSheet({ page, onOpenQuote, onViewProduct }) {
                     e.stopPropagation();
                     onViewProduct(product);
                   }}
-                  className="inline-flex items-center gap-1 px-2 py-1.5 bg-white border border-[#013366] hover:bg-[#013366] text-[#013366] hover:text-white font-mono text-[0.5625rem] font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2 py-1.5 rounded-[0.25rem] border border-[#013366]/15 bg-white hover:bg-[#013366] hover:border-[#013366] text-[#013366] hover:text-white font-mono text-[0.5625rem] font-bold uppercase tracking-wider transition-colors cursor-pointer"
                 >
                   <Eye className="w-3 h-3" />
                   Spec
@@ -508,7 +494,7 @@ function ProductDrawingSheet({ page, onOpenQuote, onViewProduct }) {
                   e.stopPropagation();
                   onOpenQuote(product);
                 }}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#C90B17] hover:bg-[#013366] text-white font-mono text-[0.5625rem] font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-[0.25rem] bg-[#C90B17] hover:bg-[#013366] text-white font-mono text-[0.5625rem] font-bold uppercase tracking-wider transition-colors cursor-pointer"
               >
                 Request Quote
                 <ArrowUpRight className="w-3 h-3" />
@@ -529,9 +515,9 @@ function ProductDrawingSheet({ page, onOpenQuote, onViewProduct }) {
 
 function QuoteGuidePage({ pageNo, onOpenQuote }) {
   return (
-    <div className="w-full h-full min-h-[26.5rem] sm:min-h-[27.5rem] bg-[#F0F4F8] text-[#013366] flex flex-col justify-between p-5 sm:p-6 border border-[#013366]/15">
+    <div className="w-full h-full min-h-[23rem] sm:min-h-[24rem] bg-[#F0F4F8] text-[#013366] flex flex-col justify-between p-4 sm:p-5">
       <div>
-        <div className="flex items-center justify-between pb-2.5 border-b-2 border-[#013366] font-mono text-[0.625rem] uppercase tracking-[0.2em]">
+        <div className="flex items-center justify-between pb-2.5 font-mono text-[0.625rem] uppercase tracking-[0.2em]">
           <span className="font-bold text-[#C90B17]">Ordering &amp; Submittals</span>
           <span>RFQ Guide</span>
         </div>
@@ -550,7 +536,7 @@ function QuoteGuidePage({ pageNo, onOpenQuote }) {
             ['03', 'Receive Proposal', 'Written quotation & engineering schedule delivered within 24 business hours.'],
             ['04', 'PE-Stamped Release', 'Final DWG, PDF shop sheets, rebar schedules, and stamped calcs ready for pour.'],
           ].map(([n, t, d]) => (
-            <div key={n} className="bg-white border border-[#013366]/15 p-2 flex items-start gap-2.5">
+            <div key={n} className="bg-white p-2 flex items-start gap-2.5">
               <span className="w-6 h-6 bg-[#013366] text-white font-mono text-[0.6875rem] font-bold flex items-center justify-center shrink-0">
                 {n}
               </span>
@@ -575,7 +561,7 @@ function QuoteGuidePage({ pageNo, onOpenQuote }) {
         </button>
       </div>
 
-      <div className="pt-3 border-t border-[#013366]/20 flex items-center justify-between font-mono text-[0.625rem] uppercase text-[#013366]/65">
+      <div className="pt-3 flex items-center justify-between font-mono text-[0.625rem] uppercase text-[#013366]/65">
         <span>Precast Engineers™</span>
         <span className="font-bold text-[#013366]">Page {String(pageNo).padStart(2, '0')}</span>
       </div>
@@ -803,7 +789,7 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
     if (!page) return null;
     switch (page.kind) {
       case 'cover':
-        return <FrontCover onOpenBook={() => jumpToPage(2)} />;
+        return <FrontCover onOpenBook={() => (viewMode === 'spread' ? goNext() : jumpToPage(2))} />;
       case 'charter':
         return <CharterPage />;
       case 'toc':
@@ -836,16 +822,16 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
     <section
       id="flipbook"
       ref={containerRef}
-      className={`w-full pe-grid-dark text-white border-b-4 border-[#C90B17] scroll-mt-24 ${
-        isFullscreen ? 'fixed inset-0 z-[200] overflow-y-auto py-3' : 'py-6 sm:py-8 md:py-9'
+      className={`w-full pe-grid-dark text-white border-b border-white/10 scroll-mt-16 ${
+        isFullscreen ? 'fixed inset-0 z-[200] overflow-y-auto py-3' : 'py-7 sm:py-8 md:py-9'
       }`}
     >
       <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8">
         {/* Heading + Quick Actions */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-3 border-b border-white/20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-3 border-b border-white/10">
           <div>
-            <div className="inline-flex items-center gap-2 font-mono text-[0.6875rem] font-bold uppercase tracking-[0.22em] text-[#C90B17]">
-              <BookOpen className="w-4 h-4" />
+            <div className="pe-eyebrow-dark">
+              <BookOpen className="w-3.5 h-3.5" />
               Interactive 3D Master Product Catalog
             </div>
             <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight leading-none mt-1">
@@ -860,7 +846,7 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
             <button
               type="button"
               onClick={() => onOpenQuote(activeProductForQuote)}
-              className="h-10 px-4 bg-[#C90B17] hover:bg-white text-white hover:text-[#013366] font-mono text-[0.6875rem] font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="h-9 px-4 rounded-[0.25rem] bg-[#C90B17] hover:bg-white text-white hover:text-[#013366] font-mono text-[0.6875rem] font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               {activeProductForQuote ? `Quote ${activeProductForQuote.code}` : 'Request Quotation'}
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -868,7 +854,7 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
             <button
               type="button"
               onClick={() => window.print()}
-              className="h-10 px-3.5 bg-[#002247] hover:bg-white/15 border border-white/25 font-mono text-[0.6875rem] font-bold uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer"
+              className="h-9 px-3.5 rounded-[0.25rem] border border-white/15 bg-white/[0.06] hover:bg-white/15 font-mono text-[0.6875rem] font-bold uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5" />
               Print
@@ -894,10 +880,10 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
                 key={tab.id}
                 type="button"
                 onClick={() => jumpToPage(tab.page)}
-                className={`px-2.5 py-1.5 font-mono text-[0.625rem] font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
+                className={`px-2.5 py-1.5 rounded-[0.25rem] border font-mono text-[0.625rem] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                   active
-                    ? 'bg-white text-[#013366] border-white border-b-[0.1875rem] border-b-[#C90B17]'
-                    : 'bg-[#002247] text-white/75 border-white/20 hover:border-[#C90B17] hover:text-white'
+                    ? 'bg-white border-white text-[#013366] shadow-sm'
+                    : 'bg-white/[0.04] border-white/10 text-white/75 hover:text-white hover:bg-white/[0.09]'
                 }`}
               >
                 {tab.label}
@@ -910,7 +896,7 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
         <div
           onPointerDown={onPointerDown}
           onPointerUp={onPointerUp}
-          className="relative mt-3 bg-[#001833] border-2 border-white/25 px-3 sm:px-8 md:px-12 py-4 sm:py-5 overflow-hidden"
+          className="relative mt-3 bg-[#001833] border border-white/12 px-3 sm:px-6 md:px-10 py-3.5 sm:py-4 overflow-hidden rounded-t-[0.375rem]"
         >
           {/* Floating Left Edge Arrow */}
           <button
@@ -918,11 +904,11 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
             disabled={!canPrev}
             onClick={goPrev}
             aria-label="Previous page"
-            className={`hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-30 w-10 h-16 items-center justify-center border border-white/30 transition-colors ${
-              canPrev
-                ? 'bg-[#013366] hover:bg-[#C90B17] text-white cursor-pointer'
-                : 'bg-[#002247]/40 text-white/25 cursor-not-allowed'
-            }`}
+            className={`hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-30 w-10 h-16 items-center justify-center transition-colors ${
+ canPrev
+ ? 'bg-[#013366] hover:bg-[#C90B17] text-white cursor-pointer'
+ : 'bg-[#002247]/40 text-white/25 cursor-not-allowed'
+ }`}
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -933,11 +919,11 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
             disabled={!canNext}
             onClick={goNext}
             aria-label="Next page"
-            className={`hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-30 w-10 h-16 items-center justify-center border border-white/30 transition-colors ${
-              canNext
-                ? 'bg-[#013366] hover:bg-[#C90B17] text-white cursor-pointer'
-                : 'bg-[#002247]/40 text-white/25 cursor-not-allowed'
-            }`}
+            className={`hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-30 w-10 h-16 items-center justify-center transition-colors ${
+ canNext
+ ? 'bg-[#013366] hover:bg-[#C90B17] text-white cursor-pointer'
+ : 'bg-[#002247]/40 text-white/25 cursor-not-allowed'
+ }`}
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -946,7 +932,11 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
           <div className="mb-2 flex items-center justify-between font-mono text-[0.625rem] uppercase tracking-[0.18em] text-white/60">
             <span>{canPrev ? '← Click Left Page: Prev' : 'Start of Catalog'}</span>
             <span className="hidden md:inline text-white/80 font-bold">
-              {isSoloPage ? (currentPageNo === 1 ? 'Front Hardcover' : 'Back Hardcover') : `Spread: Pages ${activeIndices[0] + 1}–${activeIndices[1] + 1}`}
+              {isSoloPage
+                ? `Page ${currentPageNo} of ${pages.length}`
+                : activeIndices[0] === 0
+                  ? 'Spread: Cover & Charter (Pages 1–2)'
+                  : `Spread: Pages ${activeIndices[0] + 1}–${activeIndices[1] + 1}`}
             </span>
             <span>{canNext ? 'Click Right Page: Next →' : 'End of Catalog'}</span>
           </div>
@@ -956,12 +946,12 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
             <div
               style={{ transform: `scale(${zoom})`, transformOrigin: 'top center' }}
               className={`relative transition-transform duration-200 ${
-                turnAnim?.mode === 'cover' ? 'pe-cover-enter' : ''
-              } ${
-                isSoloPage
-                  ? 'w-full max-w-[33.125rem]'
-                  : 'w-full max-w-[70rem] grid grid-cols-1 md:grid-cols-2'
-              }`}
+ turnAnim?.mode === 'cover' ? 'pe-cover-enter' : ''
+ } ${
+ isSoloPage
+ ? 'w-full max-w-[28rem]'
+ : 'w-full max-w-[60rem] grid grid-cols-1 md:grid-cols-2'
+ }`}
             >
               {isSoloPage ? (
                 <div
@@ -971,8 +961,8 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
                     else goPrev();
                   }}
                   className={`relative ${canNext || canPrev ? 'cursor-pointer' : ''} ${
-                    currentPageNo === pages.length ? 'pe-corner-peel-left' : 'pe-corner-peel-right'
-                  }`}
+ currentPageNo === pages.length ? 'pe-corner-peel-left' : 'pe-corner-peel-right'
+ }`}
                 >
                   {renderPage(pages[activeIndices[0]])}
 
@@ -981,10 +971,10 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
                     <div
                       key={`single-${turnAnim.frontIdx}-${turnAnim.backIdx}`}
                       className={`pe-turning-leaf ${
-                        turnAnim.dir === 'next'
-                          ? 'pe-turning-leaf--single-next'
-                          : 'pe-turning-leaf--single-prev'
-                      }`}
+ turnAnim.dir === 'next'
+ ? 'pe-turning-leaf--single-next'
+ : 'pe-turning-leaf--single-prev'
+ }`}
                     >
                       <div className="pe-leaf-face">{renderPage(pages[turnAnim.frontIdx])}</div>
                     </div>
@@ -993,11 +983,7 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
               ) : (
                 <>
                   {/* Center hardcover spine hinge shadow */}
-                  <div className="hidden md:flex flex-col justify-between py-6 pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-[0.875rem] z-20 bg-gradient-to-r from-[#013366]/10 via-[#013366]/35 to-[#013366]/10">
-                    {[0, 1, 2, 3].map((r) => (
-                      <span key={r} className="w-full h-[0.125rem] bg-[#013366]/20" />
-                    ))}
-                  </div>
+                  <div className="hidden md:block pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-[0.875rem] z-20 bg-gradient-to-r from-[#013366]/8 via-[#013366]/22 to-[#013366]/8" />
 
                   {/* LEFT PAGE — Click turns PREVIOUS */}
                   <div
@@ -1008,8 +994,8 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
                     aria-label={`Page ${activeIndices[0] + 1} — click to turn to previous page`}
                     style={{ boxShadow: buildPaperStackShadow(leftStackLayers, 'left') }}
                     className={`group relative select-none ${
-                      canPrev ? 'cursor-pointer pe-corner-peel-left' : 'cursor-default'
-                    }`}
+ canPrev ? 'cursor-pointer pe-corner-peel-left' : 'cursor-default'
+ }`}
                   >
                     {renderPage(pages[activeIndices[0]])}
                     {canPrev && (
@@ -1028,8 +1014,8 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
                     aria-label={`Page ${activeIndices[1] + 1} — click to turn to next page`}
                     style={{ boxShadow: buildPaperStackShadow(rightStackLayers, 'right') }}
                     className={`group relative select-none ${
-                      canNext ? 'cursor-pointer pe-corner-peel-right' : 'cursor-default'
-                    }`}
+ canNext ? 'cursor-pointer pe-corner-peel-right' : 'cursor-default'
+ }`}
                   >
                     {renderPage(pages[activeIndices[1]])}
                     {canNext && (
@@ -1046,13 +1032,13 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
                       <div
                         key={`leaf-${turnAnim.dir}-${turnAnim.frontIdx}-${turnAnim.backIdx}`}
                         className={`hidden md:block pe-turning-leaf ${
-                          turnAnim.dir === 'next' ? 'pe-turning-leaf--next' : 'pe-turning-leaf--prev'
-                        }`}
+ turnAnim.dir === 'next' ? 'pe-turning-leaf--next' : 'pe-turning-leaf--prev'
+ }`}
                       >
-                        <div className="pe-leaf-face border border-[#013366]/20">
+                        <div className="pe-leaf-face">
                           {renderPage(pages[turnAnim.frontIdx])}
                         </div>
-                        <div className="pe-leaf-face pe-leaf-face--back border border-[#013366]/20">
+                        <div className="pe-leaf-face pe-leaf-face--back">
                           {renderPage(pages[turnAnim.backIdx])}
                         </div>
                       </div>
@@ -1082,7 +1068,7 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
         </div>
 
         {/* BOTTOM INDUSTRIAL FLIPBOOK TOOLBAR */}
-        <div className="bg-[#002247] border-x-2 border-b-2 border-white/25 px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-3">
+        <div className="bg-[#002247] border-x border-b border-white/12 px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-3 rounded-b-[0.375rem]">
           {/* Pagination controls */}
           <div className="flex items-center gap-1.5">
             <button
@@ -1090,7 +1076,7 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
               disabled={!canPrev}
               onClick={() => jumpToPage(1)}
               aria-label="First page"
-              className="w-9 h-9 flex items-center justify-center bg-[#013366] border border-white/20 hover:bg-[#C90B17] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed transition-colors"
+              className="w-9 h-9 flex items-center justify-center bg-[#013366] hover:bg-[#C90B17] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed transition-colors"
             >
               <ChevronsLeft className="w-4 h-4" />
             </button>
@@ -1099,7 +1085,7 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
               disabled={!canPrev}
               onClick={goPrev}
               aria-label="Previous spread"
-              className="h-9 px-3 flex items-center gap-1 bg-[#013366] border border-white/20 hover:bg-[#C90B17] disabled:opacity-35 font-mono text-[0.6875rem] font-bold uppercase cursor-pointer disabled:cursor-not-allowed transition-colors"
+              className="h-9 px-3 flex items-center gap-1 bg-[#013366] hover:bg-[#C90B17] disabled:opacity-35 font-mono text-[0.6875rem] font-bold uppercase cursor-pointer disabled:cursor-not-allowed transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
               <span className="hidden sm:inline">Prev</span>
@@ -1114,7 +1100,7 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
                 value={pageInput}
                 onChange={(e) => setPageInput(e.target.value)}
                 aria-label="Go to page number"
-                className="w-12 h-8 text-center bg-white text-[#013366] font-bold border border-white focus:border-[#C90B17] focus:outline-none"
+                className="w-12 h-8 text-center bg-white text-[#013366] font-bold focus:outline-none"
               />
               <span className="text-white/75">/ {pages.length}</span>
             </form>
@@ -1134,7 +1120,7 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
               disabled={!canNext}
               onClick={() => jumpToPage(pages.length)}
               aria-label="Last page"
-              className="w-9 h-9 flex items-center justify-center bg-[#013366] border border-white/20 hover:bg-[#C90B17] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed transition-colors"
+              className="w-9 h-9 flex items-center justify-center bg-[#013366] hover:bg-[#C90B17] disabled:opacity-35 cursor-pointer disabled:cursor-not-allowed transition-colors"
             >
               <ChevronsRight className="w-4 h-4" />
             </button>
@@ -1145,11 +1131,11 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
             <button
               type="button"
               onClick={() => setShowThumbs((v) => !v)}
-              className={`h-9 px-3 flex items-center gap-1.5 border font-mono text-[0.625rem] font-bold uppercase cursor-pointer transition-colors ${
-                showThumbs
-                  ? 'bg-[#C90B17] border-[#C90B17] text-white'
-                  : 'bg-[#013366] border-white/20 hover:border-white text-white'
-              }`}
+              className={`h-9 px-3 flex items-center gap-1.5 font-mono text-[0.625rem] font-bold uppercase cursor-pointer transition-colors ${
+ showThumbs
+ ? 'bg-[#C90B17] text-white'
+ : 'bg-[#013366] text-white'
+ }`}
             >
               <Grid3X3 className="w-3.5 h-3.5" />
               Pages
@@ -1158,7 +1144,7 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
             <button
               type="button"
               onClick={() => setViewMode((m) => (m === 'spread' ? 'single' : 'spread'))}
-              className="hidden md:inline-flex h-9 px-3 items-center bg-[#013366] border border-white/20 hover:border-white font-mono text-[0.625rem] font-bold uppercase cursor-pointer"
+              className="hidden md:inline-flex h-9 px-3 items-center bg-[#013366] font-mono text-[0.625rem] font-bold uppercase cursor-pointer"
             >
               {viewMode === 'spread' ? '2-Page Spread' : 'Single Page'}
             </button>
@@ -1168,16 +1154,16 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
               onClick={() => setSoundOn((s) => !s)}
               aria-label={soundOn ? 'Mute page flip sound' : 'Enable page flip sound'}
               title={soundOn ? 'Page flip sound ON' : 'Page flip sound OFF'}
-              className={`w-9 h-9 flex items-center justify-center border cursor-pointer transition-colors ${
-                soundOn
-                  ? 'bg-[#013366] border-white/20 hover:bg-[#C90B17]'
-                  : 'bg-[#001833] border-white/15 text-white/45 hover:text-white'
-              }`}
+              className={`w-9 h-9 flex items-center justify-center cursor-pointer transition-colors ${
+ soundOn
+ ? 'bg-[#013366] hover:bg-[#C90B17]'
+ : 'bg-[#001833] text-white/45 hover:text-white'
+ }`}
             >
               {soundOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
             </button>
 
-            <div className="hidden sm:flex items-center border border-white/20 bg-[#013366]">
+            <div className="hidden sm:flex items-center bg-[#013366]">
               <button
                 type="button"
                 onClick={() => setZoom((z) => Math.max(0.8, Number((z - 0.1).toFixed(1))))}
@@ -1201,9 +1187,9 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
               type="button"
               onClick={() => setAutoplay((a) => !a)}
               aria-label={autoplay ? 'Pause autoplay' : 'Start autoplay'}
-              className={`h-9 px-3 flex items-center gap-1.5 border font-mono text-[0.625rem] font-bold uppercase cursor-pointer transition-colors ${
-                autoplay ? 'bg-[#C90B17] border-[#C90B17]' : 'bg-[#013366] border-white/20 hover:border-white'
-              }`}
+              className={`h-9 px-3 flex items-center gap-1.5 font-mono text-[0.625rem] font-bold uppercase cursor-pointer transition-colors ${
+ autoplay ? 'bg-[#C90B17] ' : 'bg-[#013366] '
+ }`}
             >
               {autoplay ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
               <span className="hidden sm:inline">{autoplay ? 'Stop' : 'Auto'}</span>
@@ -1213,7 +1199,7 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
               type="button"
               onClick={toggleFullscreen}
               aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen catalog'}
-              className="w-9 h-9 flex items-center justify-center bg-[#013366] border border-white/20 hover:bg-[#C90B17] cursor-pointer"
+              className="w-9 h-9 flex items-center justify-center bg-[#013366] hover:bg-[#C90B17] cursor-pointer"
             >
               {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
             </button>
@@ -1222,7 +1208,7 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
 
         {/* Collapsible Thumbnail Sheet Strip */}
         {showThumbs && (
-          <div className="bg-[#001833] border-x-2 border-b-2 border-white/25 p-4">
+          <div className="bg-[#001833] border-x border-b border-white/12 p-4 rounded-b-[0.375rem]">
             <div className="flex items-center justify-between mb-3">
               <span className="font-mono text-[0.625rem] font-bold uppercase tracking-[0.2em] text-white/75">
                 All {pages.length} Catalog Pages — Click to Jump
@@ -1247,11 +1233,11 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
                       jumpToPage(p.pageNo);
                       setShowThumbs(false);
                     }}
-                    className={`flex flex-col border transition-colors cursor-pointer ${
-                      isActive
-                        ? 'border-[#C90B17] bg-[#C90B17]'
-                        : 'border-white/20 bg-white hover:border-[#C90B17]'
-                    }`}
+                    className={`flex flex-col transition-colors cursor-pointer ${
+ isActive
+ ? ' bg-[#C90B17]'
+ : ' bg-white '
+ }`}
                   >
                     <div className="h-12 p-1 bg-white flex items-center justify-center">
                       {p.thumbImage ? (
@@ -1266,8 +1252,8 @@ export default function FlipbookSection({ onOpenQuote, onViewProduct }) {
                     </div>
                     <div
                       className={`px-1 py-0.5 font-mono text-[0.5rem] font-bold uppercase text-center truncate w-full ${
-                        isActive ? 'bg-[#C90B17] text-white' : 'bg-[#002247] text-white/80'
-                      }`}
+ isActive ? 'bg-[#C90B17] text-white' : 'bg-[#002247] text-white/80'
+ }`}
                     >
                       p.{p.pageNo} · {p.thumbLabel}
                     </div>

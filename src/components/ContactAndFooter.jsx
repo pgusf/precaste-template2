@@ -31,15 +31,15 @@ export function ContactTerminal() {
   return (
     <section
       id="contact"
-      className="w-full pe-grid-dark text-white py-7 sm:py-9 md:py-10 border-b-4 border-[#C90B17] scroll-mt-24"
+      className="w-full pe-grid-dark text-white py-7 sm:py-9 md:py-10 scroll-mt-16 border-b border-white/10"
     >
       <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-7 items-start">
           {/* LEFT: Direct desk selector */}
           <div className="md:col-span-5 space-y-4">
             <div>
-              <div className="inline-flex items-center gap-2 font-mono text-[0.6875rem] font-bold uppercase tracking-[0.22em] text-[#C90B17]">
-                <ShieldCheck className="w-4 h-4" />
+              <div className="pe-eyebrow-dark">
+                <ShieldCheck className="w-3.5 h-3.5" />
                 Contact Terminal
               </div>
               <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight text-white mt-1 leading-none">
@@ -50,7 +50,7 @@ export function ContactTerminal() {
               </p>
             </div>
 
-            <div className="space-y-1.5">
+            <div className="space-y-1">
               {NEED_OPTIONS.map((opt) => {
                 const active = selectedNeed === opt;
                 return (
@@ -58,16 +58,16 @@ export function ContactTerminal() {
                     key={opt}
                     type="button"
                     onClick={() => setSelectedNeed(opt)}
-                    className={`w-full px-3.5 py-2 text-left flex items-center justify-between border font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                    className={`w-full px-3.5 py-2 rounded-[0.25rem] border text-left flex items-center justify-between font-mono text-[0.6875rem] font-bold uppercase tracking-wider transition-all cursor-pointer ${
                       active
-                        ? 'bg-white text-[#013366] border-white border-l-4 border-l-[#C90B17]'
-                        : 'bg-[#002247] text-white/80 border-white/20 hover:border-[#C90B17] hover:text-white'
+                        ? 'bg-white border-white text-[#013366] shadow-sm'
+                        : 'bg-white/[0.04] border-white/10 text-white/80 hover:text-white hover:bg-white/[0.08]'
                     }`}
                   >
                     <span>{opt}</span>
                     <span
-                      className={`w-3 h-3 border ${
-                        active ? 'bg-[#C90B17] border-[#C90B17]' : 'border-white/40'
+                      className={`w-2.5 h-2.5 rounded-full border ${
+                        active ? 'bg-[#C90B17] border-[#C90B17]' : 'border-white/35'
                       }`}
                     />
                   </button>
@@ -75,12 +75,12 @@ export function ContactTerminal() {
               })}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-2 pt-1 font-mono text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-1.5 pt-1 font-mono text-[0.6875rem]">
               <a
                 href={`mailto:${COMPANY.email}`}
-                className="flex items-center gap-3 p-2.5 bg-[#001833] border border-white/20 hover:border-[#C90B17] transition-colors"
+                className="flex items-center gap-2.5 p-2.5 rounded-[0.25rem] border border-white/10 bg-[#001833]/75 hover:border-[#C90B17]/50 transition-colors"
               >
-                <Mail className="w-4 h-4 text-[#C90B17] shrink-0" />
+                <Mail className="w-3.5 h-3.5 text-[#C90B17] shrink-0" />
                 <div>
                   <div className="text-[0.5625rem] text-white/55 uppercase">General &amp; RFQs</div>
                   <div className="font-bold text-white">{COMPANY.email}</div>
@@ -88,16 +88,16 @@ export function ContactTerminal() {
               </a>
               <a
                 href={COMPANY.phoneHref}
-                className="flex items-center gap-3 p-2.5 bg-[#001833] border border-white/20 hover:border-[#C90B17] transition-colors"
+                className="flex items-center gap-2.5 p-2.5 rounded-[0.25rem] border border-white/10 bg-[#001833]/75 hover:border-[#C90B17]/50 transition-colors"
               >
-                <Phone className="w-4 h-4 text-[#C90B17] shrink-0" />
+                <Phone className="w-3.5 h-3.5 text-[#C90B17] shrink-0" />
                 <div>
                   <div className="text-[0.5625rem] text-white/55 uppercase">Phone (USA)</div>
                   <div className="font-bold text-white">{COMPANY.phone}</div>
                 </div>
               </a>
-              <div className="flex items-center gap-3 p-2.5 bg-[#001833] border border-white/20">
-                <MapPin className="w-4 h-4 text-[#C90B17] shrink-0" />
+              <div className="flex items-center gap-2.5 p-2.5 rounded-[0.25rem] border border-white/10 bg-[#001833]/75">
+                <MapPin className="w-3.5 h-3.5 text-[#C90B17] shrink-0" />
                 <div>
                   <div className="text-[0.5625rem] text-white/55 uppercase">USA Head Office</div>
                   <div className="font-bold text-white">{COMPANY.address}</div>
@@ -107,8 +107,8 @@ export function ContactTerminal() {
           </div>
 
           {/* RIGHT: Inline Intake Form */}
-          <div className="md:col-span-7 bg-white text-[#013366] border-2 border-white shadow-[0.75rem_0.75rem_0_rgba(201,11,23,0.45)]">
-            <div className="px-6 py-4 bg-[#001833] text-white flex items-center justify-between gap-2 border-b-2 border-[#C90B17]">
+          <div className="md:col-span-7 bg-white text-[#013366] border border-white/15 rounded-[0.375rem] shadow-[0_1rem_2.5rem_rgba(0,18,41,0.3)] overflow-hidden">
+            <div className="px-4 py-2.5 bg-[#001833] text-white border-b border-white/10 flex items-center justify-between gap-2">
               <span className="font-mono text-xs font-bold uppercase tracking-wider">
                 Topic: <span className="text-[#C90B17]">{selectedNeed}</span>
               </span>
@@ -143,17 +143,17 @@ export function ContactTerminal() {
                       setSubmitted(null);
                       setForm({ name: '', company: '', email: '', notes: '' });
                     }}
-                    className="h-10 px-5 border border-[#013366] text-[#013366] font-mono text-xs font-bold uppercase tracking-wider cursor-pointer"
+                    className="h-10 px-5 text-[#013366] font-mono text-xs font-bold uppercase tracking-wider cursor-pointer"
                   >
                     New Inquiry
                   </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="p-4 sm:p-5 space-y-3">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <form onSubmit={handleSubmit} className="p-3.5 sm:p-4 space-y-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
-                    <label className="block font-mono text-[0.625rem] font-bold uppercase tracking-wider text-[#013366] mb-1">
+                    <label className="block font-mono text-[0.5625rem] font-bold uppercase tracking-wider text-[#013366] mb-1">
                       Full Name *
                     </label>
                     <input
@@ -162,11 +162,11 @@ export function ContactTerminal() {
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       placeholder="Your name"
-                      className="w-full h-9 px-3 border border-[#013366]/25 focus:border-[#C90B17] text-sm text-[#013366] focus:outline-none"
+                      className="w-full h-8 px-2.5 text-xs bg-[#F7FAFD] border border-[#013366]/12 rounded-[0.25rem] text-[#013366] focus:outline-none focus:border-[#C90B17]/50"
                     />
                   </div>
                   <div>
-                    <label className="block font-mono text-[0.625rem] font-bold uppercase tracking-wider text-[#013366] mb-1">
+                    <label className="block font-mono text-[0.5625rem] font-bold uppercase tracking-wider text-[#013366] mb-1">
                       Company / Plant *
                     </label>
                     <input
@@ -175,13 +175,13 @@ export function ContactTerminal() {
                       value={form.company}
                       onChange={(e) => setForm({ ...form, company: e.target.value })}
                       placeholder="Organization"
-                      className="w-full h-9 px-3 border border-[#013366]/25 focus:border-[#C90B17] text-sm text-[#013366] focus:outline-none"
+                      className="w-full h-8 px-2.5 text-xs bg-[#F7FAFD] border border-[#013366]/12 rounded-[0.25rem] text-[#013366] focus:outline-none focus:border-[#C90B17]/50"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[0.625rem] font-bold uppercase tracking-wider text-[#013366] mb-1">
+                  <label className="block font-mono text-[0.5625rem] font-bold uppercase tracking-wider text-[#013366] mb-1">
                     Work Email *
                   </label>
                   <input
@@ -190,31 +190,31 @@ export function ContactTerminal() {
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     placeholder="engineer@company.com"
-                    className="w-full h-9 px-3 border border-[#013366]/25 focus:border-[#C90B17] text-sm text-[#013366] focus:outline-none"
+                    className="w-full h-8 px-2.5 text-xs bg-[#F7FAFD] border border-[#013366]/12 rounded-[0.25rem] text-[#013366] focus:outline-none focus:border-[#C90B17]/50"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[0.625rem] font-bold uppercase tracking-wider text-[#013366] mb-1">
+                  <label className="block font-mono text-[0.5625rem] font-bold uppercase tracking-wider text-[#013366] mb-1">
                     Project Brief / Load Requirements *
                   </label>
                   <textarea
                     required
-                    rows={3}
+                    rows={2}
                     value={form.notes}
                     onChange={(e) => setForm({ ...form, notes: e.target.value })}
                     placeholder="Tell us the unit type, state DOT jurisdiction, quantity, or target drawing turnaround..."
-                    className="w-full p-2.5 border border-[#013366]/25 focus:border-[#C90B17] text-sm text-[#013366] focus:outline-none"
+                    className="w-full p-2 text-xs bg-[#F7FAFD] border border-[#013366]/12 rounded-[0.25rem] text-[#013366] focus:outline-none focus:border-[#C90B17]/50"
                   />
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <span className="font-mono text-[0.625rem] uppercase text-[#013366]/65">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <span className="font-mono text-[0.5625rem] uppercase text-[#013366]/65">
                     NDA &amp; confidential project review supported
                   </span>
                   <button
                     type="submit"
-                    className="h-10 px-6 bg-[#C90B17] hover:bg-[#9F0812] text-white font-mono text-xs font-bold uppercase tracking-[0.16em] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                    className="h-9 px-5 rounded-[0.25rem] bg-[#C90B17] hover:bg-[#9F0812] text-white font-mono text-[0.6875rem] font-bold uppercase tracking-[0.15em] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     Dispatch Inquiry
                     <ArrowUpRight className="w-4 h-4" />
@@ -233,7 +233,7 @@ export function Footer() {
   return (
     <footer className="w-full bg-[#002247] text-white select-none">
       {/* Top Identity Row */}
-      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 py-7 border-b border-white/15">
+      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 py-7 border-b border-white/10">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-3 max-w-xl">
             <img
@@ -246,32 +246,32 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
-            <div className="p-3.5 bg-[#001833] border border-white/15">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono text-[0.6875rem]">
+            <div className="p-2.5 rounded-[0.25rem] border border-white/10 bg-[#001833]">
               <div className="text-[0.5625rem] text-[#C90B17] font-bold uppercase tracking-widest">Inquiries</div>
-              <div className="font-bold text-white mt-1 break-all">{COMPANY.email}</div>
+              <div className="font-bold text-white mt-0.5 break-all">{COMPANY.email}</div>
             </div>
-            <div className="p-3.5 bg-[#001833] border border-white/15">
+            <div className="p-2.5 rounded-[0.25rem] border border-white/10 bg-[#001833]">
               <div className="text-[0.5625rem] text-[#C90B17] font-bold uppercase tracking-widest">Phone (USA)</div>
-              <div className="font-bold text-white mt-1">{COMPANY.phone}</div>
+              <div className="font-bold text-white mt-0.5">{COMPANY.phone}</div>
             </div>
-            <div className="p-3.5 bg-[#001833] border border-white/15">
+            <div className="p-2.5 rounded-[0.25rem] border border-white/10 bg-[#001833]">
               <div className="text-[0.5625rem] text-[#C90B17] font-bold uppercase tracking-widest">Head Office</div>
-              <div className="font-bold text-white mt-1">Melville, NY 11747</div>
+              <div className="font-bold text-white mt-0.5">Melville, NY 11747</div>
             </div>
           </div>
         </div>
       </div>
 
       {/* 6-Column Directory */}
-      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 py-7 border-b border-white/15">
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6">
+      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 py-5 border-b border-white/10">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-5">
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.title}>
-              <h3 className="font-mono text-[0.6875rem] font-bold uppercase tracking-[0.2em] text-[#C90B17] pb-2 mb-3 border-b border-white/15">
+              <h3 className="font-mono text-[0.625rem] font-bold uppercase tracking-[0.2em] text-[#C90B17] pb-1.5 mb-2 border-b border-white/10">
                 {col.title}
               </h3>
-              <ul className="space-y-2">
+              <ul className="space-y-1.5">
                 {col.links.map((label) => (
                   <li key={label}>
                     <a
@@ -289,7 +289,7 @@ export function Footer() {
       </div>
 
       {/* Group Portals Band */}
-      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 py-5 border-b border-white/15">
+      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 py-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <span className="font-mono text-[0.625rem] font-bold uppercase tracking-[0.22em] text-white/70">
             Our Group Dedicated to Precast
@@ -298,23 +298,23 @@ export function Footer() {
             Select Portal Plate
           </span>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2">
           {GROUP_PORTALS.map((p) => (
             <a
               key={p.code}
               href={p.href}
-              className="group p-3 bg-[#001833] border border-white/15 hover:border-[#C90B17] transition-colors flex flex-col justify-between"
+              className="group p-2.5 rounded-[0.25rem] border border-white/10 bg-[#001833] hover:border-[#C90B17]/60 transition-colors flex flex-col justify-between"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="px-1.5 py-0.5 bg-[#C90B17] text-white font-mono text-[0.625rem] font-bold">
+                <span className="px-1.5 py-0.5 bg-[#C90B17] text-white font-mono text-[0.5625rem] font-bold">
                   {p.code}
                 </span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-white/40 group-hover:text-white" />
+                <ArrowUpRight className="w-3 h-3 text-white/40 group-hover:text-white" />
               </div>
-              <div className="font-display text-sm font-bold uppercase text-white mt-2.5 leading-tight">
+              <div className="font-display text-xs font-bold uppercase text-white mt-1.5 leading-tight">
                 {p.name}
               </div>
-              <div className="text-[0.625rem] text-white/60 mt-1 leading-snug">{p.tagline}</div>
+              <div className="text-[0.5625rem] text-white/60 mt-0.5 leading-snug">{p.tagline}</div>
             </a>
           ))}
         </div>
@@ -350,11 +350,11 @@ export function FloatingDock({ onOpenQuote }) {
   if (!visible) return null;
 
   return (
-    <div className="fixed right-4 bottom-4 z-40 flex flex-col border-2 border-[#013366] shadow-[0.375rem_0.375rem_0_rgba(1,51,102,0.22)]">
+    <div className="fixed right-4 bottom-4 z-40 flex flex-col rounded-[0.375rem] border border-[#013366]/15 overflow-hidden shadow-[0_0.5rem_1.5rem_rgba(1,51,102,0.18)] divide-y divide-white/10">
       <a
         href={COMPANY.phoneHref}
         aria-label="Call Precast Engineers"
-        className="w-11 h-11 bg-[#013366] hover:bg-[#C90B17] text-white flex items-center justify-center border-b border-white/15 transition-colors"
+        className="w-11 h-11 bg-[#013366] hover:bg-[#C90B17] text-white flex items-center justify-center transition-colors"
       >
         <Phone className="w-4 h-4" />
       </a>
@@ -362,7 +362,7 @@ export function FloatingDock({ onOpenQuote }) {
         type="button"
         onClick={() => onOpenQuote(null)}
         aria-label="Request Quote"
-        className="w-11 h-11 bg-[#C90B17] hover:bg-[#9F0812] text-white flex items-center justify-center border-b border-white/15 transition-colors cursor-pointer"
+        className="w-11 h-11 bg-[#C90B17] hover:bg-[#9F0812] text-white flex items-center justify-center transition-colors cursor-pointer"
       >
         <Mail className="w-4 h-4" />
       </button>

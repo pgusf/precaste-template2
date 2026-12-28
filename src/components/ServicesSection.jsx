@@ -20,14 +20,14 @@ export default function ServicesSection({ onOpenQuote }) {
   return (
     <section
       id="services"
-      className="w-full pe-grid-dark text-white py-6 sm:py-8 md:py-9 border-b border-white/15 scroll-mt-24"
+      className="w-full pe-grid-dark text-white py-7 sm:py-8 md:py-9 scroll-mt-16 border-b border-white/10"
     >
       <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8">
         {/* Heading */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-white/20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-3.5 border-b border-white/10">
           <div>
-            <div className="inline-flex items-center gap-2 font-mono text-[0.6875rem] font-bold uppercase tracking-[0.22em] text-[#C90B17]">
-              <Cog className="w-4 h-4" />
+            <div className="pe-eyebrow-dark">
+              <Cog className="w-3.5 h-3.5" />
               One-Desk Engineering &amp; Drafting
             </div>
             <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight text-white mt-1 leading-none">
@@ -40,48 +40,48 @@ export default function ServicesSection({ onOpenQuote }) {
           <button
             type="button"
             onClick={() => onOpenQuote(null)}
-            className="shrink-0 h-10 px-5 bg-[#C90B17] hover:bg-white text-white hover:text-[#013366] font-mono text-xs font-bold uppercase tracking-[0.16em] inline-flex items-center gap-2 transition-colors cursor-pointer self-start md:self-auto"
+            className="shrink-0 h-9 px-4 rounded-[0.25rem] bg-[#C90B17] hover:bg-white text-white hover:text-[#013366] font-mono text-[0.6875rem] font-bold uppercase tracking-[0.14em] inline-flex items-center gap-1.5 transition-colors cursor-pointer self-start md:self-auto"
           >
             Book Engineering Review
             <ArrowUpRight className="w-4 h-4" />
           </button>
         </div>
 
-        {/* 6 Pillars Grid */}
-        <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-0 border border-white/20">
+        {/* 6 Pillars Grid — compact separated cards */}
+        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
           {SERVICES_PILLARS.map((svc, idx) => {
             const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
             return (
               <div
                 key={svc.code}
-                className="group relative p-4 sm:p-5 bg-[#002247]/80 hover:bg-[#001833] border-b border-r border-white/15 transition-colors flex flex-col justify-between"
+                className="group relative p-3.5 bg-white/[0.045] hover:bg-white/[0.08] border border-white/10 hover:border-[#C90B17]/45 rounded-[0.375rem] transition-all hover:-translate-y-0.5 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/8">
                     <div className="flex items-center gap-2">
-                      <span className="w-8 h-8 bg-[#C90B17] text-white flex items-center justify-center">
-                        <Icon className="w-4 h-4" />
+                      <span className="w-7 h-7 rounded-[0.25rem] bg-[#C90B17] text-white flex items-center justify-center shrink-0">
+                        <Icon className="w-3.5 h-3.5" />
                       </span>
-                      <span className="font-mono text-[0.625rem] font-bold uppercase tracking-[0.2em] text-white/65">
+                      <span className="font-mono text-[0.5625rem] font-bold uppercase tracking-[0.18em] text-white/65">
                         {svc.code}
                       </span>
                     </div>
-                    <span className="font-display text-2xl font-bold text-white/15 group-hover:text-[#C90B17] transition-colors leading-none">
+                    <span className="font-display text-lg font-bold text-white/25 group-hover:text-[#C90B17] transition-colors leading-none">
                       {svc.num}
                     </span>
                   </div>
 
-                  <h3 className="font-display text-lg font-bold uppercase text-white mt-3 tracking-wide leading-snug">
+                  <h3 className="font-display text-base font-bold uppercase text-white mt-2 tracking-wide leading-snug">
                     {svc.title}
                   </h3>
-                  <p className="text-xs text-white/75 leading-snug mt-1.5 line-clamp-2">
+                  <p className="text-[0.6875rem] text-white/75 leading-snug mt-1 line-clamp-2">
                     {svc.summary}
                   </p>
                 </div>
 
-                <ul className="mt-3 pt-2.5 border-t border-white/10 space-y-1">
+                <ul className="mt-2.5 pt-2 border-t border-white/8 space-y-0.5">
                   {svc.bullets.map((b) => (
-                    <li key={b} className="flex items-start gap-2 font-mono text-[0.625rem] text-white/85">
+                    <li key={b} className="flex items-start gap-1.5 font-mono text-[0.5625rem] text-white/85">
                       <Check className="w-3 h-3 text-[#C90B17] shrink-0 mt-0.5" />
                       <span>{b}</span>
                     </li>
@@ -93,8 +93,8 @@ export default function ServicesSection({ onOpenQuote }) {
         </div>
 
         {/* Operating Stack Directory Tabs */}
-        <div className="mt-5 border border-white/25 bg-[#001833]">
-          <div className="flex flex-wrap border-b border-white/20">
+        <div className="mt-4 rounded-[0.375rem] border border-white/12 bg-[#001833]/75 overflow-hidden">
+          <div className="flex flex-wrap border-b border-white/10 md:divide-x md:divide-white/10">
             {CAPABILITY_TABS.map((tab) => {
               const active = tab.id === activeTab;
               return (
@@ -102,7 +102,7 @@ export default function ServicesSection({ onOpenQuote }) {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex-1 min-w-[10rem] px-4 py-2.5 font-mono text-[0.6875rem] font-bold uppercase tracking-wider border-r border-white/15 last:border-r-0 transition-colors cursor-pointer ${
+                  className={`flex-1 min-w-[8rem] px-3 py-2 font-mono text-[0.625rem] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                     active
                       ? 'bg-[#C90B17] text-white'
                       : 'bg-[#002247] text-white/70 hover:text-white hover:bg-[#013366]'
@@ -114,16 +114,16 @@ export default function ServicesSection({ onOpenQuote }) {
             })}
           </div>
 
-          <div className="p-3.5 sm:p-4 grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div className="p-2.5 sm:p-3 grid grid-cols-2 sm:grid-cols-4 gap-1.5">
             {currentTab.items.map((item, idx) => (
               <div
                 key={item}
-                className="flex items-center gap-2.5 px-3 py-2 bg-[#013366]/65 border border-white/15 hover:border-[#C90B17] transition-colors"
+                className="flex items-center gap-2 px-2.5 py-1.5 rounded-[0.25rem] border border-white/8 bg-[#013366]/60 hover:border-white/25 transition-colors"
               >
-                <span className="font-mono text-[0.625rem] font-bold text-[#C90B17]">
+                <span className="font-mono text-[0.5625rem] font-bold text-[#C90B17]">
                   0{idx + 1}
                 </span>
-                <span className="text-xs sm:text-[0.8125rem] font-semibold text-white">
+                <span className="text-[0.6875rem] font-semibold text-white truncate">
                   {item}
                 </span>
               </div>
