@@ -2,18 +2,53 @@ import { useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
-  ChevronRight,
-  ClipboardList,
-  Compass,
+  Check,
+  ClipboardCheck,
   Layers,
-  PackageCheck,
+  PencilRuler,
   ShieldCheck,
-  Workflow,
+  Truck,
 } from 'lucide-react';
-import { FEATURED_SYSTEMS, PROCESS_STEPS } from '../data/siteContent';
+import { FEATURED_SYSTEMS } from '../data/siteContent';
 
-const STEP_ICONS = [ClipboardList, Compass, ShieldCheck, PackageCheck];
+const CLEAN_PROCESS_STEPS = [
+  {
+    num: '01',
+    time: '24–48 HOURS',
+    title: 'Site & scope review',
+    desc: 'We review your plans, site data, pipe elevations and DOT requirements.',
+    deliverable: 'Quote and compliance matrix',
+    Icon: ClipboardCheck,
+    highlight: false,
+  },
+  {
+    num: '02',
+    time: '3–5 DAYS',
+    title: 'Shop drawings & BIM',
+    desc: 'We model the unit, mark lifting points and prepare rebar schedules.',
+    deliverable: 'Shop drawings and 3D views',
+    Icon: PencilRuler,
+    highlight: false,
+  },
+  {
+    num: '03',
+    time: 'ALL 50 STATES',
+    title: 'PE review & seal',
+    desc: 'An engineer checks traffic loads, soil pressure, uplift and lifting stresses.',
+    deliverable: 'Signed calculations and PE seal',
+    Icon: ShieldCheck,
+    highlight: true,
+  },
+  {
+    num: '04',
+    time: 'READY TO CAST',
+    title: 'Production support',
+    desc: 'Your plant receives numbered sheets. We handle questions and revisions.',
+    deliverable: 'Final drawings and 3D files',
+    Icon: Truck,
+    highlight: false,
+  },
+];
 
 export function FeaturedSystems({ onOpenQuote }) {
   const [selectedId, setSelectedId] = useState(FEATURED_SYSTEMS[0].id);
@@ -169,157 +204,94 @@ export function FeaturedSystems({ onOpenQuote }) {
   );
 }
 
-export function ProcessWorkflow() {
-  const [activeIdx, setActiveIdx] = useState(0);
-  const progressPct = (activeIdx / Math.max(1, PROCESS_STEPS.length - 1)) * 100;
-
+export function ProcessWorkflow({ onOpenQuote }) {
   return (
     <section
       id="process"
-      className="w-full pe-grid-white py-7 sm:py-8 md:py-9 scroll-mt-16 border-b border-[#013366]/8"
+      aria-label="Drawn, Stamped, Cast — 4-Step Engineering Process"
+      className="w-full font-sans bg-white py-6 sm:py-7 border-b border-[#013366]/10 scroll-mt-16"
     >
-      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8">
-        {/* Compact Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-2.5 pb-3.5 border-b border-[#013366]/10">
+      <div className="max-w-[90rem] mx-auto px-5 sm:px-8 md:px-[5.5rem]">
+        {/* Header Row */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="pe-eyebrow-light">
-              <Workflow className="w-3.5 h-3.5" />
-              From Sketch To Cast-Ready Pour
-            </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-[#013366] mt-1 leading-none">
+            <h2 className="font-sans text-[2rem] sm:text-[2.35rem] font-bold tracking-[-0.03em] leading-[1.08] text-[#013366]">
               Drawn · Stamped · <span className="text-[#C90B17]">Cast</span>
             </h2>
+            <p className="mt-2 font-sans text-[0.9rem] font-normal text-[#4E6178]">
+              From your first sketch to the final production drawings.
+            </p>
           </div>
 
-          <div className="inline-flex items-center gap-2 self-start md:self-auto px-2.5 py-1 rounded-[0.25rem] border border-[#013366]/10 bg-[#F4F8FC] font-mono text-[0.625rem] font-bold uppercase tracking-wider text-[#013366]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C90B17]" />
-            4-Stage Pipeline · 24 Hrs → Cast-Ready
-          </div>
+          <button
+            type="button"
+            onClick={() => onOpenQuote?.(null)}
+            className="w-fit inline-flex items-center gap-2.5 h-10 px-5 rounded-[0.25rem] bg-[#C90B17] hover:bg-[#9F0812] text-white font-sans text-sm font-medium transition-colors cursor-pointer"
+          >
+            Start a project
+            <ArrowRight className="w-4 h-4 stroke-[1.75]" />
+          </button>
         </div>
 
-        {/* Connected Horizontal Stepper Rail (Desktop >= 768px) */}
-        <div className="hidden md:block relative mt-4 mb-2">
-          <div className="grid grid-cols-4 gap-3 relative">
-            {/* Whisper-thin 1px connecting rail */}
-            <div className="pointer-events-none absolute top-1/2 -translate-y-1/2 left-[12.5%] right-[12.5%] h-[1px] bg-[#DCE5EF]">
-              <div
-                className="h-full bg-[#C90B17]/80 transition-all duration-300"
-                style={{ width: `${progressPct}%` }}
-              />
-            </div>
-
-            {PROCESS_STEPS.map((st, idx) => {
-              const isActive = idx === activeIdx;
-              const isDone = idx <= activeIdx;
-              return (
-                <div key={st.num} className="relative flex items-center justify-center">
-                  <button
-                    type="button"
-                    onClick={() => setActiveIdx(idx)}
-                    onMouseEnter={() => setActiveIdx(idx)}
-                    aria-label={`Stage ${st.num}: ${st.phase}`}
-                    className={`relative z-10 w-6 h-6 rounded-[0.25rem] border font-mono text-[0.625rem] font-bold flex items-center justify-center transition-all cursor-pointer ${
-                      isActive
-                        ? 'bg-[#C90B17] border-[#C90B17] text-white scale-110 shadow-[0_0_0_0.1875rem_#FCEDEE]'
-                        : isDone
-                          ? 'bg-[#013366] border-[#013366] text-white'
-                          : 'bg-white border-[#013366]/20 text-[#013366] hover:border-[#C90B17]/50'
+        {/* Clean 4-Column Frameless Process Row */}
+        <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 md:gap-7">
+          {CLEAN_PROCESS_STEPS.map(({ num, time, title, desc, deliverable, Icon, highlight }, idx) => (
+            <div key={num} className="flex flex-col justify-between">
+              <div>
+                {/* Icon + Step # + Turnaround + Connecting Arrow */}
+                <div className="flex items-center gap-3">
+                  <Icon
+                    className={`w-6 h-6 shrink-0 stroke-[1.6] ${
+                      highlight ? 'text-[#013366]' : 'text-[#013366]'
+                    }`}
+                  />
+                  <span
+                    className={`font-sans text-xs tabular-nums ${
+                      highlight ? 'text-[#C90B17] font-semibold' : 'text-[#6B7E93] font-medium'
                     }`}
                   >
-                    {st.num}
-                  </button>
-                  {idx < PROCESS_STEPS.length - 1 && (
-                    <ChevronRight
-                      className={`pointer-events-none absolute left-[calc(100%+0.375rem)] -translate-x-1/2 w-3.5 h-3.5 z-10 bg-white ${
-                        idx < activeIdx ? 'text-[#C90B17]' : 'text-[#013366]/35'
-                      }`}
-                    />
+                    {num}
+                  </span>
+                  <span
+                    className={`font-sans text-[0.6875rem] font-semibold uppercase tracking-[0.08em] whitespace-nowrap ${
+                      highlight ? 'text-[#C90B17]' : 'text-[#013366]'
+                    }`}
+                  >
+                    {time}
+                  </span>
+                  {idx < CLEAN_PROCESS_STEPS.length - 1 && (
+                    <span
+                      aria-hidden="true"
+                      className="hidden md:flex items-center flex-1 min-w-[1.5rem] ml-1"
+                    >
+                      <span className="h-[1px] flex-1 bg-[#013366]/18" />
+                      <ArrowRight className="w-3 h-3 -ml-1 text-[#013366]/25 shrink-0" />
+                    </span>
                   )}
                 </div>
-              );
-            })}
-          </div>
-        </div>
 
-        {/* Compact 4-Box Pipeline Grid */}
-        <div className="mt-3 md:mt-0 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
-          {PROCESS_STEPS.map((st, idx) => {
-            const Icon = STEP_ICONS[idx % STEP_ICONS.length];
-            const isActive = idx === activeIdx;
-            return (
-              <div
-                key={st.num}
-                onMouseEnter={() => setActiveIdx(idx)}
-                onClick={() => setActiveIdx(idx)}
-                className={`group p-3.5 rounded-[0.375rem] border transition-all duration-200 flex flex-col justify-between cursor-pointer ${
-                  isActive
-                    ? 'bg-white border-[#C90B17]/40 -translate-y-0.5 shadow-[0_0.5rem_1.5rem_rgba(1,51,102,0.09)]'
-                    : 'bg-[#FAFCFF] border-[#013366]/10 hover:bg-white hover:border-[#013366]/25 hover:-translate-y-0.5 hover:shadow-[0_0.5rem_1.25rem_rgba(1,51,102,0.06)]'
-                }`}
-              >
-                <div>
-                  {/* Micro top bar: icon + mobile step number + turnaround pill */}
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`w-7 h-7 rounded-[0.25rem] flex items-center justify-center shrink-0 transition-colors ${
-                          isActive
-                            ? 'bg-[#C90B17] text-white'
-                            : 'bg-[#013366] text-white group-hover:bg-[#C90B17]'
-                        }`}
-                      >
-                        <Icon className="w-3.5 h-3.5" />
-                      </span>
-                      <span className="font-display text-sm font-bold text-[#013366] leading-none">
-                        {st.num}
-                      </span>
-                    </div>
-                    <span className="px-1.5 py-0.5 rounded-[0.1875rem] bg-[#013366] text-white font-mono text-[0.5625rem] font-bold uppercase tracking-wider shrink-0">
-                      {st.turnaround}
-                    </span>
-                  </div>
-
-                  {/* Phase + concise title */}
-                  <div className="font-mono text-[0.5625rem] font-bold uppercase tracking-[0.18em] text-[#C90B17] mt-2.5">
-                    {st.phase}
-                  </div>
-                  <h3 className="font-display text-sm sm:text-[0.9375rem] font-bold uppercase text-[#013366] mt-0.5 leading-snug">
-                    {st.title}
-                  </h3>
-                  <p className="text-[0.6875rem] text-[#013366]/75 leading-snug mt-1.5 line-clamp-3">
-                    {st.description}
-                  </p>
-                </div>
-
-                {/* Small deliverable chip */}
-                <div className="mt-3 px-2 py-1.5 rounded-[0.25rem] border border-[#013366]/8 bg-[#F4F8FC] flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3 h-3 text-[#C90B17] shrink-0" />
-                  <span className="font-mono text-[0.5625rem] font-bold uppercase text-[#013366] truncate">
-                    {st.deliverable}
-                  </span>
-                </div>
+                {/* Title & Copy */}
+                <h3
+                  className={`mt-5 font-sans text-[1.125rem] font-bold tracking-[-0.02em] leading-snug ${
+                    highlight ? 'text-[#C90B17]' : 'text-[#013366]'
+                  }`}
+                >
+                  {title}
+                </h3>
+                <p className="mt-2 font-sans text-[0.8125rem] font-normal text-[#4E6178] leading-[1.58]">
+                  {desc}
+                </p>
               </div>
-            );
-          })}
-        </div>
 
-        {/* Slim Output Summary Strip */}
-        <div className="mt-3 rounded-[0.375rem] bg-[#013366] text-white px-4 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[0.625rem]">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 uppercase tracking-wider text-white/85">
-            {['AutoCAD DWG', 'Revit BIM', '50-State PE Seal', 'Pour-Ready Releases'].map((tag, i) => (
-              <span key={tag} className="inline-flex items-center gap-2">
-                {i > 0 && <span className="text-[#C90B17] font-bold">·</span>}
-                <span>{tag}</span>
-              </span>
-            ))}
-          </div>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-1 text-white hover:text-[#FCEDEE] font-bold uppercase tracking-wider shrink-0 transition-colors"
-          >
-            Start Stage 01 Intake
-            <ArrowRight className="w-3 h-3 text-[#C90B17]" />
-          </a>
+              {/* Minimal Hairline Deliverable Footer */}
+              <div className="mt-6 pt-3.5 border-t border-[#013366]/10 flex items-center gap-2">
+                <Check className="w-3.5 h-3.5 text-[#C90B17] shrink-0 stroke-[2.2]" />
+                <span className="font-sans text-[0.8125rem] font-semibold text-[#013366]">
+                  {deliverable}
+                </span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

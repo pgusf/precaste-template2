@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="324" viewBox="0 0 320 324" role="img" aria-label="Loading Precast Engineers">
+<title>Loading Precast Engineers</title>
+<defs>
+<clipPath id="strip"><rect x="9" y="297" width="302" height="8"/></clipPath>
+<style>
+@keyframes assemble0{0%,100%{transform:translate(0px,-16px)}20%,80%{transform:translate(0,0)}}.part0{animation:assemble0 2.6s ease-in-out infinite}
+@keyframes assemble1{0%,100%{transform:translate(-14px,8px)}20%,80%{transform:translate(0,0)}}.part1{animation:assemble1 2.6s ease-in-out infinite}
+@keyframes assemble2{0%,100%{transform:translate(14px,8px)}20%,80%{transform:translate(0,0)}}.part2{animation:assemble2 2.6s ease-in-out infinite}
+@keyframes assemble3{0%,100%{transform:translate(14px,8px)}20%,80%{transform:translate(0,0)}}.part3{animation:assemble3 2.6s ease-in-out infinite}
+@keyframes flow{0%{transform:translateX(-302px)}68%,74%{transform:translateX(0)}100%{transform:translateX(302px)}}
+.line{animation:flow 2.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){path,.line{animation:none!important}}
+</style></defs>
+<path class="part0" d="M160 36 L274 90 L160 143 L46 90 Z M204 89 A44 24.5 0 1 0 116 89 A44 24.5 0 1 0 204 89 Z" fill="#C70A1A" fill-rule="evenodd"/><path class="part1" d="M39 94L157 148V174L39 120Z M50 106L70 115V124L50 115Z M80 120L90 124V133L80 129Z M100 129L110 134V143L100 138Z M124 140L146 150V159L124 149Z M39 125L157 179V211L113 232L76 215V183L117 202V188L71 167V247L39 232Z" fill="#053363" fill-rule="evenodd"/><path class="part2" d="M163 148L281 94V120L163 174Z M174 150L196 140V149L174 159Z M209 134L219 129V138L209 143Z M229 124L239 120V129L229 133Z M250 115L270 106V115L250 124Z" fill="#053363" fill-rule="evenodd"/><path class="part3" d="M163 179L281 125V153L197 192V199L276 163V191L197 228V235L281 196V224L163 279Z" fill="#C70A1A" fill-rule="evenodd"/>
+<g clip-path="url(#strip)"><g class="line"><rect x="9" y="297" width="280" height="8" fill="#053363"/><rect x="289" y="297" width="22" height="8" fill="#C70A1A"/></g></g>
+</svg>

@@ -21,9 +21,9 @@
   --color-pe-red-tint: #fcedee;
   --color-pe-red-line: #ebb8bb;
 
-  --font-display: "Chakra Petch", "Inter", system-ui, sans-serif;
+  --font-display: "Inter", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "Inter", system-ui, -apple-system, sans-serif;
 }
 
 :root {
@@ -58,11 +58,11 @@
   h2,
   h3,
   .font-display {
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
   }
 
   .font-mono {
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
   }
 }
 
@@ -156,6 +156,22 @@
 
 .pe-device-reel--paused {
   animation-play-state: paused;
+}
+
+@keyframes peTopTickerScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.pe-top-ticker {
+  display: flex;
+  width: max-content;
+  animation: peTopTickerScroll 56s linear infinite;
+  will-change: transform;
 }
 
 .pe-grid-light {

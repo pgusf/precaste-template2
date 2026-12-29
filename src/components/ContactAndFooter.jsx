@@ -1,21 +1,23 @@
 import { useEffect, useState } from 'react';
 import {
+  ArrowRight,
   ArrowUp,
   ArrowUpRight,
   CheckCircle2,
+  Clock,
+  Lock,
   Mail,
   MapPin,
   Phone,
-  ShieldCheck,
 } from 'lucide-react';
 import { COMPANY, FOOTER_COLUMNS, GROUP_PORTALS } from '../data/siteContent';
 
 const NEED_OPTIONS = [
-  'Precast Products & Assemblies',
-  'Shop Drawings & Detailing',
-  '50-State PE Stamping',
-  '3D Renders & Flipbook Catalog',
-  'Plant Audit & Custom Mold Design',
+  'Precast products & assemblies',
+  'Shop drawings & detailing',
+  '50-state PE stamping',
+  '3D renders & flipbook catalogs',
+  'Plant audits & custom mold design',
 ];
 
 export function ContactTerminal() {
@@ -31,198 +33,223 @@ export function ContactTerminal() {
   return (
     <section
       id="contact"
-      className="w-full pe-grid-dark text-white py-7 sm:py-9 md:py-10 scroll-mt-16 border-b border-white/10"
+      className="w-full bg-white md:bg-[linear-gradient(to_right,#01264D_0%,#01264D_41.6667%,#FFFFFF_41.6667%,#FFFFFF_100%)] font-sans border-y border-[#013366]/10 scroll-mt-16"
     >
-      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-7 items-start">
-          {/* LEFT: Direct desk selector */}
-          <div className="md:col-span-5 space-y-4">
-            <div>
-              <div className="pe-eyebrow-dark">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                Contact Terminal
-              </div>
-              <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight text-white mt-1 leading-none">
-                What Do You <span className="bg-[#C90B17] px-2 inline-block">Need?</span>
-              </h2>
-              <p className="text-xs sm:text-sm text-white/80 leading-snug mt-2">
-                Route your inquiry directly to our licensed structural engineering and production drafting desk.
-              </p>
+      <div className="max-w-[90rem] mx-auto grid grid-cols-1 md:grid-cols-12 items-stretch">
+        {/* LEFT: Dark navy topic selector & direct details */}
+        <div className="md:col-span-5 bg-[#01264D] text-white px-5 sm:px-8 md:pl-[5.5rem] md:pr-10 py-10 md:py-12 flex flex-col justify-between">
+          <div>
+            <div className="inline-flex items-center gap-3">
+              <span className="w-6 h-[1.5px] bg-[#C90B17] shrink-0" />
+              <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-white/85">
+                Contact Our Team
+              </span>
             </div>
 
-            <div className="space-y-1">
+            <h2 className="text-[2.1rem] sm:text-[2.45rem] md:text-[2.65rem] font-bold tracking-[-0.03em] leading-[1.08] text-white mt-4">
+              What do you need?
+            </h2>
+
+            <p className="text-[0.875rem] font-normal text-white/75 leading-[1.55] max-w-[23.5rem] mt-3.5">
+              Choose a topic so we can direct your inquiry to the right engineering or drafting team.
+            </p>
+
+            <div className="mt-7 border-y border-white/12 divide-y divide-white/12">
               {NEED_OPTIONS.map((opt) => {
                 const active = selectedNeed === opt;
                 return (
                   <button
                     key={opt}
                     type="button"
-                    onClick={() => setSelectedNeed(opt)}
-                    className={`w-full px-3.5 py-2 rounded-[0.25rem] border text-left flex items-center justify-between font-mono text-[0.6875rem] font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                    aria-pressed={active}
+                    onClick={() => {
+                      setSelectedNeed(opt);
+                      if (submitted) setSubmitted(null);
+                    }}
+                    className={`w-full px-3.5 py-3.5 text-left flex items-center gap-3 text-[0.875rem] transition-colors cursor-pointer ${
                       active
-                        ? 'bg-white border-white text-[#013366] shadow-sm'
-                        : 'bg-white/[0.04] border-white/10 text-white/80 hover:text-white hover:bg-white/[0.08]'
+                        ? 'bg-white/[0.11] text-white font-semibold shadow-[inset_0.1875rem_0_0_#C90B17]'
+                        : 'bg-transparent text-white/80 font-normal hover:bg-white/[0.05] hover:text-white'
                     }`}
                   >
-                    <span>{opt}</span>
                     <span
-                      className={`w-2.5 h-2.5 rounded-full border ${
-                        active ? 'bg-[#C90B17] border-[#C90B17]' : 'border-white/35'
+                      className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
+                        active ? 'border-white' : 'border-white/45'
                       }`}
-                    />
+                    >
+                      {active && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
+                    </span>
+                    <span className="leading-snug">{opt}</span>
                   </button>
                 );
               })}
             </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-1.5 pt-1 font-mono text-[0.6875rem]">
-              <a
-                href={`mailto:${COMPANY.email}`}
-                className="flex items-center gap-2.5 p-2.5 rounded-[0.25rem] border border-white/10 bg-[#001833]/75 hover:border-[#C90B17]/50 transition-colors"
-              >
-                <Mail className="w-3.5 h-3.5 text-[#C90B17] shrink-0" />
-                <div>
-                  <div className="text-[0.5625rem] text-white/55 uppercase">General &amp; RFQs</div>
-                  <div className="font-bold text-white">{COMPANY.email}</div>
-                </div>
-              </a>
-              <a
-                href={COMPANY.phoneHref}
-                className="flex items-center gap-2.5 p-2.5 rounded-[0.25rem] border border-white/10 bg-[#001833]/75 hover:border-[#C90B17]/50 transition-colors"
-              >
-                <Phone className="w-3.5 h-3.5 text-[#C90B17] shrink-0" />
-                <div>
-                  <div className="text-[0.5625rem] text-white/55 uppercase">Phone (USA)</div>
-                  <div className="font-bold text-white">{COMPANY.phone}</div>
-                </div>
-              </a>
-              <div className="flex items-center gap-2.5 p-2.5 rounded-[0.25rem] border border-white/10 bg-[#001833]/75">
-                <MapPin className="w-3.5 h-3.5 text-[#C90B17] shrink-0" />
-                <div>
-                  <div className="text-[0.5625rem] text-white/55 uppercase">USA Head Office</div>
-                  <div className="font-bold text-white">{COMPANY.address}</div>
-                </div>
-              </div>
-            </div>
           </div>
 
-          {/* RIGHT: Inline Intake Form */}
-          <div className="md:col-span-7 bg-white text-[#013366] border border-white/15 rounded-[0.375rem] shadow-[0_1rem_2.5rem_rgba(0,18,41,0.3)] overflow-hidden">
-            <div className="px-4 py-2.5 bg-[#001833] text-white border-b border-white/10 flex items-center justify-between gap-2">
-              <span className="font-mono text-xs font-bold uppercase tracking-wider">
-                Topic: <span className="text-[#C90B17]">{selectedNeed}</span>
-              </span>
-              <span className="font-mono text-[0.625rem] text-white/60 uppercase">24-HR Desk</span>
+          <div className="mt-8 space-y-3.5 text-[0.875rem] text-white/90">
+            <a
+              href={`mailto:${COMPANY.email}`}
+              className="flex items-center gap-3 hover:text-white transition-colors"
+            >
+              <Mail className="w-4 h-4 text-white/70 shrink-0" />
+              <span>{COMPANY.email}</span>
+            </a>
+            <a
+              href={COMPANY.phoneHref}
+              className="flex items-center gap-3 hover:text-white transition-colors"
+            >
+              <Phone className="w-4 h-4 text-white/70 shrink-0" />
+              <span>{COMPANY.phone}</span>
+            </a>
+            <div className="flex items-center gap-3">
+              <MapPin className="w-4 h-4 text-white/70 shrink-0" />
+              <span>{COMPANY.address}</span>
             </div>
+          </div>
+        </div>
 
-            {submitted ? (
-              <div className="p-8 sm:p-10 text-center space-y-4">
-                <div className="w-14 h-14 mx-auto bg-[#013366] flex items-center justify-center">
-                  <CheckCircle2 className="w-8 h-8 text-[#C90B17]" />
-                </div>
-                <div className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#C90B17]">
-                  Reference ID · {submitted}
-                </div>
-                <h3 className="font-display text-2xl font-bold uppercase text-[#013366]">
-                  Inquiry Dispatched
-                </h3>
-                <p className="text-sm text-[#013366]/80 max-w-md mx-auto">
-                  Thank you, <strong>{form.name}</strong>. Our engineering team will reply to <strong>{form.email}</strong> regarding <strong>{selectedNeed}</strong>.
-                </p>
-                <div className="flex flex-wrap justify-center gap-3 pt-2">
-                  <a
-                    href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(`[${submitted}] ${selectedNeed}`)}&body=${encodeURIComponent(`Name: ${form.name}\nCompany: ${form.company}\nEmail: ${form.email}\n\n${form.notes}`)}`}
-                    className="h-10 px-5 bg-[#C90B17] text-white font-mono text-xs font-bold uppercase tracking-wider inline-flex items-center gap-2"
-                  >
-                    Send Copy via Email
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitted(null);
-                      setForm({ name: '', company: '', email: '', notes: '' });
-                    }}
-                    className="h-10 px-5 text-[#013366] font-mono text-xs font-bold uppercase tracking-wider cursor-pointer"
-                  >
-                    New Inquiry
-                  </button>
-                </div>
+        {/* RIGHT: Clean white project inquiry form */}
+        <div className="md:col-span-7 bg-white text-[#013366] px-5 sm:px-8 md:pl-14 md:pr-[5.5rem] py-10 md:py-12 flex flex-col justify-center">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-[#C90B17]">
+              Project Inquiry
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-xs text-[#5B6E82]">
+              <Clock className="w-3.5 h-3.5 text-[#5B6E82] shrink-0" />
+              24-hour desk
+            </span>
+          </div>
+
+          <h3 className="text-[1.75rem] sm:text-[2rem] md:text-[2.05rem] font-bold tracking-[-0.025em] leading-[1.15] text-[#013366] mt-2.5">
+            {submitted ? 'Inquiry received' : selectedNeed}
+          </h3>
+          <p className="text-xs font-normal text-[#5B6E82] mt-1.5">
+            {submitted
+              ? `Reference ID ${submitted} · We respond within one business day.`
+              : 'All fields are required.'}
+          </p>
+
+          {submitted ? (
+            <div className="mt-7 py-8 border-t border-[#013366]/10 space-y-5">
+              <div className="inline-flex items-center gap-2.5 text-[#013366]">
+                <CheckCircle2 className="w-5 h-5 text-[#C90B17] shrink-0" />
+                <span className="text-sm font-semibold">
+                  Routed to our {selectedNeed.toLowerCase()} desk
+                </span>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="p-3.5 sm:p-4 space-y-2.5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <div>
-                    <label className="block font-mono text-[0.5625rem] font-bold uppercase tracking-wider text-[#013366] mb-1">
-                      Full Name *
-                    </label>
-                    <input
-                      required
-                      type="text"
-                      value={form.name}
-                      onChange={(e) => setForm({ ...form, name: e.target.value })}
-                      placeholder="Your name"
-                      className="w-full h-8 px-2.5 text-xs bg-[#F7FAFD] border border-[#013366]/12 rounded-[0.25rem] text-[#013366] focus:outline-none focus:border-[#C90B17]/50"
-                    />
-                  </div>
-                  <div>
-                    <label className="block font-mono text-[0.5625rem] font-bold uppercase tracking-wider text-[#013366] mb-1">
-                      Company / Plant *
-                    </label>
-                    <input
-                      required
-                      type="text"
-                      value={form.company}
-                      onChange={(e) => setForm({ ...form, company: e.target.value })}
-                      placeholder="Organization"
-                      className="w-full h-8 px-2.5 text-xs bg-[#F7FAFD] border border-[#013366]/12 rounded-[0.25rem] text-[#013366] focus:outline-none focus:border-[#C90B17]/50"
-                    />
-                  </div>
-                </div>
-
+              <p className="text-[0.875rem] text-[#4E6178] leading-relaxed max-w-[34rem]">
+                Thank you, <strong className="font-semibold text-[#013366]">{form.name}</strong>. Our engineering team will reply to <strong className="font-semibold text-[#013366]">{form.email}</strong> with next steps for <strong className="font-semibold text-[#013366]">{form.company}</strong>.
+              </p>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(`[${submitted}] ${selectedNeed}`)}&body=${encodeURIComponent(`Name: ${form.name}\nCompany: ${form.company}\nEmail: ${form.email}\n\n${form.notes}`)}`}
+                  className="h-11 px-6 rounded-[0.2rem] bg-[#C90B17] hover:bg-[#9F0812] text-white text-[0.875rem] font-medium inline-flex items-center gap-2.5 transition-colors"
+                >
+                  Send copy via email
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubmitted(null);
+                    setForm({ name: '', company: '', email: '', notes: '' });
+                  }}
+                  className="h-11 px-5 rounded-[0.2rem] border border-[#013366]/18 hover:border-[#013366]/40 text-[#013366] text-[0.875rem] font-medium transition-colors cursor-pointer"
+                >
+                  New inquiry
+                </button>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="block font-mono text-[0.5625rem] font-bold uppercase tracking-wider text-[#013366] mb-1">
-                    Work Email *
+                  <label
+                    htmlFor="contact-full-name"
+                    className="block text-[0.8125rem] font-semibold text-[#013366] mb-1.5"
+                  >
+                    Full name
                   </label>
                   <input
+                    id="contact-full-name"
                     required
-                    type="email"
-                    value={form.email}
-                    onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    placeholder="engineer@company.com"
-                    className="w-full h-8 px-2.5 text-xs bg-[#F7FAFD] border border-[#013366]/12 rounded-[0.25rem] text-[#013366] focus:outline-none focus:border-[#C90B17]/50"
+                    type="text"
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    placeholder="Your name"
+                    className="w-full h-11 px-3.5 text-[0.875rem] bg-white border border-[#013366]/18 rounded-[0.2rem] text-[#013366] placeholder:text-[#7E8FA2] focus:outline-none focus:border-[#013366] focus:ring-1 focus:ring-[#013366]/15 transition-colors"
                   />
                 </div>
-
                 <div>
-                  <label className="block font-mono text-[0.5625rem] font-bold uppercase tracking-wider text-[#013366] mb-1">
-                    Project Brief / Load Requirements *
+                  <label
+                    htmlFor="contact-company"
+                    className="block text-[0.8125rem] font-semibold text-[#013366] mb-1.5"
+                  >
+                    Company or plant
                   </label>
-                  <textarea
+                  <input
+                    id="contact-company"
                     required
-                    rows={2}
-                    value={form.notes}
-                    onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                    placeholder="Tell us the unit type, state DOT jurisdiction, quantity, or target drawing turnaround..."
-                    className="w-full p-2 text-xs bg-[#F7FAFD] border border-[#013366]/12 rounded-[0.25rem] text-[#013366] focus:outline-none focus:border-[#C90B17]/50"
+                    type="text"
+                    value={form.company}
+                    onChange={(e) => setForm({ ...form, company: e.target.value })}
+                    placeholder="Company name"
+                    className="w-full h-11 px-3.5 text-[0.875rem] bg-white border border-[#013366]/18 rounded-[0.2rem] text-[#013366] placeholder:text-[#7E8FA2] focus:outline-none focus:border-[#013366] focus:ring-1 focus:ring-[#013366]/15 transition-colors"
                   />
                 </div>
+              </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                  <span className="font-mono text-[0.5625rem] uppercase text-[#013366]/65">
-                    NDA &amp; confidential project review supported
-                  </span>
-                  <button
-                    type="submit"
-                    className="h-9 px-5 rounded-[0.25rem] bg-[#C90B17] hover:bg-[#9F0812] text-white font-mono text-[0.6875rem] font-bold uppercase tracking-[0.15em] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-                  >
-                    Dispatch Inquiry
-                    <ArrowUpRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </form>
-            )}
-          </div>
+              <div>
+                <label
+                  htmlFor="contact-email"
+                  className="block text-[0.8125rem] font-semibold text-[#013366] mb-1.5"
+                >
+                  Work email
+                </label>
+                <input
+                  id="contact-email"
+                  required
+                  type="email"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  placeholder="name@company.com"
+                  className="w-full h-11 px-3.5 text-[0.875rem] bg-white border border-[#013366]/18 rounded-[0.2rem] text-[#013366] placeholder:text-[#7E8FA2] focus:outline-none focus:border-[#013366] focus:ring-1 focus:ring-[#013366]/15 transition-colors"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="contact-notes"
+                  className="block text-[0.8125rem] font-semibold text-[#013366] mb-1.5"
+                >
+                  Project brief and load requirements
+                </label>
+                <textarea
+                  id="contact-notes"
+                  required
+                  rows={4}
+                  value={form.notes}
+                  onChange={(e) => setForm({ ...form, notes: e.target.value })}
+                  placeholder="Include the unit type, quantity, project location, required loads and target delivery date."
+                  className="w-full px-3.5 py-2.5 text-[0.875rem] bg-white border border-[#013366]/18 rounded-[0.2rem] text-[#013366] placeholder:text-[#7E8FA2] focus:outline-none focus:border-[#013366] focus:ring-1 focus:ring-[#013366]/15 transition-colors resize-y min-h-[6.75rem]"
+                />
+              </div>
+
+              <div className="pt-1.5 flex flex-wrap items-center justify-between gap-4">
+                <span className="inline-flex items-center gap-2 text-xs text-[#5B6E82]">
+                  <Lock className="w-3.5 h-3.5 text-[#5B6E82] shrink-0" />
+                  Confidential review and NDAs available.
+                </span>
+                <button
+                  type="submit"
+                  className="h-11 px-6 rounded-[0.2rem] bg-[#C90B17] hover:bg-[#9F0812] text-white text-[0.875rem] font-medium inline-flex items-center gap-2.5 transition-colors cursor-pointer"
+                >
+                  Send inquiry
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </form>
+          )}
         </div>
       </div>
     </section>
@@ -233,7 +260,7 @@ export function Footer() {
   return (
     <footer className="w-full bg-[#002247] text-white select-none">
       {/* Top Identity Row */}
-      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 py-7 border-b border-white/10">
+      <div className="max-w-[90rem] mx-auto px-5 sm:px-8 md:px-[5.5rem] py-7 border-b border-white/10">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-3 max-w-xl">
             <img
@@ -264,7 +291,7 @@ export function Footer() {
       </div>
 
       {/* 6-Column Directory */}
-      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 py-5 border-b border-white/10">
+      <div className="max-w-[90rem] mx-auto px-5 sm:px-8 md:px-[5.5rem] py-5 border-b border-white/10">
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-5">
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.title}>
@@ -289,7 +316,7 @@ export function Footer() {
       </div>
 
       {/* Group Portals Band */}
-      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 py-5">
+      <div className="max-w-[90rem] mx-auto px-5 sm:px-8 md:px-[5.5rem] py-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <span className="font-mono text-[0.625rem] font-bold uppercase tracking-[0.22em] text-white/70">
             Our Group Dedicated to Precast

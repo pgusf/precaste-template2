@@ -1,8 +1,14 @@
 import { PRODUCT_CATEGORIES, PRODUCTS } from '../data/catalog';
 import { COMPANY, HERO_MODES, REGIONS } from '../data/siteContent';
 
-const STORAGE_KEY = 'precast_site_cache_v6';
-const CACHE_VERSION = 'v6';
+const STORAGE_KEY = 'precast_site_cache_v10';
+const CACHE_VERSION = 'v10';
+
+const BULLETIN_IMAGES = [
+  '/images/bulletins/bulletin-hl93.jpg',
+  '/images/bulletins/bulletin-pe-checklist.jpg',
+  '/images/bulletins/bulletin-septic-joints.jpg',
+];
 
 const VAULT_MEDIA = [
   '/video/peg/e24-v1.mp4',
@@ -42,8 +48,10 @@ const CATEGORY_IMAGES = [
 
 export function collectSiteMediaUrls() {
   const urls = new Set([
+    '/loader/Precast-Loader.svg',
     '/images/logo.png',
     '/images/logo-light.png',
+    '/images/hero-catch-basin.png',
     '/video/hero-v1.mp4',
   ]);
 
@@ -61,6 +69,10 @@ export function collectSiteMediaUrls() {
 
   for (const m of VAULT_MEDIA) {
     urls.add(m);
+  }
+
+  for (const img of BULLETIN_IMAGES) {
+    urls.add(img);
   }
 
   for (let i = 1; i <= 15; i += 1) {

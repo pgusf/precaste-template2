@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
+  ArrowRight,
   ArrowUpRight,
-  CalendarDays,
   ChevronDown,
   ChevronUp,
   Download,
+  LayoutGrid,
   Maximize2,
   Minimize2,
   Pause,
   Play,
+  X,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
@@ -18,21 +20,21 @@ const CATALOG_PDF = '/catalogs/peg-product-catalogue.pdf';
 const sheetSrc = (page) => `/images/flipbook-peg/page-${String(page).padStart(3, '0')}.png`;
 
 const CALENDAR_CHAPTERS = [
-  { num: '00', name: 'Cover', page: 1, desc: 'Official Precast Engineering Group Product Catalogue cover edition.' },
-  { num: '01', name: 'Product Categories', page: 2, desc: 'Overview of box culverts, vaults, trenches, manholes, and tunnels.' },
-  { num: '02', name: 'Box Culverts', page: 3, desc: 'Highway-grade precast box culverts & wildlife/utility corridor spans.' },
-  { num: '03', name: 'Utility Vaults', page: 4, desc: 'Power, telecom, and underground junction vault assemblies.' },
-  { num: '04', name: 'Trenching Systems', page: 5, desc: 'Interlocking drainage channels with heavy-duty grate seats.' },
-  { num: '05', name: 'Manholes & Risers', page: 6, desc: 'Modular sanitary & stormwater manhole stacks and eccentric cones.' },
-  { num: '06', name: 'Retaining Walls', page: 7, desc: 'Structural precast gravity and segmental retaining wall systems.' },
-  { num: '07', name: 'Custom Molds', page: 8, desc: 'Engineered steel formwork & custom-profile casting molds.' },
-  { num: '08', name: '3-Side Interlock', page: 9, desc: 'Three-side interlocking modular concrete block geometry.' },
-  { num: '09', name: '45° Interlock', page: 10, desc: 'Angled 45-degree mitered trench & wall interlock details.' },
-  { num: '10', name: 'Chamfer Trench', page: 11, desc: 'Chamfered industrial drainage channel section & load data.' },
-  { num: '11', name: 'Shop Drawings & CAD', page: 12, desc: 'AutoCAD DWG, BIM LOD 400, and rebar detailing deliverables.' },
-  { num: '12', name: 'Concrete Pipe', page: 13, desc: 'Reinforced concrete pipe sizing & watertight joint profiles.' },
-  { num: '13', name: 'Structural Eng.', page: 14, desc: '50-state PE stamping, load rating, and calculation scope.' },
-  { num: '14', name: 'Services & Contact', page: 15, desc: 'Direct engineering desk, support workflow, and quote intake.' },
+  { num: '01', name: 'Cover', page: 1 },
+  { num: '02', name: 'Product categories', page: 2 },
+  { num: '03', name: 'Box culverts', page: 3 },
+  { num: '04', name: 'Utility vaults', page: 4 },
+  { num: '05', name: 'Trenching systems', page: 5 },
+  { num: '06', name: 'Manholes & risers', page: 6 },
+  { num: '07', name: 'Retaining walls', page: 7 },
+  { num: '08', name: 'Custom molds', page: 8 },
+  { num: '09', name: '3-side interlock', page: 9 },
+  { num: '10', name: '45° interlock', page: 10 },
+  { num: '11', name: 'Chamfer trench', page: 11 },
+  { num: '12', name: 'Shop drawings & CAD', page: 12 },
+  { num: '13', name: 'Concrete pipe', page: 13 },
+  { num: '14', name: 'Structural engineering', page: 14 },
+  { num: '15', name: 'Services & contact', page: 15 },
 ];
 
 export default function CalendarFlipbookSection({ onOpenQuote }) {
@@ -40,11 +42,12 @@ export default function CalendarFlipbookSection({ onOpenQuote }) {
   const [autoplay, setAutoplay] = useState(false);
   const [zoomed, setZoomed] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [showPicker, setShowPicker] = useState(false);
   const [flipState, setFlipState] = useState({ dir: null, key: 0, ghostPage: null });
 
   const activeChapter = CALENDAR_CHAPTERS.find((c) => c.page === page) || CALENDAR_CHAPTERS[0];
 
-  // Preload adjacent catalog sheets for smooth, flicker-free vertical flips
+  // Preload adjacent catalog sheets for flicker-free flips
   useEffect(() => {
     [page - 1, page + 1, page + 2].forEach((p) => {
       if (p >= 1 && p <= TOTAL_SHEETS) {
@@ -80,7 +83,7 @@ export default function CalendarFlipbookSection({ onOpenQuote }) {
   );
 
   useEffect(() => {
-    if (!autoplay) return;
+    if (!autoplay) return undefined;
     const t = setInterval(() => {
       setPage((curr) => {
         const nxt = curr >= TOTAL_SHEETS ? 1 : curr + 1;
@@ -99,129 +102,78 @@ export default function CalendarFlipbookSection({ onOpenQuote }) {
     } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
       e.preventDefault();
       prevPage();
-    } else if (e.key === 'Escape' && isFullscreen) {
-      setIsFullscreen(false);
+    } else if (e.key === 'Escape') {
+      if (showPicker) setShowPicker(false);
+      else if (isFullscreen) setIsFullscreen(false);
     }
   };
+
+  const leftCol = CALENDAR_CHAPTERS.slice(0, 8);
+  const rightCol = CALENDAR_CHAPTERS.slice(8);
+  const scrubPct = ((page - 1) / (TOTAL_SHEETS - 1)) * 100;
 
   return (
     <section
       id="calendar-flipbook"
       tabIndex={-1}
       onKeyDown={handleKeyDown}
-      className={`w-full pe-grid-light text-[#013366] border-b border-[#013366]/10 scroll-mt-16 focus:outline-none ${
-        isFullscreen ? 'fixed inset-0 z-[200] overflow-y-auto py-5 bg-[#F4F8FC]' : 'py-7 sm:py-9 md:py-10'
+      aria-label="Precast Engineering Product Catalog — Vertical Spiral Calendar"
+      className={`w-full font-sans bg-white border-y border-[#013366]/10 scroll-mt-16 focus:outline-none ${
+        isFullscreen ? 'fixed inset-0 z-[200] overflow-y-auto bg-white' : ''
       }`}
     >
-      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8">
-        {/* Compact Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3.5 pb-3.5 border-b border-[#013366]/10">
-          <div>
-            <div className="pe-eyebrow-light">
-              <CalendarDays className="w-3.5 h-3.5" />
-              Edition 01 · Vertical Calendar Catalog
+      <div className="max-w-[90rem] mx-auto grid grid-cols-1 md:grid-cols-12 items-stretch">
+        {/* LEFT PANEL: Airy Light-Blue Spiral Calendar Stage */}
+        <div className="md:col-span-6 relative flex flex-col justify-between bg-[#F1F5FA] md:border-r md:border-[#013366]/8 px-5 sm:px-8 md:px-10 py-8 sm:py-9">
+          {/* Calendar + vertical ^ / v controls */}
+          <div className="relative flex-1 flex items-center justify-center pt-3 pb-2">
+            {/* Minimal side vertical navigation arrows */}
+            <div className="hidden sm:flex flex-col items-center gap-2.5 absolute left-0 top-1/2 -translate-y-1/2 z-20">
+              <button
+                type="button"
+                onClick={prevPage}
+                aria-label="Previous sheet"
+                className="w-7 h-7 flex items-center justify-center text-[#013366]/65 hover:text-[#013366] transition-colors cursor-pointer"
+              >
+                <ChevronUp className="w-4 h-4" />
+              </button>
+              <span className="w-4 h-[1px] bg-[#013366]/15" />
+              <button
+                type="button"
+                onClick={nextPage}
+                aria-label="Next sheet"
+                className="w-7 h-7 flex items-center justify-center text-[#013366]/65 hover:text-[#013366] transition-colors cursor-pointer"
+              >
+                <ChevronDown className="w-4 h-4" />
+              </button>
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight leading-none mt-1">
-              Precast Engineering <span className="text-[#C90B17]">Product Catalogue</span>
-            </h2>
-            <p className="text-xs sm:text-sm text-[#013366]/75 mt-1 max-w-2xl">
-              Spiral-bound vertical wall-calendar flipbook — click any sheet or use <strong className="text-[#013366]">Up / Down</strong> arrows to flip each 8.5×11 specification page upward over the top binder rings.
-            </p>
-          </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <div className="flex items-center gap-3 px-3 py-1.5 rounded-[0.25rem] border border-[#013366]/10 bg-white font-mono text-[0.625rem]">
-              <div>
-                <span className="font-bold text-[#013366] text-xs">{TOTAL_SHEETS}</span>{' '}
-                <span className="uppercase text-[#013366]/55">Sheets</span>
-              </div>
-              <span className="w-[1px] h-3.5 bg-[#013366]/12" />
-              <div>
-                <span className="font-bold text-[#C90B17] text-xs">8.5×11</span>{' '}
-                <span className="uppercase text-[#013366]/55">Vertical</span>
-              </div>
-            </div>
-            <a
-              href={CATALOG_PDF}
-              download="precast-engineering-product-catalogue.pdf"
-              className="inline-flex items-center gap-1.5 h-9 px-4 rounded-[0.25rem] bg-[#013366] hover:bg-[#C90B17] text-white font-mono text-[0.625rem] font-bold uppercase tracking-wider transition-colors"
-            >
-              <Download className="w-3.5 h-3.5" />
-              Download PDF
-            </a>
-          </div>
-        </div>
-
-        {/* 3-Column Calendar Studio */}
-        <div className="mt-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
-          {/* LEFT: 15-Chapter Index Rail */}
-          <div className="md:col-span-3 flex flex-row md:flex-col gap-1 overflow-x-auto md:overflow-visible pb-2 md:pb-0">
-            {CALENDAR_CHAPTERS.map((ch) => {
-              const active = ch.page === page;
-              return (
-                <button
-                  key={ch.num}
-                  type="button"
-                  onClick={() => goToPage(ch.page)}
-                  className={`flex items-center justify-between gap-2 shrink-0 px-2.5 py-1.5 rounded-[0.25rem] border text-left transition-all cursor-pointer ${
-                    active
-                      ? 'bg-[#013366] border-[#013366] text-white shadow-sm md:translate-x-1'
-                      : 'bg-white border-[#013366]/10 text-[#013366] hover:border-[#C90B17]/40 hover:bg-[#FCEDEE]/30'
-                  }`}
-                >
-                  <span className="font-display text-[0.6875rem] font-bold uppercase tracking-wide truncate">
-                    {ch.name}
-                  </span>
-                  <span
-                    className={`shrink-0 px-1.5 py-0.5 rounded-[0.1875rem] font-mono text-[0.5625rem] font-bold ${
-                      active ? 'bg-[#C90B17] text-white' : 'bg-[#F4F8FC] text-[#013366]'
-                    }`}
-                  >
-                    {ch.num}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* CENTER: Realistic Vertical Wall-Calendar Flip Stage */}
-          <div className="md:col-span-6 flex flex-col items-center">
-            <div className="pe-cal-stage relative flex w-full max-w-[26.5rem] flex-col items-center">
-              {/* Top hanger hook */}
+            {/* Realistic Vertical Wall-Calendar Flipbook */}
+            <div className="pe-cal-stage relative flex w-full max-w-[23rem] sm:max-w-[25.5rem] md:max-w-[26.5rem] flex-col items-center">
               <div className="pe-cal-hanger -mb-1" aria-hidden="true" />
-              {/* Spiral metal rings bar */}
-              <div className="pe-cal-rings relative z-20 w-full shadow-[0_0.25rem_0.75rem_rgba(0,24,51,0.22)]" aria-hidden="true" />
+              <div
+                className="pe-cal-rings relative z-20 w-full shadow-[0_0.2rem_0.65rem_rgba(1,51,102,0.18)]"
+                aria-hidden="true"
+              />
 
-              {/* Flipping vertical sheet */}
-              <div className="relative w-full bg-white border border-[#013366]/12 rounded-b-[0.375rem] shadow-[0_1.25rem_2.75rem_-0.75rem_rgba(0,24,51,0.28)] overflow-hidden">
-                {autoplay && (
-                  <div className="h-[0.125rem] w-full bg-[#013366]/10 overflow-hidden">
-                    <div
-                      key={`cal-prog-${page}`}
-                      className="hero-step-timer h-full bg-[#C90B17]"
-                      style={{ animationDuration: '4200ms' }}
-                    />
-                  </div>
-                )}
-
+              <div className="relative w-full bg-white border border-[#013366]/10 rounded-b-[0.25rem] shadow-[0_1rem_2.25rem_-0.5rem_rgba(1,51,102,0.22),0.1875rem_0.1875rem_0_#ffffff,0.25rem_0.25rem_0_rgba(1,51,102,0.08)] overflow-hidden">
                 <button
                   type="button"
                   onClick={() => (zoomed ? setZoomed(false) : nextPage())}
-                  title={zoomed ? 'Click to reset zoom' : 'Click page to flip upward to next sheet'}
+                  title={zoomed ? 'Click to reset zoom' : 'Click sheet to flip upward'}
                   className={`block w-full bg-white focus:outline-none ${
                     zoomed ? 'cursor-zoom-out' : 'cursor-pointer'
                   }`}
                 >
                   <img
                     src={sheetSrc(page)}
-                    alt={`${activeChapter.name} — Page ${page}`}
+                    alt={`${activeChapter.name} — Sheet ${page}`}
                     className={`aspect-[8.5/11] w-full bg-white object-contain transition-transform duration-300 ${
                       zoomed ? 'scale-140' : 'scale-100'
                     }`}
                   />
                 </button>
 
-                {/* Animated upward/downward turning leaf */}
                 {flipState.dir && flipState.ghostPage && (
                   <div
                     key={`leaf-${flipState.key}`}
@@ -241,135 +193,261 @@ export default function CalendarFlipbookSection({ onOpenQuote }) {
             </div>
           </div>
 
-          {/* RIGHT: Active Sheet Info & Vertical Controls */}
-          <div className="md:col-span-3 space-y-3">
-            <div className="bg-white border border-[#013366]/10 rounded-[0.375rem] p-4 shadow-[0_0.375rem_1.25rem_rgba(1,51,102,0.04)] space-y-3">
-              <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#013366]/8">
-                <span className="px-2 py-0.5 rounded-[0.1875rem] bg-[#C90B17] text-white font-mono text-[0.5625rem] font-bold uppercase">
-                  Sheet {String(page).padStart(2, '0')} / {TOTAL_SHEETS}
-                </span>
-                <span className="font-mono text-[0.5625rem] uppercase text-[#013366]/55 font-bold">
-                  CH {activeChapter.num}
-                </span>
-              </div>
+          {/* Minimal Bottom Toolbar matching screenshot */}
+          <div className="mt-5 flex items-center gap-3 sm:gap-4 text-[#013366]">
+            <button
+              type="button"
+              onClick={() => setShowPicker(true)}
+              aria-label="Open sheet picker"
+              title="All 15 sheets"
+              className="shrink-0 text-[#013366]/80 hover:text-[#C90B17] transition-colors cursor-pointer"
+            >
+              <LayoutGrid className="w-4 h-4" />
+            </button>
 
-              <div>
-                <h3 className="font-display text-lg font-bold uppercase text-[#013366] leading-tight">
-                  {activeChapter.name}
-                </h3>
-                <p className="text-[0.6875rem] text-[#013366]/75 leading-relaxed mt-1">
-                  {activeChapter.desc}
-                </p>
-              </div>
+            <span className="shrink-0 font-sans text-xs tabular-nums whitespace-nowrap">
+              <strong className="font-bold text-[#013366]">
+                {String(page).padStart(2, '0')}
+              </strong>
+              <span className="text-[#6B7E93] mx-1">/</span>
+              <span className="text-[#6B7E93]">{TOTAL_SHEETS}</span>
+            </span>
 
-              {/* Vertical Flip Controls */}
-              <div className="grid grid-cols-2 gap-1.5 pt-1">
-                <button
-                  type="button"
-                  onClick={prevPage}
-                  className="h-9 px-3 rounded-[0.25rem] border border-[#013366]/15 bg-[#F4F8FC] hover:bg-[#013366] hover:border-[#013366] text-[#013366] hover:text-white font-mono text-[0.625rem] font-bold uppercase inline-flex items-center justify-center gap-1 transition-colors cursor-pointer"
-                >
-                  <ChevronUp className="w-3.5 h-3.5" />
-                  Prev Sheet
-                </button>
-                <button
-                  type="button"
-                  onClick={nextPage}
-                  className="h-9 px-3 rounded-[0.25rem] bg-[#C90B17] hover:bg-[#013366] text-white font-mono text-[0.625rem] font-bold uppercase inline-flex items-center justify-center gap-1 transition-colors cursor-pointer"
-                >
-                  Flip Up
-                  <ChevronDown className="w-3.5 h-3.5" />
-                </button>
+            {/* Thin Scrubber Track */}
+            <div
+              role="slider"
+              aria-label="Scrub catalog sheets"
+              aria-valuemin={1}
+              aria-valuemax={TOTAL_SHEETS}
+              aria-valuenow={page}
+              tabIndex={0}
+              onClick={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+                const target = Math.round(1 + ratio * (TOTAL_SHEETS - 1));
+                goToPage(target);
+              }}
+              className="relative flex-1 h-4 flex items-center cursor-pointer"
+            >
+              <div className="w-full h-[0.125rem] bg-[#013366]/14 rounded-full overflow-hidden">
+                <div
+                  className="h-full bg-[#C90B17] transition-[width] duration-150"
+                  style={{ width: `${scrubPct}%` }}
+                />
               </div>
-
-              {/* Utility tools */}
-              <div className="grid grid-cols-3 gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setAutoplay((a) => !a)}
-                  className={`h-8 rounded-[0.25rem] border font-mono text-[0.5625rem] font-bold uppercase inline-flex items-center justify-center gap-1 transition-colors cursor-pointer ${
-                    autoplay
-                      ? 'bg-[#C90B17] border-[#C90B17] text-white'
-                      : 'bg-white border-[#013366]/12 text-[#013366] hover:border-[#013366]/35'
-                  }`}
-                >
-                  {autoplay ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
-                  {autoplay ? 'Stop' : 'Auto'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setZoomed((z) => !z)}
-                  className="h-8 rounded-[0.25rem] border border-[#013366]/12 bg-white hover:border-[#013366]/35 text-[#013366] font-mono text-[0.5625rem] font-bold uppercase inline-flex items-center justify-center gap-1 transition-colors cursor-pointer"
-                >
-                  {zoomed ? <ZoomOut className="w-3 h-3" /> : <ZoomIn className="w-3 h-3" />}
-                  {zoomed ? '100%' : 'Zoom'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsFullscreen((f) => !f)}
-                  className="h-8 rounded-[0.25rem] border border-[#013366]/12 bg-white hover:border-[#013366]/35 text-[#013366] font-mono text-[0.5625rem] font-bold uppercase inline-flex items-center justify-center gap-1 transition-colors cursor-pointer"
-                >
-                  {isFullscreen ? <Minimize2 className="w-3 h-3" /> : <Maximize2 className="w-3 h-3" />}
-                  {isFullscreen ? 'Exit' : 'Full'}
-                </button>
-              </div>
-
-              <button
-                type="button"
-                onClick={() =>
-                  onOpenQuote({
-                    code: `CAT-P${String(page).padStart(2, '0')}`,
-                    name: `${activeChapter.name} (Product Catalogue)`,
-                    categoryLabel: 'Catalogue Sheet',
-                  })
-                }
-                className="w-full h-9 rounded-[0.25rem] bg-[#013366] hover:bg-[#C90B17] text-white font-mono text-[0.625rem] font-bold uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-              >
-                Request Sheet Quote
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </button>
+              <span
+                style={{ left: `${scrubPct}%` }}
+                className="pointer-events-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#C90B17] ring-2 ring-[#F1F5FA]"
+              />
             </div>
 
-            {/* Compact quick-jump thumbnails */}
-            <div className="bg-white border border-[#013366]/10 rounded-[0.375rem] p-3">
-              <div className="font-mono text-[0.5625rem] font-bold uppercase tracking-[0.18em] text-[#013366]/55 mb-2">
-                Quick Sheet Picker
-              </div>
-              <div className="grid grid-cols-5 gap-1.5">
-                {CALENDAR_CHAPTERS.map((ch) => {
-                  const active = ch.page === page;
-                  return (
-                    <button
-                      key={ch.page}
-                      type="button"
-                      onClick={() => goToPage(ch.page)}
-                      title={`${ch.num} · ${ch.name}`}
-                      className={`relative aspect-[8.5/11] rounded-[0.1875rem] border overflow-hidden cursor-pointer transition-all ${
-                        active
-                          ? 'border-[#C90B17] shadow-sm scale-105'
-                          : 'border-[#013366]/10 opacity-75 hover:opacity-100 hover:border-[#013366]/35'
-                      }`}
-                    >
-                      <img
-                        src={sheetSrc(ch.page)}
-                        alt={ch.name}
-                        className="w-full h-full object-cover object-top bg-white"
-                      />
+            <button
+              type="button"
+              onClick={() => setAutoplay((a) => !a)}
+              className={`shrink-0 inline-flex items-center gap-1 font-sans text-xs font-medium transition-colors cursor-pointer ${
+                autoplay ? 'text-[#C90B17]' : 'text-[#013366]/80 hover:text-[#013366]'
+              }`}
+            >
+              {autoplay ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+              <span className="hidden sm:inline">{autoplay ? 'Stop' : 'Auto'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setZoomed((z) => !z)}
+              aria-label={zoomed ? 'Zoom out' : 'Zoom in'}
+              className="shrink-0 text-[#013366]/80 hover:text-[#013366] transition-colors cursor-pointer"
+            >
+              {zoomed ? <ZoomOut className="w-4 h-4" /> : <ZoomIn className="w-4 h-4" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsFullscreen((f) => !f)}
+              aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen catalog'}
+              className="shrink-0 text-[#013366]/80 hover:text-[#013366] transition-colors cursor-pointer"
+            >
+              {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+            </button>
+          </div>
+        </div>
+
+        {/* RIGHT PANEL: Clean White 2-Column Catalog Index */}
+        <div className="md:col-span-6 bg-white px-5 sm:px-8 md:pl-[4rem] md:pr-[5.5rem] py-10 md:py-12 flex flex-col justify-center">
+          <div className="flex items-center gap-3">
+            <span className="w-6 h-[1.5px] bg-[#C90B17] shrink-0" />
+            <span className="font-sans text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-[#013366]">
+              Edition 01 / Vertical Catalog
+            </span>
+          </div>
+
+          <h2 className="mt-4 font-sans text-[2.25rem] sm:text-[2.75rem] md:text-[3rem] font-bold tracking-[-0.03em] leading-[1.06] text-[#013366]">
+            Precast Engineering
+            <br />
+            <span className="text-[#C90B17]">Product Catalog</span>
+          </h2>
+
+          <p className="mt-3.5 font-sans text-[0.9rem] font-normal text-[#5B6E82]">
+            15 spiral-bound sheets · 8.5 × 11 in · Flip up to turn the page.
+          </p>
+
+          {/* Clean 2-Column Numbered Index (01–08 / 09–15) */}
+          <div className="mt-7 border-y border-[#013366]/10 py-6 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-2.5">
+            <div className="space-y-2.5">
+              {leftCol.map((ch) => {
+                const active = ch.page === page;
+                return (
+                  <button
+                    key={ch.num}
+                    type="button"
+                    onClick={() => goToPage(ch.page)}
+                    className="group w-full flex items-center justify-between gap-3 py-0.5 text-left cursor-pointer"
+                  >
+                    <span className="flex items-center gap-3.5 min-w-0">
                       <span
-                        className={`absolute bottom-0 inset-x-0 text-[0.45rem] font-mono font-bold text-center leading-tight ${
-                          active ? 'bg-[#C90B17] text-white' : 'bg-[#013366]/80 text-white'
+                        className={`font-sans text-xs tabular-nums shrink-0 ${
+                          active ? 'text-[#C90B17] font-semibold' : 'text-[#6B7E93] font-normal'
                         }`}
                       >
-                        {ch.page}
+                        {ch.num}
                       </span>
-                    </button>
-                  );
-                })}
-              </div>
+                      <span
+                        className={`font-sans text-[0.875rem] truncate transition-colors ${
+                          active
+                            ? 'text-[#C90B17] font-semibold'
+                            : 'text-[#013366] font-normal group-hover:text-[#C90B17]'
+                        }`}
+                      >
+                        {ch.name}
+                      </span>
+                    </span>
+                    {active && <ArrowRight className="w-3.5 h-3.5 text-[#C90B17] shrink-0" />}
+                  </button>
+                );
+              })}
             </div>
+
+            <div className="space-y-2.5">
+              {rightCol.map((ch) => {
+                const active = ch.page === page;
+                return (
+                  <button
+                    key={ch.num}
+                    type="button"
+                    onClick={() => goToPage(ch.page)}
+                    className="group w-full flex items-center justify-between gap-3 py-0.5 text-left cursor-pointer"
+                  >
+                    <span className="flex items-center gap-3.5 min-w-0">
+                      <span
+                        className={`font-sans text-xs tabular-nums shrink-0 ${
+                          active ? 'text-[#C90B17] font-semibold' : 'text-[#6B7E93] font-normal'
+                        }`}
+                      >
+                        {ch.num}
+                      </span>
+                      <span
+                        className={`font-sans text-[0.875rem] truncate transition-colors ${
+                          active
+                            ? 'text-[#C90B17] font-semibold'
+                            : 'text-[#013366] font-normal group-hover:text-[#C90B17]'
+                        }`}
+                      >
+                        {ch.name}
+                      </span>
+                    </span>
+                    {active && <ArrowRight className="w-3.5 h-3.5 text-[#C90B17] shrink-0" />}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Clean Action Buttons */}
+          <div className="mt-7 flex flex-wrap items-center gap-6">
+            <a
+              href={CATALOG_PDF}
+              download="precast-engineering-product-catalogue.pdf"
+              className="inline-flex items-center gap-2.5 h-[2.75rem] px-6 rounded-[0.25rem] bg-[#C90B17] hover:bg-[#9F0812] text-white font-sans text-sm font-medium transition-colors"
+            >
+              Download PDF
+              <Download className="w-4 h-4 stroke-[1.75]" />
+            </a>
+
+            <button
+              type="button"
+              onClick={() =>
+                onOpenQuote?.({
+                  code: `CAT-P${String(page).padStart(2, '0')}`,
+                  name: `${activeChapter.name} (Product Catalog)`,
+                  categoryLabel: 'Catalog Sheet',
+                })
+              }
+              className="inline-flex items-center gap-1.5 text-[#013366] hover:text-[#C90B17] font-sans text-sm font-semibold transition-colors cursor-pointer"
+            >
+              Request a quote
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
           </div>
         </div>
       </div>
+
+      {/* 15-Sheet Quick Thumbnail Picker Modal */}
+      {showPicker && (
+        <div
+          className="fixed inset-0 z-[180] bg-[#001833]/65 backdrop-blur-[0.125rem] flex items-center justify-center p-4"
+          onClick={() => setShowPicker(false)}
+        >
+          <div
+            className="w-full max-w-4xl bg-white rounded-[0.375rem] border border-[#013366]/12 shadow-2xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-5 py-3.5 border-b border-[#013366]/10 flex items-center justify-between">
+              <span className="font-sans text-sm font-semibold text-[#013366]">
+                All 15 Catalog Sheets
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowPicker(false)}
+                aria-label="Close sheet picker"
+                className="w-7 h-7 rounded-[0.2rem] text-[#5B6E82] hover:text-[#013366] hover:bg-[#F4F8FC] flex items-center justify-center cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-5 grid grid-cols-3 sm:grid-cols-5 gap-3 bg-[#F4F8FC] max-h-[75vh] overflow-y-auto">
+              {CALENDAR_CHAPTERS.map((ch) => {
+                const active = ch.page === page;
+                return (
+                  <button
+                    key={ch.page}
+                    type="button"
+                    onClick={() => {
+                      goToPage(ch.page);
+                      setShowPicker(false);
+                    }}
+                    className={`text-left rounded-[0.2rem] bg-white border overflow-hidden transition-all cursor-pointer ${
+                      active ? 'border-[#C90B17]' : 'border-[#013366]/12 hover:border-[#013366]/40'
+                    }`}
+                  >
+                    <img
+                      src={sheetSrc(ch.page)}
+                      alt={ch.name}
+                      className="aspect-[8.5/11] w-full object-contain bg-white"
+                    />
+                    <div
+                      className={`px-2 py-1 font-sans text-[0.625rem] truncate ${
+                        active ? 'bg-[#C90B17] text-white font-semibold' : 'text-[#013366]'
+                      }`}
+                    >
+                      {ch.num} · {ch.name}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

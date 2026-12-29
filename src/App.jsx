@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import Header from './components/Header';
+import PageLoader from './components/PageLoader';
 import HeroSection from './components/HeroSection';
 import CategoryStripSection from './components/CategoryStripSection';
 import EngineeringDrawings3D from './components/EngineeringDrawings3D';
 import StandardsMarquee from './components/StandardsMarquee';
+import PrecastProductsSection from './components/PrecastProductsSection';
 import CatalogSection from './components/CatalogSection';
 import CalendarFlipbookSection from './components/CalendarFlipbookSection';
 import FlipbookSection from './components/FlipbookSection';
@@ -38,6 +40,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#013366]">
+      <PageLoader />
       <Header
         activeRegion={activeRegion}
         onSelectRegion={setActiveRegion}
@@ -46,11 +49,21 @@ export default function App() {
         onSelectCategory={setActiveCategory}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 bg-white">
         <HeroSection onOpenQuote={handleOpenQuote} />
-        <CategoryStripSection onSelectCategory={setActiveCategory} />
+        <CategoryStripSection
+          onSelectCategory={setActiveCategory}
+          onViewProduct={(p) => setActiveProduct(p)}
+          onOpenQuote={handleOpenQuote}
+        />
         <EngineeringDrawings3D onOpenQuote={handleOpenQuote} />
         <StandardsMarquee />
+        <PrecastProductsSection onViewProduct={(p) => setActiveProduct(p)} />
+        <ProcessWorkflow onOpenQuote={handleOpenQuote} />
+        {/*
+        <InfrastructureVaultShowcase onOpenQuote={handleOpenQuote} />
+        <KpiBanner />
+        <DeviceShowcaseSection onOpenQuote={handleOpenQuote} />
         <div className="md:hidden">
           <CatalogSection
             activeCat={activeCategory}
@@ -60,19 +73,16 @@ export default function App() {
             onViewProduct={(p) => setActiveProduct(p)}
           />
         </div>
-        <InfrastructureVaultShowcase onOpenQuote={handleOpenQuote} />
-        <DeviceShowcaseSection onOpenQuote={handleOpenQuote} />
         <CalendarFlipbookSection onOpenQuote={handleOpenQuote} />
         <FlipbookSection
           onOpenQuote={handleOpenQuote}
           onViewProduct={(p) => setActiveProduct(p)}
         />
-        <ProcessWorkflow />
         <ServicesSection onOpenQuote={handleOpenQuote} />
-        <KpiBanner />
         <SpecWizard activeRegion={activeRegion} />
         <BulletinsSection onReadBulletin={(b) => setActiveBulletin(b)} />
         <ContactTerminal />
+        */}
       </main>
 
       <Footer />

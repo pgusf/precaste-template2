@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import {
   ArrowUpRight,
+  FileText,
   Maximize2,
   Pause,
   Play,
@@ -412,6 +413,7 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
   const canvasRef = useRef(null);
   const labelRefs = useRef([]);
   const progressBarRef = useRef(null);
+  const progressDotRef = useRef(null);
   const sheetOverlayRef = useRef(null);
 
   // Live animation refs (avoids React re-renders every animation frame)
@@ -490,15 +492,15 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
           transparent: true,
         }),
         metal: new THREE.MeshStandardMaterial({
-          color: '#252B33',
+          color: '#1C222B',
           roughness: 0.42,
           metalness: 0.68,
           side: THREE.DoubleSide,
           transparent: true,
         }),
         pipe: new THREE.MeshStandardMaterial({
-          color: '#0B437D',
-          roughness: 0.36,
+          color: '#1E4C86',
+          roughness: 0.34,
           side: THREE.DoubleSide,
           transparent: true,
         }),
@@ -583,6 +585,9 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
       if (progressBarRef.current) {
         progressBarRef.current.style.transform = `scaleX(${t})`;
       }
+      if (progressDotRef.current) {
+        progressDotRef.current.style.left = `${t * 100}%`;
+      }
 
       const assemblePhase = segProgress(t, 0, 0.28);
       const explodePhase =
@@ -609,12 +614,12 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
       lookTarget.set(0, midY, 0);
       camera.lookAt(lookTarget);
 
-      // Shift model slightly left so callouts sit cleanly on the right side (matching screenshot)
-      const offsetX = isNarrow ? 0 : 0.16 * viewW;
-      camera.setViewOffset(viewW, viewH, offsetX, 0, viewW, viewH);
+      // Keep 3D structure centered so callouts alternate left and right cleanly
+      camera.setViewOffset(viewW, viewH, 0, 0, viewW, viewH);
 
       // Update each precast component transform & material opacity
-      const projected = [];
+      const leftProj = [];
+      const rightProj = [];
       parts.forEach((part, idx) => {
         const gOuter = groups[idx];
         const gInner = rotGroups[idx];
@@ -636,44 +641,50 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
         mSet.pipe.opacity = solidOp;
         mSet.concrete.depthWrite = bpPhase < 0.5;
         mSet.metal.depthWrite = bpPhase < 0.5;
-        mSet.edge.opacity = fadeIn * ((part.metal ? 0.65 : 0.22) + bpPhase * 0.72);
+        mSet.edge.opacity = fadeIn * ((part.metal ? 0.65 : 0.24) + bpPhase * 0.72);
         if (part.metal) mSet.edge.color.copy(METAL_EDGE_MUTED).lerp(EDGE_COLOR, bpPhase);
 
-        // Compute screen position of right-side leader anchor
-        projVec.set(part.reach + 0.08, yPos + part.h / 2, 0);
+        // Even parts pin left, odd parts pin right (matching mockup alternating callouts)
+        const isLeft = idx % 2 === 0;
+        const anchorX = isLeft ? -(part.reach * 0.68) : part.reach * 0.68;
+        projVec.set(anchorX, yPos + part.h / 2, 0);
         projVec.project(camera);
         const sx = (projVec.x * 0.5 + 0.5) * viewW;
         const sy = (-projVec.y * 0.5 + 0.5) * viewH;
         const labelOp =
           segProgress(t, 0.42 + idx * 0.015, 0.48 + idx * 0.015) *
           (1 - segProgress(t, 0.72, 0.78));
-        projected.push({ idx, sx, sy, labelOp });
+        (isLeft ? leftProj : rightProj).push({ idx, sx, sy, labelOp, isLeft });
       });
 
-      // Prevent thin adjacent parts (e.g. Frame & Grate) from overlapping vertically
-      const minGap = 54;
-      for (let i = 1; i < projected.length; i += 1) {
-        const prev = projected[i - 1];
-        const curr = projected[i];
-        // Parts are ordered bottom -> top, so curr.sy should sit above prev.sy
-        if (prev.sy - curr.sy < minGap) {
-          curr.sy = prev.sy - minGap;
+      const enforceGap = (list) => {
+        const minGap = 68;
+        for (let i = 1; i < list.length; i += 1) {
+          if (list[i - 1].sy - list[i].sy < minGap) {
+            list[i].sy = list[i - 1].sy - minGap;
+          }
         }
-      }
-      // Keep top label comfortably inside stage frame
-      if (projected.length > 0 && projected[projected.length - 1].sy < 40) {
-        const pushDown = 40 - projected[projected.length - 1].sy;
-        projected.forEach((p) => {
-          p.sy += pushDown;
-        });
-      }
+        if (list.length > 0 && list[list.length - 1].sy < 46) {
+          const pushDown = 46 - list[list.length - 1].sy;
+          list.forEach((p) => {
+            p.sy += pushDown;
+          });
+        }
+      };
+      enforceGap(leftProj);
+      enforceGap(rightProj);
 
-      projected.forEach(({ idx, sx, sy, labelOp }) => {
+      [...leftProj, ...rightProj].forEach(({ idx, sx, sy, labelOp, isLeft }) => {
         const el = labelRefs.current[idx];
         if (!el) return;
-        const clampedX = Math.min(viewW * 0.56, Math.max(viewW * 0.26, sx));
         el.style.opacity = String(isNarrow ? 0 : labelOp);
-        el.style.transform = `translate3d(${clampedX + (1 - labelOp) * 14}px, ${sy}px, 0) translateY(-50%)`;
+        if (isLeft) {
+          const clampedX = Math.min(viewW * 0.44, Math.max(viewW * 0.25, sx));
+          el.style.transform = `translate3d(${clampedX - (1 - labelOp) * 12}px, ${sy}px, 0) translate(-100%, -50%)`;
+        } else {
+          const clampedX = Math.min(viewW * 0.72, Math.max(viewW * 0.54, sx));
+          el.style.transform = `translate3d(${clampedX + (1 - labelOp) * 12}px, ${sy}px, 0) translateY(-50%)`;
+        }
       });
 
       if (sheetOverlayRef.current) {
@@ -705,7 +716,6 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
     setPaused(true);
     setActiveMode(mode.id);
     if (mode.id === 'build') {
-      // Replay the drop-in assembly animation cleanly from frame 0
       progressRef.current = 0.01;
       targetRef.current = 0.28;
     } else {
@@ -716,7 +726,6 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
   const handleSelectProduct = (idx) => {
     setProductIdx(idx);
     dragYawRef.current = 0;
-    // Start fresh from exploded Parts view when switching tabs manually
     progressRef.current = 0.56;
     targetRef.current = null;
     activeModeRef.current = 'parts';
@@ -747,272 +756,280 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
     <section
       id="engineering-drawings"
       aria-label="Interactive 3D Precast Engineering Drawings"
-      className="w-full bg-white border-b border-[#013366]/8 py-8 sm:py-10 md:py-11 scroll-mt-16"
-      style={{
-        backgroundImage:
-          'linear-gradient(to right, rgba(1,51,102,0.032) 1px, transparent 1px), linear-gradient(to bottom, rgba(1,51,102,0.032) 1px, transparent 1px)',
-        backgroundSize: '2.5rem 2.5rem',
-      }}
+      className="w-full font-sans bg-white border-y border-[#013366]/10 scroll-mt-16 overflow-hidden"
     >
-      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
-          {/* LEFT: Editorial Title & Metrics */}
-          <div className="md:col-span-5 space-y-4">
-            <div className="pe-eyebrow-light">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C90B17] animate-pulse" />
-              Dedicated Drawing Desk · Precast Engineers
-            </div>
-
-            <h2 className="font-display text-3xl sm:text-4xl md:text-[2.85rem] font-bold uppercase tracking-tight leading-[0.96] text-[#013366]">
-              Precast Engineering
-              <br />
-              <span className="text-[#C90B17]">Drawings</span>
-            </h2>
-
-            <p className="text-xs sm:text-sm text-[#013366]/75 leading-relaxed max-w-md">
-              Interactive 3D assemblies across 4 core precast structures. Watch each section{' '}
-              <strong className="text-[#013366]">build</strong>,{' '}
-              <strong className="text-[#013366]">open</strong>, explode into labeled{' '}
-              <strong className="text-[#013366]">parts</strong>, or crossfade straight into the stamped CAD{' '}
-              <strong className="text-[#013366]">drawing</strong> sheet.
-            </p>
-
-            {/* Compact KPI rail matching screenshot rhythm */}
-            <div className="grid grid-cols-3 border-y border-[#013366]/10 py-3 max-w-sm">
-              {[
-                { val: '4', label: 'Structures' },
-                { val: '16', label: '3D Parts' },
-                { val: '4', label: 'CAD Sheets' },
-              ].map((stat, i) => (
-                <div
-                  key={stat.label}
-                  className={i > 0 ? 'pl-3.5 border-l border-[#013366]/12' : 'pr-2'}
-                >
-                  <div className="font-display text-2xl font-bold leading-none text-[#013366]">
-                    {stat.val}
-                  </div>
-                  <div className="font-mono text-[0.5625rem] font-bold uppercase tracking-wider text-[#C90B17] mt-1">
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-2 pt-0.5">
-              <button
-                type="button"
-                onClick={() => setSheetOpen(true)}
-                className="h-9 px-4 rounded-[0.25rem] bg-[#013366] hover:bg-[#C90B17] text-white font-mono text-[0.625rem] font-bold uppercase tracking-[0.14em] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-              >
-                <Maximize2 className="w-3.5 h-3.5" />
-                Open CAD Sheet
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  onOpenQuote?.({
-                    code: product.code,
-                    name: product.name,
-                    categoryLabel: 'Engineering Drawing',
-                  })
-                }
-                className="h-9 px-4 rounded-[0.25rem] border border-[#013366]/18 bg-white hover:bg-[#F4F8FC] text-[#013366] font-mono text-[0.625rem] font-bold uppercase tracking-[0.14em] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-              >
-                Quote {product.code}
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#C90B17]" />
-              </button>
-            </div>
+      <div className="max-w-[90rem] mx-auto grid grid-cols-1 md:grid-cols-12 items-stretch md:h-[80vh] md:min-h-[30rem] md:max-h-[42rem]">
+        {/* LEFT PANEL: Clean White Overview + Structure Tabs */}
+        <div className="md:col-span-5 bg-white px-5 sm:px-8 md:pl-[5.5rem] md:pr-10 py-10 md:py-12 flex flex-col justify-center space-y-5">
+          <div className="font-sans text-[0.6875rem] font-medium uppercase tracking-[0.2em] text-[#C90B17]">
+            Dedicated Drawing Desk
           </div>
 
-          {/* RIGHT: Interactive 3D Exploded Viewer Card */}
-          <div className="md:col-span-7">
-            <div className="rounded-[0.375rem] border border-[#013366]/14 bg-white shadow-[0_0.875rem_2.25rem_rgba(1,51,102,0.08)] overflow-hidden">
-              {/* Top 4-Structure Tabs */}
-              <div className="grid grid-cols-4 bg-[#013366] divide-x divide-white/12">
-                {DRAWING_STRUCTURES.map((item, idx) => {
-                  const active = idx === productIdx;
+          <h2 className="font-sans text-[2.25rem] sm:text-[2.75rem] md:text-[3.1rem] font-semibold tracking-[-0.025em] leading-[1.08] text-[#013366]">
+            Precast Engineering
+            <br />
+            <span className="text-[#C90B17]">Drawings</span>
+          </h2>
+
+          <p className="font-sans text-[0.9375rem] font-normal text-[#4E6178] leading-[1.6] max-w-[26rem]">
+            Choose a structure to watch it assemble in 3D. Pause at any stage to check a part or review the corresponding CAD sheet.
+          </p>
+
+          {/* Clean dot-separated metadata */}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-xs sm:text-[0.8125rem] font-semibold text-[#013366]">
+            <span>4 structures</span>
+            <span className="text-[#013366]/30">·</span>
+            <span>16 3D parts</span>
+            <span className="text-[#013366]/30">·</span>
+            <span>4 CAD sheets</span>
+          </div>
+
+          {/* 4 Structure Tabs right on the white panel */}
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[#013366]/10 pt-2">
+            {DRAWING_STRUCTURES.map((item, idx) => {
+              const active = idx === productIdx;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleSelectProduct(idx)}
+                  className={`relative pb-2.5 font-sans text-xs sm:text-[0.8125rem] font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                    active ? 'text-[#C90B17] font-semibold' : 'text-[#6B7E93] hover:text-[#013366]'
+                  }`}
+                >
+                  {item.tab}
+                  {active && (
+                    <span className="absolute inset-x-0 -bottom-[1px] h-[0.125rem] bg-[#C90B17]" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Clean Action Row */}
+          <div className="flex flex-wrap items-center gap-6 pt-2">
+            <button
+              type="button"
+              onClick={() => setSheetOpen(true)}
+              className="h-[2.75rem] px-5 rounded-[0.25rem] bg-[#C90B17] hover:bg-[#9F0812] text-white font-sans text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer shadow-[0_0.375rem_1rem_rgba(201,11,23,0.18)]"
+            >
+              <FileText className="w-4 h-4 stroke-[1.75]" />
+              Open CAD sheet
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                onOpenQuote?.({
+                  code: product.code,
+                  name: product.name,
+                  categoryLabel: 'Engineering Drawing',
+                })
+              }
+              className="inline-flex items-center gap-1.5 text-[#013366] hover:text-[#C90B17] font-sans text-sm font-medium transition-colors cursor-pointer"
+            >
+              Quote {product.code}
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+
+        {/* RIGHT PANEL: Airy Light Ice-Blue CAD Blueprint Stage */}
+        <div
+          className="md:col-span-7 flex flex-col bg-[#F1F5FA] md:border-l md:border-[#013366]/8"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, rgba(1,51,102,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(1,51,102,0.045) 1px, transparent 1px)',
+            backgroundSize: '2.5rem 2.5rem',
+          }}
+        >
+          {/* Centered 3D Canvas */}
+          <div
+            ref={stageRef}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerLeave={handlePointerUp}
+            className="relative flex-1 min-h-[22rem] sm:min-h-[25rem] md:min-h-0 w-full overflow-hidden select-none cursor-grab active:cursor-grabbing"
+          >
+            {/* Quiet SKU label top-left */}
+            <div className="pointer-events-none absolute top-5 left-6 z-20 font-sans text-xs font-medium text-[#4E6178] tracking-[0.06em]">
+              {product.code}
+            </div>
+
+            {/* Quiet Reset Angle button top-right */}
+            {activeMode !== 'drawing' && (
+              <button
+                type="button"
+                onClick={() => {
+                  dragYawRef.current = 0;
+                }}
+                title="Reset 3D angle"
+                aria-label="Reset 3D rotation"
+                className="absolute top-4 right-5 z-20 w-7 h-7 rounded-[0.2rem] text-[#5B6E82] hover:text-[#013366] hover:bg-[#013366]/5 flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+              </button>
+            )}
+
+            {webglFailed ? (
+              <img
+                src={product.sheet}
+                alt={`${product.name} engineering drawing`}
+                className="w-full h-full object-contain p-5 bg-white"
+              />
+            ) : (
+              <canvas
+                ref={canvasRef}
+                className="absolute inset-0 w-full h-full block"
+              />
+            )}
+
+            {/* Alternating Left & Right Callout Labels (dark navy text + crimson/white dot on light grid) */}
+            {!webglFailed && (
+              <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+                {partMeta.map((part, idx) => {
+                  const isLeft = idx % 2 === 0;
                   return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => handleSelectProduct(idx)}
-                      className={`py-2.5 px-2 font-display text-[0.6875rem] sm:text-xs font-bold uppercase tracking-wide transition-colors cursor-pointer truncate ${
-                        active
-                          ? 'bg-[#C90B17] text-white'
-                          : 'text-white/85 hover:bg-[#002247] hover:text-white'
+                    <div
+                      key={`${product.id}-${part.id}`}
+                      ref={(el) => {
+                        labelRefs.current[idx] = el;
+                      }}
+                      style={{ opacity: 0 }}
+                      className={`absolute top-0 left-0 flex items-center whitespace-nowrap transition-opacity duration-150 ${
+                        isLeft ? 'flex-row-reverse text-right' : 'flex-row text-left'
                       }`}
                     >
-                      {item.tab}
-                    </button>
+                      <span className="block w-2 h-2 rounded-full bg-[#C90B17] ring-2 ring-white shrink-0" />
+                      <span className="block w-12 sm:w-16 h-[1px] bg-[#013366]/35 shrink-0" />
+                      <div className={isLeft ? 'mr-2.5 leading-tight' : 'ml-2.5 leading-tight'}>
+                        <div className="font-sans text-[0.8125rem] font-semibold text-[#013366]">
+                          {part.label}
+                        </div>
+                        <div className="font-sans text-[0.6875rem] font-normal text-[#5B6E82] mt-0.5">
+                          {part.spec}
+                        </div>
+                      </div>
+                    </div>
                   );
                 })}
               </div>
+            )}
 
-              {/* Interactive 3D Stage */}
+            {/* Smoothly Crossfaded CAD Drawing Sheet Overlay */}
+            <div
+              ref={sheetOverlayRef}
+              style={{ opacity: 0, pointerEvents: 'none' }}
+              onClick={() => setSheetOpen(true)}
+              className="absolute inset-4 z-30 rounded-[0.25rem] bg-white flex items-center justify-center p-2 cursor-zoom-in transition-opacity duration-200 border border-[#013366]/10 shadow-sm"
+            >
+              <img
+                src={product.sheet}
+                alt={`${product.name} CAD submittal sheet ${product.code}`}
+                className="max-w-full max-h-full object-contain"
+              />
+              <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-[0.2rem] bg-[#013366]/90 text-white font-sans text-[0.625rem] font-medium inline-flex items-center gap-1">
+                <Maximize2 className="w-3 h-3" />
+                Expand sheet
+              </span>
+            </div>
+          </div>
+
+          {/* Bottom Timeline Scrubber & Minimal Controls (exact light mockup style) */}
+          <div className="px-5 sm:px-8 pb-5 pt-2 flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => {
+                targetRef.current = null;
+                setPaused((p) => !p);
+              }}
+              aria-label={paused ? 'Play animation' : 'Pause animation'}
+              className="shrink-0 text-[#013366] hover:text-[#C90B17] transition-colors cursor-pointer"
+            >
+              {paused ? <Play className="w-4 h-4 fill-current" /> : <Pause className="w-4 h-4 fill-current" />}
+            </button>
+
+            <div className="flex-1 min-w-0">
+              {/* Thin scrubber track with crimson progress & thumb dot */}
               <div
-                ref={stageRef}
-                onPointerDown={handlePointerDown}
-                onPointerMove={handlePointerMove}
-                onPointerUp={handlePointerUp}
-                onPointerLeave={handlePointerUp}
-                className="relative h-[22rem] sm:h-[25rem] md:h-[26rem] w-full bg-[#EDF4FB] overflow-hidden select-none cursor-grab active:cursor-grabbing"
+                role="slider"
+                aria-label="Scrub 3D assembly timeline"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={Math.round(progressRef.current * 100)}
+                tabIndex={0}
+                onClick={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  const ratio = clamp((e.clientX - rect.left) / rect.width);
+                  setPaused(true);
+                  progressRef.current = ratio;
+                  targetRef.current = null;
+                  setActiveMode(modeFromProgress(ratio));
+                }}
+                className="relative h-3.5 flex items-center cursor-pointer"
               >
-                {/* Top-left subtle sheet badge */}
-                <div className="pointer-events-none absolute top-3 left-3 z-20 flex items-center gap-1.5">
-                  <span className="px-2 py-0.5 rounded-[0.1875rem] bg-white/90 border border-[#013366]/10 font-mono text-[0.5625rem] font-bold uppercase tracking-wider text-[#013366]">
-                    {product.code}
-                  </span>
-                  <span className="hidden sm:inline px-2 py-0.5 rounded-[0.1875rem] bg-[#013366]/90 font-mono text-[0.5625rem] font-bold uppercase tracking-wider text-white">
-                    {activeMode === 'drawing' ? 'CAD Sheet' : 'Drag To Rotate'}
-                  </span>
-                </div>
-
-                {/* Reset drag orbit button */}
-                {activeMode !== 'drawing' && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      dragYawRef.current = 0;
-                    }}
-                    title="Reset 3D angle"
-                    aria-label="Reset 3D rotation"
-                    className="absolute top-3 right-3 z-20 w-7 h-7 rounded-[0.25rem] bg-white/90 border border-[#013366]/12 hover:bg-[#013366] text-[#013366] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" />
-                  </button>
-                )}
-
-                {webglFailed ? (
-                  <img
-                    src={product.sheet}
-                    alt={`${product.name} engineering drawing`}
-                    className="w-full h-full object-contain p-3 bg-white"
-                  />
-                ) : (
-                  <canvas
-                    ref={canvasRef}
-                    className="absolute inset-0 w-full h-full block"
-                  />
-                )}
-
-                {/* Projected 3D part callout labels (Parts mode) */}
-                {!webglFailed && (
-                  <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
-                    {partMeta.map((part, idx) => (
-                      <div
-                        key={`${product.id}-${part.id}`}
-                        ref={(el) => {
-                          labelRefs.current[idx] = el;
-                        }}
-                        style={{ opacity: 0 }}
-                        className="absolute top-0 left-0 flex items-center gap-2 whitespace-nowrap transition-opacity duration-150"
-                      >
-                        <span className="block w-9 h-[1px] bg-[#C90B17]" />
-                        <span className="block w-1.5 h-1.5 rounded-full bg-[#C90B17] -ml-2 shrink-0" />
-                        <div className="leading-tight">
-                          <div className="font-mono text-[0.5625rem] font-bold text-[#C90B17] tracking-widest">
-                            0{idx + 1}
-                          </div>
-                          <div className="font-display text-[0.75rem] font-bold uppercase tracking-wide text-[#013366]">
-                            {part.label}
-                          </div>
-                          <div className="font-mono text-[0.5625rem] text-[#013366]/70">
-                            {part.spec}
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {/* Smoothly crossfaded CAD Drawing Sheet Overlay */}
-                <div
-                  ref={sheetOverlayRef}
-                  style={{ opacity: 0, pointerEvents: 'none' }}
-                  onClick={() => setSheetOpen(true)}
-                  className="absolute inset-0 z-30 bg-white flex items-center justify-center p-2 sm:p-3 cursor-zoom-in transition-opacity duration-200"
-                >
-                  <img
-                    src={product.sheet}
-                    alt={`${product.name} CAD submittal sheet ${product.code}`}
-                    className="max-w-full max-h-full object-contain"
-                  />
-                  <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-[0.25rem] bg-[#013366]/90 text-white font-mono text-[0.5625rem] font-bold uppercase tracking-wider inline-flex items-center gap-1">
-                    <Maximize2 className="w-3 h-3" />
-                    Expand Sheet
-                  </span>
-                </div>
-
-                {/* Hairline cycle progress bar */}
-                <div className="pointer-events-none absolute bottom-0 inset-x-0 h-[0.125rem] bg-[#013366]/10 z-30">
+                <div className="w-full h-[0.125rem] bg-[#013366]/15 rounded-full overflow-hidden">
                   <div
                     ref={progressBarRef}
                     className="h-full w-full bg-[#C90B17] origin-left"
                     style={{ transform: 'scaleX(0.56)' }}
                   />
                 </div>
+                <span
+                  ref={progressDotRef}
+                  style={{ left: '56%' }}
+                  className="pointer-events-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#C90B17] ring-2 ring-[#F1F5FA]"
+                />
               </div>
 
-              {/* Bottom Mode Switcher Bar: [||] | Build | Open | Parts | Drawing */}
-              <div className="flex items-stretch bg-[#013366] text-white border-t border-white/10">
-                <button
-                  type="button"
-                  onClick={() => {
-                    targetRef.current = null;
-                    setPaused((p) => !p);
-                  }}
-                  aria-label={paused ? 'Play animation' : 'Pause animation'}
-                  className="w-11 shrink-0 flex items-center justify-center border-r border-white/12 hover:bg-[#002247] transition-colors cursor-pointer"
-                >
-                  {paused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
-                </button>
-
-                <div className="flex-1 grid grid-cols-4 divide-x divide-white/12">
-                  {VIEW_MODES.map((m) => {
-                    const active = activeMode === m.id;
-                    return (
-                      <button
-                        key={m.id}
-                        type="button"
-                        onClick={() => jumpToMode(m)}
-                        className={`py-2.5 font-display text-[0.6875rem] sm:text-xs font-bold uppercase tracking-wide transition-colors cursor-pointer ${
-                          active
-                            ? 'bg-[#C90B17] text-white'
-                            : 'text-white/80 hover:bg-[#002247] hover:text-white'
-                        }`}
-                      >
-                        {m.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Compact ASTM Spec Footer */}
-              <div className="px-4 py-2.5 bg-white border-t border-[#013366]/8 flex flex-wrap items-center justify-between gap-2">
-                <p className="font-mono text-[0.625rem] sm:text-[0.6875rem] font-semibold text-[#013366]">
-                  {product.facts}
-                </p>
+              {/* Phase Labels underneath */}
+              <div className="grid grid-cols-4 mt-1 text-center">
+                {VIEW_MODES.map((m) => {
+                  const active = activeMode === m.id;
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => jumpToMode(m)}
+                      className={`font-sans text-[0.75rem] transition-colors cursor-pointer ${
+                        active
+                          ? 'text-[#C90B17] font-semibold'
+                          : 'text-[#5B6E82] hover:text-[#013366] font-normal'
+                      }`}
+                    >
+                      {m.label}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Mobile compact parts list (labels hide on very narrow canvas) */}
-            <div className="sm:hidden mt-2.5 grid grid-cols-2 gap-1.5">
-              {partMeta.map((part, idx) => (
-                <div
-                  key={`m-${part.id}`}
-                  className="rounded-[0.25rem] border border-[#013366]/10 bg-[#F4F8FC] px-2.5 py-1.5"
-                >
-                  <div className="font-mono text-[0.5rem] font-bold text-[#C90B17]">
-                    0{idx + 1} · {part.label}
-                  </div>
-                  <div className="font-mono text-[0.5rem] text-[#013366]/70 truncate">
-                    {part.spec}
-                  </div>
+            <button
+              type="button"
+              onClick={() => setSheetOpen(true)}
+              aria-label="Open full CAD drawing sheet"
+              title="Open full CAD sheet"
+              className="shrink-0 text-[#013366] hover:text-[#C90B17] transition-colors cursor-pointer"
+            >
+              <Maximize2 className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Mobile compact parts list (labels hide on narrow canvas) */}
+          <div className="sm:hidden px-5 pb-4 grid grid-cols-2 gap-1.5">
+            {partMeta.map((part, idx) => (
+              <div
+                key={`m-${part.id}`}
+                className="rounded-[0.2rem] border border-[#013366]/10 bg-white px-2.5 py-1.5"
+              >
+                <div className="font-sans text-[0.625rem] font-semibold text-[#C90B17]">
+                  0{idx + 1} · {part.label}
                 </div>
-              ))}
-            </div>
+                <div className="font-sans text-[0.5625rem] text-[#5B6E82] truncate">
+                  {part.spec}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

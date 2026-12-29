@@ -4,7 +4,7 @@
  * so repeat visits load instantly without re-downloading large media files.
  */
 
-const CACHE_VERSION = 'v6';
+const CACHE_VERSION = 'v10';
 const STATIC_CACHE = `pe-static-${CACHE_VERSION}`;
 const MEDIA_CACHE = `pe-media-${CACHE_VERSION}`;
 const ACTIVE_CACHES = [STATIC_CACHE, MEDIA_CACHE];
@@ -179,8 +179,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin images (cache-first for instant repeat loads)
-  if (url.origin === self.location.origin && url.pathname.startsWith('/images/')) {
+  // Same-origin images & loader SVG (cache-first for instant repeat loads)
+  if (
+    url.origin === self.location.origin &&
+    (url.pathname.startsWith('/images/') || url.pathname.startsWith('/loader/'))
+  ) {
     event.respondWith(cacheFirst(request, MEDIA_CACHE));
     return;
   }
