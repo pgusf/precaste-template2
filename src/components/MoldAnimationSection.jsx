@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
 const MOLD_VIDEO_URL = encodeURI('/new-data/WhatsApp Video 2026-12-29 at 4.55.35 PM.mp4');
@@ -11,6 +12,62 @@ const MOLD_STAGES = [
 ];
 
 export default function MoldAnimationSection({ onOpenQuote }) {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return undefined;
+
+    video.defaultMuted = true;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+
+    const ensurePlaying = () => {
+      if (document.hidden) return;
+      if (video.paused || video.ended) {
+        if (video.ended) video.currentTime = 0;
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+    };
+
+    const handleEnded = () => {
+      video.currentTime = 0;
+      const p = video.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    };
+
+    const handleCanPlay = () => ensurePlaying();
+    const handleVisibility = () => {
+      if (!document.hidden) ensurePlaying();
+    };
+
+    video.addEventListener('ended', handleEnded);
+    video.addEventListener('canplay', handleCanPlay);
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    let observer;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) ensurePlaying();
+        },
+        { threshold: 0.05 }
+      );
+      observer.observe(video);
+    }
+
+    ensurePlaying();
+
+    return () => {
+      video.removeEventListener('ended', handleEnded);
+      video.removeEventListener('canplay', handleCanPlay);
+      document.removeEventListener('visibilitychange', handleVisibility);
+      if (observer) observer.disconnect();
+    };
+  }, []);
+
   return (
     <section
       id="mold-animation"
@@ -77,17 +134,30 @@ export default function MoldAnimationSection({ onOpenQuote }) {
             <div className="w-full max-w-[35rem] rounded-[0.25rem] border border-[#00317e]/10 bg-white overflow-hidden shadow-[0_0.5rem_1.5rem_rgba(0,49,126,0.06)]">
               <div className="bg-white aspect-[16/9] max-h-[20rem] w-full overflow-hidden">
                 <video
+                  ref={videoRef}
+                  src={MOLD_VIDEO_URL}
                   autoPlay
                   loop
                   muted
                   playsInline
-                  preload="metadata"
+                  preload="auto"
                   poster={MOLD_POSTER_URL}
+                  onEnded={(e) => {
+                    e.currentTarget.currentTime = 0;
+                    e.currentTarget.play().catch(() => {});
+                  }}
+                  onPause={(e) => {
+                    const el = e.currentTarget;
+                    if (!document.hidden && el.readyState >= 2) {
+                      window.setTimeout(() => {
+                        if (!document.hidden && el.paused) {
+                          el.play().catch(() => {});
+                        }
+                      }, 120);
+                    }
+                  }}
                   className="w-full h-full object-cover bg-white block"
-                >
-                  <source src={MOLD_VIDEO_URL} type="video/mp4" />
-                  Your browser does not support embedded video playback.
-                </video>
+                />
               </div>
             </div>
           </div>
