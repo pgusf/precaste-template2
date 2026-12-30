@@ -16,20 +16,20 @@ export default function StandardsMarquee() {
   return (
     <section
       id="standards"
-      className="w-full bg-white py-6 sm:py-7 overflow-hidden border-b border-[#013366]/10"
+      className="w-full bg-white py-5 sm:py-6 overflow-hidden border-b border-[#00317e]/10"
     >
       <div className="max-w-[90rem] mx-auto px-5 sm:px-8 md:px-[5.5rem]">
-        <div className="bg-white border border-[#013366]/12 rounded-[0.375rem] overflow-hidden">
+        <div className="bg-white border border-[#00317e]/12 rounded-[0.375rem] overflow-hidden">
           <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
             {/* LEFT COLUMN: Clean Headline + Short Copy */}
-            <div className="md:col-span-4 p-6 sm:p-7 flex flex-col justify-between gap-5 border-b border-[#013366]/10 md:border-b-0 md:border-r md:border-r-[#013366]/10">
+            <div className="md:col-span-4 p-5 sm:p-6 flex flex-col justify-between gap-4 border-b border-[#00317e]/10 md:border-b-0 md:border-r md:border-r-[#00317e]/10">
               <div>
-                <div className="font-sans text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-[#C90B17] border-l border-[#C90B17] pl-3">
+                <div className="font-sans text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-[#006EF1] border-l border-[#006EF1] pl-3">
                   Trusted Nationwide
                 </div>
 
-                <h2 className="font-sans text-2xl sm:text-[2rem] font-bold tracking-[-0.025em] leading-[1.08] text-[#013366] mt-3">
-                  Complying to <span className="text-[#C90B17]">Every</span>
+                <h2 className="font-sans text-2xl sm:text-[2rem] font-bold tracking-[-0.025em] leading-[1.08] text-[#00317e] mt-3">
+                  Complying to <span className="text-[#006EF1]">Every</span>
                   <br />
                   Standard.
                 </h2>
@@ -42,7 +42,7 @@ export default function StandardsMarquee() {
               <div>
                 <a
                   href="#engineering-drawings"
-                  className="group inline-flex items-center gap-2 h-10 px-4 rounded-[0.25rem] border border-[#013366]/15 bg-[#F4F8FC] hover:bg-[#013366] hover:border-[#013366] text-[#013366] hover:text-white font-sans text-sm font-medium transition-colors"
+                  className="group inline-flex items-center gap-2 h-10 px-4 rounded-[0.25rem] border border-[#00317e]/15 bg-[#F4F8FC] hover:bg-[#00317e] hover:border-[#00317e] text-[#00317e] hover:text-white font-sans text-sm font-medium transition-colors"
                 >
                   Inspect drawings
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -51,7 +51,7 @@ export default function StandardsMarquee() {
             </div>
 
             {/* CENTER COLUMN: Uncluttered Auto-Scrolling Association Logos (Zero Dots) */}
-            <div className="md:col-span-6 p-6 sm:p-7 flex flex-col justify-center gap-5 min-w-0 border-b border-[#013366]/10 md:border-b-0 md:border-r md:border-r-[#013366]/10">
+            <div className="md:col-span-6 p-5 sm:p-6 flex flex-col justify-center gap-4 min-w-0 border-b border-[#00317e]/10 md:border-b-0 md:border-r md:border-r-[#00317e]/10">
               <div className="flex items-center justify-between gap-3">
                 <button
                   type="button"
@@ -62,8 +62,8 @@ export default function StandardsMarquee() {
                   aria-label="Scroll logos left"
                   className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer shrink-0 ${
                     !reverse && !paused
-                      ? 'bg-[#013366] border-[#013366] text-white'
-                      : 'bg-white border-[#013366]/15 text-[#013366] hover:border-[#013366]/40'
+                      ? 'bg-[#00317e] border-[#00317e] text-white'
+                      : 'bg-white border-[#00317e]/15 text-[#00317e] hover:border-[#00317e]/40'
                   }`}
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
@@ -78,7 +78,7 @@ export default function StandardsMarquee() {
                     type="button"
                     onClick={() => setPaused((p) => !p)}
                     aria-label={paused ? 'Resume auto scroll' : 'Pause auto scroll'}
-                    className="w-8 h-8 rounded-full border border-[#013366]/15 flex items-center justify-center bg-[#F4F8FC] text-[#013366] hover:bg-[#013366] hover:border-[#013366] hover:text-white transition-colors cursor-pointer"
+                    className="w-8 h-8 rounded-full border border-[#00317e]/15 flex items-center justify-center bg-[#F4F8FC] text-[#00317e] hover:bg-[#00317e] hover:border-[#00317e] hover:text-white transition-colors cursor-pointer"
                   >
                     {paused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
                   </button>
@@ -91,8 +91,8 @@ export default function StandardsMarquee() {
                     aria-label="Scroll logos right"
                     className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
                       reverse && !paused
-                        ? 'bg-[#C90B17] border-[#C90B17] text-white'
-                        : 'bg-white border-[#013366]/15 text-[#013366] hover:border-[#C90B17]/40'
+                        ? 'bg-[#006EF1] border-[#006EF1] text-white'
+                        : 'bg-white border-[#00317e]/15 text-[#00317e] hover:border-[#006EF1]/40'
                     }`}
                   >
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -112,7 +112,7 @@ export default function StandardsMarquee() {
                   {[...ASSOCIATION_LOGOS, ...ASSOCIATION_LOGOS].map((logo, idx) => (
                     <div
                       key={`${logo.id}-${idx}`}
-                      className="flex h-[5rem] w-[9.5rem] shrink-0 items-center justify-center bg-white border border-[#013366]/10 rounded-[0.25rem] px-3.5 py-2"
+                      className="flex h-[5rem] w-[9.5rem] shrink-0 items-center justify-center bg-white border border-[#00317e]/10 rounded-[0.25rem] px-3.5 py-2"
                     >
                       <img
                         src={logo.src}
@@ -132,7 +132,7 @@ export default function StandardsMarquee() {
             </div>
 
             {/* RIGHT COLUMN: Clean 3-Stat Vertical Rail */}
-            <div className="md:col-span-2 grid grid-cols-3 md:grid-cols-1 divide-x divide-[#013366]/10 md:divide-x-0 md:divide-y bg-[#F4F8FC]">
+            <div className="md:col-span-2 grid grid-cols-3 md:grid-cols-1 divide-x divide-[#00317e]/10 md:divide-x-0 md:divide-y bg-[#F4F8FC]">
               {[
                 { val: '50+', label: 'States & Projects', red: false },
                 { val: '100%', label: 'Standards Compliance', red: true },
@@ -144,7 +144,7 @@ export default function StandardsMarquee() {
                 >
                   <div
                     className={`font-display text-2xl sm:text-[1.875rem] font-bold leading-none ${
-                      stat.red ? 'text-[#C90B17]' : 'text-[#013366]'
+                      stat.red ? 'text-[#006EF1]' : 'text-[#00317e]'
                     }`}
                   >
                     {stat.val}

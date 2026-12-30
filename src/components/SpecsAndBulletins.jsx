@@ -13,9 +13,9 @@ export function KpiBanner() {
   return (
     <section
       aria-label="Key Engineering Metrics"
-      className="w-full font-sans bg-[#B80B16] text-white"
+      className="w-full font-sans bg-[#0062D6] text-white"
     >
-      <div className="max-w-[90rem] mx-auto px-5 sm:px-8 md:px-[5.5rem] py-7 sm:py-9 grid grid-cols-2 md:grid-cols-4 gap-y-6">
+      <div className="max-w-[90rem] mx-auto px-5 sm:px-8 md:px-[5.5rem] py-5 sm:py-6 grid grid-cols-2 md:grid-cols-4 gap-y-4">
         {stats.map((s, idx) => (
           <div
             key={s.label}
@@ -71,14 +71,14 @@ export function SpecWizard() {
     <section
       id="specs"
       aria-label="Standards and Compliance Matrix"
-      className="w-full font-sans bg-white py-7 sm:py-8 border-b border-[#013366]/10 scroll-mt-16"
+      className="w-full font-sans bg-white py-5 sm:py-6 border-b border-[#00317e]/10 scroll-mt-16"
     >
       <div className="max-w-[90rem] mx-auto px-5 sm:px-8 md:px-[5.5rem]">
         {/* Header Row + Region Switcher */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
           <div>
-            <h2 className="font-sans text-[2rem] sm:text-[2.35rem] font-bold tracking-[-0.03em] leading-[1.08] text-[#013366]">
-              Standards &amp; <span className="text-[#C90B17]">Compliance Matrix</span>
+            <h2 className="font-sans text-[2rem] sm:text-[2.35rem] font-bold tracking-[-0.03em] leading-[1.08] text-[#00317e]">
+              Standards &amp; <span className="text-[#006EF1]">Compliance Matrix</span>
             </h2>
             <p className="mt-2 font-sans text-[0.9rem] font-normal text-[#4E6178]">
               Select an assembly to review its design code, load class and concrete mix.
@@ -89,7 +89,7 @@ export function SpecWizard() {
             <div className="font-sans text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-[#5B6E82] mb-1.5">
               Region
             </div>
-            <div className="inline-flex rounded-[0.2rem] border border-[#013366]/15 overflow-hidden divide-x divide-[#013366]/12 bg-white">
+            <div className="inline-flex rounded-[0.2rem] border border-[#00317e]/15 overflow-hidden divide-x divide-[#00317e]/12 bg-white">
               {[
                 { id: 'ALL', label: 'All regions' },
                 { id: 'US', label: 'US' },
@@ -104,8 +104,8 @@ export function SpecWizard() {
                     onClick={() => setRegionFilter(reg.id)}
                     className={`px-4 sm:px-5 h-9 font-sans text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                       active
-                        ? 'bg-[#01264D] text-white'
-                        : 'bg-white text-[#013366] hover:bg-[#F4F8FC]'
+                        ? 'bg-[#002561] text-white'
+                        : 'bg-white text-[#00317e] hover:bg-[#F4F8FC]'
                     }`}
                   >
                     {reg.label}
@@ -117,7 +117,7 @@ export function SpecWizard() {
         </div>
 
         {/* Clean Horizontal Filter Tabs */}
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-b border-[#013366]/10">
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-b border-[#00317e]/10">
           <div className="flex items-center gap-x-6 sm:gap-x-8 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {types.map((t) => {
               const active = typeFilter === t.id;
@@ -128,13 +128,13 @@ export function SpecWizard() {
                   onClick={() => setTypeFilter(t.id)}
                   className={`relative pb-3 font-sans text-[0.8125rem] sm:text-[0.875rem] whitespace-nowrap transition-colors cursor-pointer ${
                     active
-                      ? 'text-[#C90B17] font-semibold'
-                      : 'text-[#5B6E82] hover:text-[#013366] font-normal'
+                      ? 'text-[#006EF1] font-semibold'
+                      : 'text-[#5B6E82] hover:text-[#00317e] font-normal'
                   }`}
                 >
                   {t.label}
                   {active && (
-                    <span className="absolute inset-x-0 -bottom-[1px] h-[0.125rem] bg-[#C90B17]" />
+                    <span className="absolute inset-x-0 -bottom-[1px] h-[0.125rem] bg-[#006EF1]" />
                   )}
                 </button>
               );
@@ -152,7 +152,7 @@ export function SpecWizard() {
           <div className="md:col-span-9 overflow-x-auto bg-white">
             <table className="w-full min-w-[40rem] text-left border-collapse">
               <thead>
-                <tr className="bg-[#01264D] text-white font-sans text-[0.8125rem] font-semibold">
+                <tr className="bg-[#002561] text-white font-sans text-[0.8125rem] font-semibold">
                   <th className="py-3.5 px-4">Region</th>
                   <th className="py-3.5 px-4">Assembly</th>
                   <th className="py-3.5 px-4">Governing code</th>
@@ -161,7 +161,7 @@ export function SpecWizard() {
                   <th className="py-3.5 px-4">Design scope</th>
                 </tr>
               </thead>
-              <tbody className="text-[0.8125rem] divide-y divide-[#013366]/10 border-b border-[#013366]/10">
+              <tbody className="text-[0.8125rem] divide-y divide-[#00317e]/10 border-b border-[#00317e]/10">
                 {rows.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="p-8 text-center text-[#5B6E82]">
@@ -179,35 +179,35 @@ export function SpecWizard() {
                         onMouseEnter={() => setSelectedKey(rowKey)}
                         className={`cursor-pointer transition-colors ${
                           isSelected
-                            ? 'bg-[#FDF1F2] shadow-[inset_0.1875rem_0_0_#C90B17]'
+                            ? 'bg-[#F0F6FF] shadow-[inset_0.1875rem_0_0_#006EF1]'
                             : 'bg-white hover:bg-[#F4F8FC]'
                         }`}
                       >
                         <td
                           className={`py-3.5 px-4 text-xs font-medium whitespace-nowrap ${
-                            isSelected ? 'text-[#C90B17]' : 'text-[#5B6E82]'
+                            isSelected ? 'text-[#006EF1]' : 'text-[#5B6E82]'
                           }`}
                         >
                           {r.region}
                         </td>
                         <td
                           className={`py-3.5 px-4 font-semibold whitespace-nowrap ${
-                            isSelected ? 'text-[#C90B17]' : 'text-[#013366]'
+                            isSelected ? 'text-[#006EF1]' : 'text-[#00317e]'
                           }`}
                         >
                           {r.assembly || r.type}
                         </td>
                         <td
                           className={`py-3.5 px-4 whitespace-nowrap ${
-                            isSelected ? 'text-[#C90B17] font-semibold' : 'text-[#013366] font-normal'
+                            isSelected ? 'text-[#006EF1] font-semibold' : 'text-[#00317e] font-normal'
                           }`}
                         >
                           {r.code}
                         </td>
-                        <td className="py-3.5 px-4 text-[#013366] whitespace-nowrap">
+                        <td className="py-3.5 px-4 text-[#00317e] whitespace-nowrap">
                           {r.load}
                         </td>
-                        <td className="py-3.5 px-4 text-[#013366] whitespace-nowrap tabular-nums">
+                        <td className="py-3.5 px-4 text-[#00317e] whitespace-nowrap tabular-nums">
                           {r.psi}
                         </td>
                         <td className="py-3.5 px-4 text-[#4E6178] whitespace-nowrap">
@@ -222,16 +222,16 @@ export function SpecWizard() {
           </div>
 
           {/* RIGHT: Clean Vertical Preview Card */}
-          <div className="md:col-span-3 flex flex-col rounded-[0.2rem] border border-[#013366]/12 bg-white overflow-hidden">
+          <div className="md:col-span-3 flex flex-col rounded-[0.2rem] border border-[#00317e]/12 bg-white overflow-hidden">
             <div className="relative bg-white p-5">
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="font-sans text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-[#C90B17]">
+                <span className="font-sans text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-[#006EF1]">
                   {REGION_NAMES[activeEntry.region] || activeEntry.region} / {(activeEntry.assembly || activeEntry.type).toUpperCase()}
                 </span>
                 <a
                   href="#precast-products"
                   aria-label="Inspect unit in products"
-                  className="text-[#013366]/70 hover:text-[#C90B17] transition-colors shrink-0"
+                  className="text-[#00317e]/70 hover:text-[#006EF1] transition-colors shrink-0"
                 >
                   <Maximize2 className="w-3.5 h-3.5" />
                 </a>
@@ -247,24 +247,24 @@ export function SpecWizard() {
               </div>
             </div>
 
-            <div className="flex-1 flex flex-col bg-[#F4F7FB] border-t border-[#013366]/8 p-5">
-              <h3 className="font-sans text-[1.1rem] font-bold tracking-[-0.02em] leading-snug text-[#013366]">
+            <div className="flex-1 flex flex-col bg-[#F4F7FB] border-t border-[#00317e]/8 p-5">
+              <h3 className="font-sans text-[1.1rem] font-bold tracking-[-0.02em] leading-snug text-[#00317e]">
                 {activeEntry.title}
               </h3>
-              <div className="mt-1.5 font-sans text-xs font-medium text-[#C90B17]">
+              <div className="mt-1.5 font-sans text-xs font-medium text-[#006EF1]">
                 {activeEntry.code}
               </div>
 
-              <div className="mt-4 pt-3.5 border-t border-[#013366]/10 grid grid-cols-2 gap-3">
+              <div className="mt-4 pt-3.5 border-t border-[#00317e]/10 grid grid-cols-2 gap-3">
                 <div>
                   <div className="font-sans text-[0.6875rem] text-[#5B6E82]">Load class</div>
-                  <div className="font-sans text-xs font-semibold text-[#013366] mt-0.5">
+                  <div className="font-sans text-xs font-semibold text-[#00317e] mt-0.5">
                     {activeEntry.load}
                   </div>
                 </div>
-                <div className="pl-3 border-l border-[#013366]/12">
+                <div className="pl-3 border-l border-[#00317e]/12">
                   <div className="font-sans text-[0.6875rem] text-[#5B6E82]">Concrete mix</div>
-                  <div className="font-sans text-xs font-semibold text-[#013366] mt-0.5">
+                  <div className="font-sans text-xs font-semibold text-[#00317e] mt-0.5">
                     {activeEntry.psi}
                   </div>
                 </div>
@@ -276,7 +276,7 @@ export function SpecWizard() {
 
               <a
                 href="#precast-products"
-                className="mt-auto pt-4 inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-[#013366] hover:text-[#C90B17] transition-colors"
+                className="mt-auto pt-4 inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-[#00317e] hover:text-[#006EF1] transition-colors"
               >
                 Inspect unit
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -294,14 +294,14 @@ export function BulletinsSection({ onReadBulletin }) {
     <section
       id="bulletins"
       aria-label="Technical Bulletins"
-      className="w-full font-sans bg-[#F4F7FB] text-[#013366] py-8 sm:py-9 border-t border-[#013366]/8 scroll-mt-16"
+      className="w-full font-sans bg-[#F4F7FB] text-[#00317e] py-5 sm:py-6 border-t border-[#00317e]/8 scroll-mt-16"
     >
       <div className="max-w-[90rem] mx-auto px-5 sm:px-8 md:px-[5.5rem]">
         {/* Header Row */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="font-sans text-[2rem] sm:text-[2.35rem] font-bold tracking-[-0.03em] leading-[1.08] text-[#013366]">
-              Technical <span className="text-[#C90B17]">Bulletins</span>
+            <h2 className="font-sans text-[2rem] sm:text-[2.35rem] font-bold tracking-[-0.03em] leading-[1.08] text-[#00317e]">
+              Technical <span className="text-[#006EF1]">Bulletins</span>
             </h2>
             <p className="mt-2.5 font-sans text-[0.9rem] font-normal text-[#4E6178] leading-snug">
               Engineering guidance and field notes for precast teams.
@@ -311,7 +311,7 @@ export function BulletinsSection({ onReadBulletin }) {
           <button
             type="button"
             onClick={() => onReadBulletin(BULLETINS[0])}
-            className="self-start sm:self-center inline-flex items-center gap-2 font-sans text-[0.875rem] font-semibold text-[#013366] hover:text-[#C90B17] transition-colors cursor-pointer shrink-0"
+            className="self-start sm:self-center inline-flex items-center gap-2 font-sans text-[0.875rem] font-semibold text-[#00317e] hover:text-[#006EF1] transition-colors cursor-pointer shrink-0"
           >
             All bulletins
             <ArrowRight className="w-4 h-4" />
@@ -319,7 +319,7 @@ export function BulletinsSection({ onReadBulletin }) {
         </div>
 
         {/* 3-Column Frameless Editorial Grid */}
-        <div className="mt-7 grid grid-cols-1 md:grid-cols-3 gap-7 items-stretch">
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
           {BULLETINS.map((b) => (
             <article
               key={b.id}
@@ -335,7 +335,7 @@ export function BulletinsSection({ onReadBulletin }) {
               </div>
 
               <div className="mt-5 flex items-center justify-between gap-3">
-                <span className="font-sans text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-[#C90B17]">
+                <span className="font-sans text-[0.6875rem] font-semibold uppercase tracking-[0.1em] text-[#006EF1]">
                   {b.category}
                 </span>
                 <span className="font-sans text-[0.6875rem] font-medium tracking-[0.04em] text-[#5B6E82] tabular-nums">
@@ -343,7 +343,7 @@ export function BulletinsSection({ onReadBulletin }) {
                 </span>
               </div>
 
-              <h3 className="mt-2.5 font-sans text-[1.125rem] sm:text-[1.1875rem] font-bold tracking-[-0.02em] leading-[1.28] text-[#013366] group-hover:text-[#C90B17] transition-colors">
+              <h3 className="mt-2.5 font-sans text-[1.125rem] sm:text-[1.1875rem] font-bold tracking-[-0.02em] leading-[1.28] text-[#00317e] group-hover:text-[#006EF1] transition-colors">
                 {b.title}
               </h3>
 
@@ -351,11 +351,11 @@ export function BulletinsSection({ onReadBulletin }) {
                 {b.excerpt}
               </p>
 
-              <div className="mt-5 pt-3.5 border-t border-[#013366]/10 flex items-center justify-between gap-3">
+              <div className="mt-5 pt-3.5 border-t border-[#00317e]/10 flex items-center justify-between gap-3">
                 <span className="font-sans text-xs font-normal text-[#5B6E82]">
                   {b.date} · {b.readTime}
                 </span>
-                <span className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-[#013366] group-hover:text-[#C90B17] transition-colors">
+                <span className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-[#00317e] group-hover:text-[#006EF1] transition-colors">
                   Read bulletin
                   <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>

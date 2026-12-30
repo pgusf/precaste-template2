@@ -4,7 +4,7 @@
  * so repeat visits load instantly without re-downloading large media files.
  */
 
-const CACHE_VERSION = 'v10';
+const CACHE_VERSION = 'v13';
 const STATIC_CACHE = `pe-static-${CACHE_VERSION}`;
 const MEDIA_CACHE = `pe-media-${CACHE_VERSION}`;
 const ACTIVE_CACHES = [STATIC_CACHE, MEDIA_CACHE];
@@ -174,7 +174,11 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Same-origin media videos (with full Range/206 support)
-  if (url.origin === self.location.origin && url.pathname.startsWith('/video/') && url.pathname.endsWith('.mp4')) {
+  if (
+    url.origin === self.location.origin &&
+    (url.pathname.startsWith('/video/') || url.pathname.startsWith('/new-data/')) &&
+    url.pathname.endsWith('.mp4')
+  ) {
     event.respondWith(handleVideoRequest(request));
     return;
   }
@@ -182,7 +186,9 @@ self.addEventListener('fetch', (event) => {
   // Same-origin images & loader SVG (cache-first for instant repeat loads)
   if (
     url.origin === self.location.origin &&
-    (url.pathname.startsWith('/images/') || url.pathname.startsWith('/loader/'))
+    (url.pathname.startsWith('/images/') ||
+      url.pathname.startsWith('/loader/') ||
+      url.pathname.startsWith('/new-data/'))
   ) {
     event.respondWith(cacheFirst(request, MEDIA_CACHE));
     return;

@@ -113,23 +113,23 @@ export default function CatalogSection({
   return (
     <section
       id="catalog"
-      className="w-full pe-grid-light py-6 sm:py-8 md:py-9 scroll-mt-16 border-b border-[#013366]/8"
+      className="w-full pe-grid-light py-6 sm:py-8 md:py-9 scroll-mt-16 border-b border-[#00317e]/8"
     >
       <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8">
         {/* Clean Header — zero redundant counters */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-3 border-b border-[#013366]/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-3 border-b border-[#00317e]/10">
           <div>
             <div className="pe-eyebrow-light">
               <Layers className="w-3.5 h-3.5" />
               Technical Information &amp; Custom Quotation
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight text-[#013366] mt-1 leading-none">
-              Precast Systems <span className="text-[#C90B17]">Guide</span>
+            <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight text-[#00317e] mt-1 leading-none">
+              Precast Systems <span className="text-[#006EF1]">Guide</span>
             </h2>
           </div>
 
           <div className="max-w-md md:text-right">
-            <p className="text-xs sm:text-sm text-[#013366]/80 leading-snug">
+            <p className="text-xs sm:text-sm text-[#00317e]/80 leading-snug">
               Inspect structural specs, concrete mixes, and load ratings by family. No public prices listed — submit the form below for a custom engineered quotation.
             </p>
           </div>
@@ -137,13 +137,13 @@ export default function CatalogSection({
 
         {/* Search notice (only if top search is active) */}
         {externalQuery && (
-          <div className="mt-4 inline-flex items-center gap-2 bg-[#013366] text-white px-3 py-1.5 font-mono text-[0.6875rem]">
+          <div className="mt-4 inline-flex items-center gap-2 bg-[#00317e] text-white px-3 py-1.5 font-mono text-[0.6875rem]">
             <span>Showing match for &ldquo;{externalQuery}&rdquo;</span>
             <button
               type="button"
               onClick={onClearExternalQuery}
               aria-label="Clear search"
-              className="hover:text-[#C90B17] cursor-pointer"
+              className="hover:text-[#006EF1] cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -152,7 +152,7 @@ export default function CatalogSection({
 
         {/* Single-Line Crisp 5-Family Tab Rail */}
         <div
-          className="mt-3 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-1.5 p-1 bg-white border border-[#013366]/10 rounded-[0.375rem] shadow-[0_0.125rem_0.5rem_rgba(1,51,102,0.03)]"
+          className="mt-3 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-1.5 p-1 bg-white border border-[#00317e]/10 rounded-[0.375rem] shadow-[0_0.125rem_0.5rem_rgba(0,49,126,0.03)]"
           role="tablist"
           aria-label="Precast product families"
         >
@@ -168,8 +168,8 @@ export default function CatalogSection({
                 onClick={() => onSelectCat(tab.id)}
                 className={`px-2.5 sm:px-3 py-2 rounded-[0.25rem] text-left transition-all cursor-pointer flex items-center justify-between gap-2 ${
                   active
-                    ? 'bg-[#013366] text-white shadow-sm'
-                    : 'bg-transparent text-[#013366] hover:bg-[#F4F8FC]'
+                    ? 'bg-[#00317e] text-white shadow-sm'
+                    : 'bg-transparent text-[#00317e] hover:bg-[#F4F8FC]'
                 }`}
               >
                 <span className="font-display text-xs sm:text-[0.8125rem] font-bold uppercase tracking-wide leading-tight">
@@ -177,7 +177,7 @@ export default function CatalogSection({
                 </span>
                 <span
                   className={`shrink-0 px-1.5 py-0.5 rounded-[0.25rem] font-mono text-[0.625rem] font-bold ${
-                    active ? 'bg-[#C90B17] text-white' : 'bg-[#F4F8FC] text-[#013366]'
+                    active ? 'bg-[#006EF1] text-white' : 'bg-[#F4F8FC] text-[#00317e]'
                   }`}
                 >
                   {count}
@@ -188,30 +188,30 @@ export default function CatalogSection({
         </div>
 
         {/* MAIN ENGINEERING DOSSIER CARD (Replaces crowded 24-card grid!) */}
-        <div className="mt-3 bg-white border border-[#013366]/10 rounded-[0.375rem] shadow-[0_0.5rem_1.5rem_rgba(1,51,102,0.055)] overflow-hidden">
+        <div className="mt-3 bg-white border border-[#00317e]/10 rounded-[0.375rem] shadow-[0_0.5rem_1.5rem_rgba(0,49,126,0.055)] overflow-hidden">
           <div className="grid grid-cols-1 md:grid-cols-12">
             {/* LEFT: Clean Spacious Studio Render Stage */}
-            <div className="md:col-span-6 p-3.5 sm:p-4 flex flex-col justify-between bg-white border-b border-[#013366]/8 md:border-b-0 md:border-r md:border-r-[#013366]/8">
+            <div className="md:col-span-6 p-3.5 sm:p-4 flex flex-col justify-between bg-white border-b border-[#00317e]/8 md:border-b-0 md:border-r md:border-r-[#00317e]/8">
               {/* Top metadata row */}
-              <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#013366]/8">
+              <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#00317e]/8">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="px-2.5 py-1 bg-[#013366] text-white font-mono text-[0.6875rem] font-bold uppercase tracking-wider shrink-0">
+                  <span className="px-2.5 py-1 bg-[#00317e] text-white font-mono text-[0.6875rem] font-bold uppercase tracking-wider shrink-0">
                     {activeUnit.code}
                   </span>
-                  <span className="px-2.5 py-1 bg-[#C90B17] text-white font-mono text-[0.6875rem] font-bold uppercase tracking-wider shrink-0">
+                  <span className="px-2.5 py-1 bg-[#006EF1] text-white font-mono text-[0.6875rem] font-bold uppercase tracking-wider shrink-0">
                     {activeUnit.loadRating}
                   </span>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="font-mono text-[0.625rem] font-bold uppercase tracking-wider text-[#013366]/65">
+                  <span className="font-mono text-[0.625rem] font-bold uppercase tracking-wider text-[#00317e]/65">
                     {String(selectedIndex + 1).padStart(2, '0')} / {String(familyProducts.length).padStart(2, '0')}
                   </span>
-                  <div className="flex items-center border border-[#013366]/12 rounded-[0.25rem] overflow-hidden divide-x divide-[#013366]/10">
+                  <div className="flex items-center border border-[#00317e]/12 rounded-[0.25rem] overflow-hidden divide-x divide-[#00317e]/10">
                     <button
                       type="button"
                       onClick={prevUnit}
                       aria-label="Previous assembly"
-                      className="p-1.5 text-[#013366] hover:bg-[#013366] hover:text-white transition-colors cursor-pointer"
+                      className="p-1.5 text-[#00317e] hover:bg-[#00317e] hover:text-white transition-colors cursor-pointer"
                     >
                       <ChevronLeft className="w-4 h-4" />
                     </button>
@@ -219,7 +219,7 @@ export default function CatalogSection({
                       type="button"
                       onClick={nextUnit}
                       aria-label="Next assembly"
-                      className="p-1.5 text-[#013366] hover:bg-[#013366] hover:text-white transition-colors cursor-pointer"
+                      className="p-1.5 text-[#00317e] hover:bg-[#00317e] hover:text-white transition-colors cursor-pointer"
                     >
                       <ChevronRight className="w-4 h-4" />
                     </button>
@@ -238,12 +238,12 @@ export default function CatalogSection({
               </div>
 
               {/* Clean compact model-selector strip for the active family */}
-              <div className="pt-2.5 border-t border-[#013366]/8">
+              <div className="pt-2.5 border-t border-[#00317e]/8">
                 <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <span className="font-mono text-[0.625rem] font-bold uppercase tracking-[0.2em] text-[#013366]/60">
+                  <span className="font-mono text-[0.625rem] font-bold uppercase tracking-[0.2em] text-[#00317e]/60">
                     Select {activeTabInfo.short} Assembly
                   </span>
-                  <span className="font-mono text-[0.625rem] uppercase text-[#C90B17] font-bold">
+                  <span className="font-mono text-[0.625rem] uppercase text-[#006EF1] font-bold">
                     Quote Only · No Listed Price
                   </span>
                 </div>
@@ -261,8 +261,8 @@ export default function CatalogSection({
                         title={item.name}
                         className={`group shrink-0 w-16 sm:w-20 flex flex-col rounded-[0.25rem] border overflow-hidden transition-all cursor-pointer ${
                           isCurr
-                            ? 'border-[#C90B17]/50 bg-[#FCEDEE]/30 shadow-sm'
-                            : 'border-[#013366]/10 bg-white hover:border-[#013366]/30'
+                            ? 'border-[#006EF1]/50 bg-[#EBF3FF]/30 shadow-sm'
+                            : 'border-[#00317e]/10 bg-white hover:border-[#00317e]/30'
                         }`}
                       >
                         <div className="h-9 sm:h-10 p-1 flex items-center justify-center bg-white">
@@ -274,7 +274,7 @@ export default function CatalogSection({
                         </div>
                         <div
                           className={`px-1 py-1 font-mono text-[0.5625rem] font-bold uppercase text-center truncate w-full ${
- isCurr ? 'bg-[#C90B17] text-white' : 'bg-[#F0F4F8] text-[#013366]'
+ isCurr ? 'bg-[#006EF1] text-white' : 'bg-[#F0F4F8] text-[#00317e]'
  }`}
                         >
                           {item.code}
@@ -290,57 +290,57 @@ export default function CatalogSection({
             <div className="md:col-span-6 p-3.5 sm:p-4 bg-[#F4F8FC]/75 flex flex-col justify-between gap-2.5">
               <div>
                 <div className="flex flex-wrap items-center gap-2 font-mono text-[0.5625rem] font-bold uppercase tracking-[0.2em]">
-                  <span className="text-[#C90B17]">{activeUnit.categoryLabel}</span>
-                  <span className="text-[#013366]/40">·</span>
-                  <span className="text-[#013366]">{activeUnit.standard}</span>
+                  <span className="text-[#006EF1]">{activeUnit.categoryLabel}</span>
+                  <span className="text-[#00317e]/40">·</span>
+                  <span className="text-[#00317e]">{activeUnit.standard}</span>
                 </div>
 
-                <h3 className="font-display text-lg sm:text-xl font-bold uppercase tracking-tight text-[#013366] leading-tight mt-0.5">
+                <h3 className="font-display text-lg sm:text-xl font-bold uppercase tracking-tight text-[#00317e] leading-tight mt-0.5">
                   {activeUnit.name}
                 </h3>
 
-                <p className="text-[0.6875rem] text-[#013366]/85 leading-snug mt-1 line-clamp-2">
+                <p className="text-[0.6875rem] text-[#00317e]/85 leading-snug mt-1 line-clamp-2">
                   {activeUnit.summary}
                 </p>
 
                 {/* Clean 2-column Key Engineering Facts */}
                 <div className="grid grid-cols-2 gap-1.5 mt-2">
-                  <div className="bg-white border border-[#013366]/8 rounded-[0.25rem] px-2.5 py-1.5">
-                    <div className="font-mono text-[0.5625rem] uppercase tracking-wider text-[#013366]/55">
+                  <div className="bg-white border border-[#00317e]/8 rounded-[0.25rem] px-2.5 py-1.5">
+                    <div className="font-mono text-[0.5625rem] uppercase tracking-wider text-[#00317e]/55">
                       Nominal Dimensions
                     </div>
-                    <div className="font-mono text-[0.6875rem] font-bold text-[#013366] mt-0.5">
+                    <div className="font-mono text-[0.6875rem] font-bold text-[#00317e] mt-0.5">
                       {activeUnit.dimensions}
                     </div>
                   </div>
-                  <div className="bg-white border border-[#013366]/8 rounded-[0.25rem] px-2.5 py-1.5">
-                    <div className="font-mono text-[0.5625rem] uppercase tracking-wider text-[#013366]/55">
+                  <div className="bg-white border border-[#00317e]/8 rounded-[0.25rem] px-2.5 py-1.5">
+                    <div className="font-mono text-[0.5625rem] uppercase tracking-wider text-[#00317e]/55">
                       Pipe Compatibility
                     </div>
-                    <div className="font-mono text-[0.6875rem] font-bold text-[#013366] mt-0.5">
+                    <div className="font-mono text-[0.6875rem] font-bold text-[#00317e] mt-0.5">
                       {activeUnit.pipeRange}
                     </div>
                   </div>
-                  <div className="bg-white border border-[#013366]/8 rounded-[0.25rem] px-2.5 py-1.5">
-                    <div className="font-mono text-[0.5625rem] uppercase tracking-wider text-[#013366]/55">
+                  <div className="bg-white border border-[#00317e]/8 rounded-[0.25rem] px-2.5 py-1.5">
+                    <div className="font-mono text-[0.5625rem] uppercase tracking-wider text-[#00317e]/55">
                       Concrete Strength
                     </div>
-                    <div className="font-mono text-[0.6875rem] font-bold text-[#013366] mt-0.5">
+                    <div className="font-mono text-[0.6875rem] font-bold text-[#00317e] mt-0.5">
                       {activeUnit.strength}
                     </div>
                   </div>
-                  <div className="bg-white border border-[#013366]/8 rounded-[0.25rem] px-2.5 py-1.5">
-                    <div className="font-mono text-[0.5625rem] uppercase tracking-wider text-[#013366]/55">
+                  <div className="bg-white border border-[#00317e]/8 rounded-[0.25rem] px-2.5 py-1.5">
+                    <div className="font-mono text-[0.5625rem] uppercase tracking-wider text-[#00317e]/55">
                       Wall Thickness
                     </div>
-                    <div className="font-mono text-[0.6875rem] font-bold text-[#013366] mt-0.5">
+                    <div className="font-mono text-[0.6875rem] font-bold text-[#00317e] mt-0.5">
                       {activeUnit.wallThickness}
                     </div>
                   </div>
                 </div>
 
                 {/* Spec Sheet Matrix */}
-                <div className="mt-2 bg-white border border-[#013366]/8 rounded-[0.25rem] divide-y divide-[#013366]/6 overflow-hidden font-mono text-[0.625rem]">
+                <div className="mt-2 bg-white border border-[#00317e]/8 rounded-[0.25rem] divide-y divide-[#00317e]/6 overflow-hidden font-mono text-[0.625rem]">
                   {activeUnit.specs.map((s, i) => (
                     <div
                       key={s.label}
@@ -348,25 +348,25 @@ export default function CatalogSection({
                         i % 2 === 1 ? 'bg-[#F4F8FC]/60' : ''
                       }`}
                     >
-                      <span className="text-[0.5625rem] uppercase text-[#013366]/65">{s.label}</span>
-                      <span className="font-bold text-[#013366] text-right">{s.value}</span>
+                      <span className="text-[0.5625rem] uppercase text-[#00317e]/65">{s.label}</span>
+                      <span className="font-bold text-[#00317e] text-right">{s.value}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* Action Row (No price — pure Quote Request & Full Spec Sheet) */}
-              <div className="pt-2 border-t border-[#013366]/8 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5 font-mono text-[0.625rem] text-[#013366]/80">
-                  <FileCheck2 className="w-3.5 h-3.5 text-[#C90B17] shrink-0" />
-                  <span>Pricing: <strong className="text-[#013366] uppercase">Custom Quote Only</strong></span>
+              <div className="pt-2 border-t border-[#00317e]/8 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 font-mono text-[0.625rem] text-[#00317e]/80">
+                  <FileCheck2 className="w-3.5 h-3.5 text-[#006EF1] shrink-0" />
+                  <span>Pricing: <strong className="text-[#00317e] uppercase">Custom Quote Only</strong></span>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => onViewProduct(activeUnit)}
-                    className="h-8 px-3 bg-white border border-[#013366]/15 rounded-[0.25rem] text-[#013366] hover:bg-[#013366] hover:border-[#013366] hover:text-white font-mono text-[0.625rem] font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="h-8 px-3 bg-white border border-[#00317e]/15 rounded-[0.25rem] text-[#00317e] hover:bg-[#00317e] hover:border-[#00317e] hover:text-white font-mono text-[0.625rem] font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <Eye className="w-3 h-3" />
                     Full Spec Sheet
@@ -374,7 +374,7 @@ export default function CatalogSection({
                   <button
                     type="button"
                     onClick={scrollToQuotationForm}
-                    className="h-8 px-3.5 rounded-[0.25rem] bg-[#C90B17] hover:bg-[#9F0812] text-white font-mono text-[0.625rem] font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="h-8 px-3.5 rounded-[0.25rem] bg-[#006EF1] hover:bg-[#0054BC] text-white font-mono text-[0.625rem] font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     Request Quotation
                     <ArrowUpRight className="w-3 h-3" />
@@ -387,21 +387,21 @@ export default function CatalogSection({
           {/* INTEGRATED INLINE QUOTATION FORM STRIP (Directly attached for the selected unit!) */}
           <div
             id="unit-quotation-form"
-            className="bg-[#013366] text-white border-t border-white/10 p-3.5 sm:p-4 scroll-mt-16"
+            className="bg-[#00317e] text-white border-t border-white/10 p-3.5 sm:p-4 scroll-mt-16"
           >
             <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-5 items-center">
               {/* Left: Active Unit Badge */}
               <div className="md:col-span-4 space-y-1.5">
-                <div className="inline-flex items-center gap-1.5 font-mono text-[0.5625rem] font-bold uppercase tracking-[0.22em] text-[#C90B17]">
+                <div className="inline-flex items-center gap-1.5 font-mono text-[0.5625rem] font-bold uppercase tracking-[0.22em] text-[#006EF1]">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   Direct Quotation Form
                 </div>
                 <h3 className="font-display text-base sm:text-lg font-bold uppercase leading-tight">
                   Request Quote For{' '}
-                  <span className="text-[#C90B17]">{activeUnit.code}</span>
+                  <span className="text-[#006EF1]">{activeUnit.code}</span>
                 </h3>
 
-                <div className="flex items-center gap-2 p-1.5 bg-[#001833] border border-white/10 rounded-[0.25rem]">
+                <div className="flex items-center gap-2 p-1.5 bg-[#00173d] border border-white/10 rounded-[0.25rem]">
                   <div className="w-9 h-9 bg-white p-0.5 shrink-0 flex items-center justify-center">
                     <img
                       src={activeUnit.image}
@@ -410,7 +410,7 @@ export default function CatalogSection({
                     />
                   </div>
                   <div className="min-w-0 font-mono text-[0.6875rem]">
-                    <div className="text-[#C90B17] font-bold uppercase">{activeUnit.code} · {activeUnit.loadRating}</div>
+                    <div className="text-[#006EF1] font-bold uppercase">{activeUnit.code} · {activeUnit.loadRating}</div>
                     <div className="text-white font-semibold truncate">{activeUnit.name}</div>
                     <div className="text-white/60 text-[0.625rem]">{activeUnit.standard} · {activeUnit.drawingFormat}</div>
                   </div>
@@ -420,11 +420,11 @@ export default function CatalogSection({
               {/* Right: Clean Inline Form */}
               <div className="md:col-span-8">
                 {submittedTicket ? (
-                  <div className="bg-[#001833] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                  <div className="bg-[#00173d] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                     <div className="flex items-start gap-4">
-                      <CheckCircle2 className="w-9 h-9 text-[#C90B17] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-9 h-9 text-[#006EF1] shrink-0 mt-0.5" />
                       <div>
-                        <div className="font-mono text-[0.6875rem] font-bold uppercase tracking-widest text-[#C90B17]">
+                        <div className="font-mono text-[0.6875rem] font-bold uppercase tracking-widest text-[#006EF1]">
                           Quotation Logged · {submittedTicket}
                         </div>
                         <h4 className="font-display text-xl font-bold uppercase text-white mt-0.5">
@@ -438,7 +438,7 @@ export default function CatalogSection({
                     <div className="flex flex-col sm:flex-row gap-2 shrink-0">
                       <a
                         href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(`[${submittedTicket}] Quotation — ${activeUnit.code} ${activeUnit.name}`)}&body=${encodeURIComponent(`Unit: ${activeUnit.code} - ${activeUnit.name}\nStandard: ${activeUnit.standard}\nName: ${rfqForm.name}\nCompany: ${rfqForm.company}\nEmail: ${rfqForm.email}\nPhone: ${rfqForm.phone}\nState/DOT: ${rfqForm.state}\nQuantity: ${rfqForm.quantity}\nNotes: ${rfqForm.notes}`)}`}
-                        className="h-10 px-4 bg-[#C90B17] hover:bg-white hover:text-[#013366] text-white font-mono text-[0.6875rem] font-bold uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-colors"
+                        className="h-10 px-4 bg-[#006EF1] hover:bg-white hover:text-[#00317e] text-white font-mono text-[0.6875rem] font-bold uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-colors"
                       >
                         <Mail className="w-3.5 h-3.5" />
                         Send Email
@@ -462,7 +462,7 @@ export default function CatalogSection({
                         onChange={(e) => setRfqForm({ ...rfqForm, name: e.target.value })}
                         placeholder="Full Name *"
                         aria-label="Full Name"
-                        className="h-8 px-2.5 bg-white border border-white/80 rounded-[0.25rem] text-[#013366] placeholder:text-[#013366]/50 text-[0.6875rem] font-medium focus:outline-none focus:ring-2 focus:ring-[#C90B17]/35"
+                        className="h-8 px-2.5 bg-white border border-white/80 rounded-[0.25rem] text-[#00317e] placeholder:text-[#00317e]/50 text-[0.6875rem] font-medium focus:outline-none focus:ring-2 focus:ring-[#006EF1]/35"
                       />
                       <input
                         required
@@ -471,7 +471,7 @@ export default function CatalogSection({
                         onChange={(e) => setRfqForm({ ...rfqForm, company: e.target.value })}
                         placeholder="Company / Plant *"
                         aria-label="Company"
-                        className="h-8 px-2.5 bg-white border border-white/80 rounded-[0.25rem] text-[#013366] placeholder:text-[#013366]/50 text-[0.6875rem] font-medium focus:outline-none focus:ring-2 focus:ring-[#C90B17]/35"
+                        className="h-8 px-2.5 bg-white border border-white/80 rounded-[0.25rem] text-[#00317e] placeholder:text-[#00317e]/50 text-[0.6875rem] font-medium focus:outline-none focus:ring-2 focus:ring-[#006EF1]/35"
                       />
                       <input
                         required
@@ -480,7 +480,7 @@ export default function CatalogSection({
                         onChange={(e) => setRfqForm({ ...rfqForm, email: e.target.value })}
                         placeholder="Work Email *"
                         aria-label="Work Email"
-                        className="h-8 px-2.5 bg-white border border-white/80 rounded-[0.25rem] text-[#013366] placeholder:text-[#013366]/50 text-[0.6875rem] font-medium focus:outline-none focus:ring-2 focus:ring-[#C90B17]/35"
+                        className="h-8 px-2.5 bg-white border border-white/80 rounded-[0.25rem] text-[#00317e] placeholder:text-[#00317e]/50 text-[0.6875rem] font-medium focus:outline-none focus:ring-2 focus:ring-[#006EF1]/35"
                       />
                     </div>
 
@@ -491,7 +491,7 @@ export default function CatalogSection({
                         onChange={(e) => setRfqForm({ ...rfqForm, phone: e.target.value })}
                         placeholder="Phone Number"
                         aria-label="Phone Number"
-                        className="h-8 px-2.5 bg-white border border-white/80 rounded-[0.25rem] text-[#013366] placeholder:text-[#013366]/50 text-[0.6875rem] font-medium focus:outline-none focus:ring-2 focus:ring-[#C90B17]/35"
+                        className="h-8 px-2.5 bg-white border border-white/80 rounded-[0.25rem] text-[#00317e] placeholder:text-[#00317e]/50 text-[0.6875rem] font-medium focus:outline-none focus:ring-2 focus:ring-[#006EF1]/35"
                       />
                       <input
                         type="text"
@@ -499,7 +499,7 @@ export default function CatalogSection({
                         onChange={(e) => setRfqForm({ ...rfqForm, state: e.target.value })}
                         placeholder="State / DOT Jurisdiction"
                         aria-label="State or DOT Jurisdiction"
-                        className="h-8 px-2.5 bg-white border border-white/80 rounded-[0.25rem] text-[#013366] placeholder:text-[#013366]/50 text-[0.6875rem] font-medium focus:outline-none focus:ring-2 focus:ring-[#C90B17]/35"
+                        className="h-8 px-2.5 bg-white border border-white/80 rounded-[0.25rem] text-[#00317e] placeholder:text-[#00317e]/50 text-[0.6875rem] font-medium focus:outline-none focus:ring-2 focus:ring-[#006EF1]/35"
                       />
                       <input
                         type="text"
@@ -507,7 +507,7 @@ export default function CatalogSection({
                         onChange={(e) => setRfqForm({ ...rfqForm, quantity: e.target.value })}
                         placeholder="Quantity / Units Needed"
                         aria-label="Quantity Needed"
-                        className="h-8 px-2.5 bg-white border border-white/80 rounded-[0.25rem] text-[#013366] placeholder:text-[#013366]/50 text-[0.6875rem] font-medium focus:outline-none focus:ring-2 focus:ring-[#C90B17]/35"
+                        className="h-8 px-2.5 bg-white border border-white/80 rounded-[0.25rem] text-[#00317e] placeholder:text-[#00317e]/50 text-[0.6875rem] font-medium focus:outline-none focus:ring-2 focus:ring-[#006EF1]/35"
                       />
                     </div>
 
@@ -518,11 +518,11 @@ export default function CatalogSection({
                         onChange={(e) => setRfqForm({ ...rfqForm, notes: e.target.value })}
                         placeholder="Pipe sizes, burial depth, PE stamp requirement, or target delivery notes..."
                         aria-label="Project specifications"
-                        className="flex-1 h-8 px-2.5 bg-white border border-white/80 rounded-[0.25rem] text-[#013366] placeholder:text-[#013366]/50 text-[0.6875rem] font-medium focus:outline-none focus:ring-2 focus:ring-[#C90B17]/35"
+                        className="flex-1 h-8 px-2.5 bg-white border border-white/80 rounded-[0.25rem] text-[#00317e] placeholder:text-[#00317e]/50 text-[0.6875rem] font-medium focus:outline-none focus:ring-2 focus:ring-[#006EF1]/35"
                       />
                       <button
                         type="submit"
-                        className="h-8 px-5 rounded-[0.25rem] bg-[#C90B17] hover:bg-white text-white hover:text-[#013366] font-mono text-[0.625rem] font-bold uppercase tracking-[0.14em] inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0"
+                        className="h-8 px-5 rounded-[0.25rem] bg-[#006EF1] hover:bg-white text-white hover:text-[#00317e] font-mono text-[0.625rem] font-bold uppercase tracking-[0.14em] inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0"
                       >
                         <Send className="w-3.5 h-3.5" />
                         Submit Quotation Request

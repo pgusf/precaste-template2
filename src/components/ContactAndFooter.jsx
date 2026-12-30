@@ -33,14 +33,14 @@ export function ContactTerminal() {
   return (
     <section
       id="contact"
-      className="w-full bg-white md:bg-[linear-gradient(to_right,#01264D_0%,#01264D_41.6667%,#FFFFFF_41.6667%,#FFFFFF_100%)] font-sans border-y border-[#013366]/10 scroll-mt-16"
+      className="w-full bg-white md:bg-[linear-gradient(to_right,#002561_0%,#002561_41.6667%,#FFFFFF_41.6667%,#FFFFFF_100%)] font-sans border-y border-[#00317e]/10 scroll-mt-16"
     >
       <div className="max-w-[90rem] mx-auto grid grid-cols-1 md:grid-cols-12 items-stretch">
         {/* LEFT: Dark navy topic selector & direct details */}
-        <div className="md:col-span-5 bg-[#01264D] text-white px-5 sm:px-8 md:pl-[5.5rem] md:pr-10 py-10 md:py-12 flex flex-col justify-between">
+        <div className="md:col-span-5 bg-[#002561] text-white px-5 sm:px-8 md:pl-[5.5rem] md:pr-10 py-6 md:py-7 flex flex-col justify-between">
           <div>
             <div className="inline-flex items-center gap-3">
-              <span className="w-6 h-[1.5px] bg-[#C90B17] shrink-0" />
+              <span className="w-6 h-[1.5px] bg-[#006EF1] shrink-0" />
               <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-white/85">
                 Contact Our Team
               </span>
@@ -68,7 +68,7 @@ export function ContactTerminal() {
                     }}
                     className={`w-full px-3.5 py-3.5 text-left flex items-center gap-3 text-[0.875rem] transition-colors cursor-pointer ${
                       active
-                        ? 'bg-white/[0.11] text-white font-semibold shadow-[inset_0.1875rem_0_0_#C90B17]'
+                        ? 'bg-white/[0.11] text-white font-semibold shadow-[inset_0.1875rem_0_0_#006EF1]'
                         : 'bg-transparent text-white/80 font-normal hover:bg-white/[0.05] hover:text-white'
                     }`}
                   >
@@ -109,9 +109,9 @@ export function ContactTerminal() {
         </div>
 
         {/* RIGHT: Clean white project inquiry form */}
-        <div className="md:col-span-7 bg-white text-[#013366] px-5 sm:px-8 md:pl-14 md:pr-[5.5rem] py-10 md:py-12 flex flex-col justify-center">
+        <div className="md:col-span-7 bg-white text-[#00317e] px-5 sm:px-8 md:pl-14 md:pr-[5.5rem] py-6 md:py-7 flex flex-col justify-center">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-[#C90B17]">
+            <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-[#006EF1]">
               Project Inquiry
             </span>
             <span className="inline-flex items-center gap-1.5 text-xs text-[#5B6E82]">
@@ -120,7 +120,7 @@ export function ContactTerminal() {
             </span>
           </div>
 
-          <h3 className="text-[1.75rem] sm:text-[2rem] md:text-[2.05rem] font-bold tracking-[-0.025em] leading-[1.15] text-[#013366] mt-2.5">
+          <h3 className="text-[1.75rem] sm:text-[2rem] md:text-[2.05rem] font-bold tracking-[-0.025em] leading-[1.15] text-[#00317e] mt-2.5">
             {submitted ? 'Inquiry received' : selectedNeed}
           </h3>
           <p className="text-xs font-normal text-[#5B6E82] mt-1.5">
@@ -130,20 +130,20 @@ export function ContactTerminal() {
           </p>
 
           {submitted ? (
-            <div className="mt-7 py-8 border-t border-[#013366]/10 space-y-5">
-              <div className="inline-flex items-center gap-2.5 text-[#013366]">
-                <CheckCircle2 className="w-5 h-5 text-[#C90B17] shrink-0" />
+            <div className="mt-7 py-8 border-t border-[#00317e]/10 space-y-5">
+              <div className="inline-flex items-center gap-2.5 text-[#00317e]">
+                <CheckCircle2 className="w-5 h-5 text-[#006EF1] shrink-0" />
                 <span className="text-sm font-semibold">
                   Routed to our {selectedNeed.toLowerCase()} desk
                 </span>
               </div>
               <p className="text-[0.875rem] text-[#4E6178] leading-relaxed max-w-[34rem]">
-                Thank you, <strong className="font-semibold text-[#013366]">{form.name}</strong>. Our engineering team will reply to <strong className="font-semibold text-[#013366]">{form.email}</strong> with next steps for <strong className="font-semibold text-[#013366]">{form.company}</strong>.
+                Thank you, <strong className="font-semibold text-[#00317e]">{form.name}</strong>. Our engineering team will reply to <strong className="font-semibold text-[#00317e]">{form.email}</strong> with next steps for <strong className="font-semibold text-[#00317e]">{form.company}</strong>.
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(`[${submitted}] ${selectedNeed}`)}&body=${encodeURIComponent(`Name: ${form.name}\nCompany: ${form.company}\nEmail: ${form.email}\n\n${form.notes}`)}`}
-                  className="h-11 px-6 rounded-[0.2rem] bg-[#C90B17] hover:bg-[#9F0812] text-white text-[0.875rem] font-medium inline-flex items-center gap-2.5 transition-colors"
+                  className="h-11 px-6 rounded-[0.2rem] bg-[#006EF1] hover:bg-[#0054BC] text-white text-[0.875rem] font-medium inline-flex items-center gap-2.5 transition-colors"
                 >
                   Send copy via email
                   <ArrowUpRight className="w-4 h-4" />
@@ -154,19 +154,19 @@ export function ContactTerminal() {
                     setSubmitted(null);
                     setForm({ name: '', company: '', email: '', notes: '' });
                   }}
-                  className="h-11 px-5 rounded-[0.2rem] border border-[#013366]/18 hover:border-[#013366]/40 text-[#013366] text-[0.875rem] font-medium transition-colors cursor-pointer"
+                  className="h-11 px-5 rounded-[0.2rem] border border-[#00317e]/18 hover:border-[#00317e]/40 text-[#00317e] text-[0.875rem] font-medium transition-colors cursor-pointer"
                 >
                   New inquiry
                 </button>
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+            <form onSubmit={handleSubmit} className="mt-5 space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label
                     htmlFor="contact-full-name"
-                    className="block text-[0.8125rem] font-semibold text-[#013366] mb-1.5"
+                    className="block text-[0.8125rem] font-semibold text-[#00317e] mb-1.5"
                   >
                     Full name
                   </label>
@@ -177,13 +177,13 @@ export function ContactTerminal() {
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="Your name"
-                    className="w-full h-11 px-3.5 text-[0.875rem] bg-white border border-[#013366]/18 rounded-[0.2rem] text-[#013366] placeholder:text-[#7E8FA2] focus:outline-none focus:border-[#013366] focus:ring-1 focus:ring-[#013366]/15 transition-colors"
+                    className="w-full h-11 px-3.5 text-[0.875rem] bg-white border border-[#00317e]/18 rounded-[0.2rem] text-[#00317e] placeholder:text-[#7E8FA2] focus:outline-none focus:border-[#00317e] focus:ring-1 focus:ring-[#00317e]/15 transition-colors"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="contact-company"
-                    className="block text-[0.8125rem] font-semibold text-[#013366] mb-1.5"
+                    className="block text-[0.8125rem] font-semibold text-[#00317e] mb-1.5"
                   >
                     Company or plant
                   </label>
@@ -194,7 +194,7 @@ export function ContactTerminal() {
                     value={form.company}
                     onChange={(e) => setForm({ ...form, company: e.target.value })}
                     placeholder="Company name"
-                    className="w-full h-11 px-3.5 text-[0.875rem] bg-white border border-[#013366]/18 rounded-[0.2rem] text-[#013366] placeholder:text-[#7E8FA2] focus:outline-none focus:border-[#013366] focus:ring-1 focus:ring-[#013366]/15 transition-colors"
+                    className="w-full h-11 px-3.5 text-[0.875rem] bg-white border border-[#00317e]/18 rounded-[0.2rem] text-[#00317e] placeholder:text-[#7E8FA2] focus:outline-none focus:border-[#00317e] focus:ring-1 focus:ring-[#00317e]/15 transition-colors"
                   />
                 </div>
               </div>
@@ -202,7 +202,7 @@ export function ContactTerminal() {
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="block text-[0.8125rem] font-semibold text-[#013366] mb-1.5"
+                  className="block text-[0.8125rem] font-semibold text-[#00317e] mb-1.5"
                 >
                   Work email
                 </label>
@@ -213,25 +213,25 @@ export function ContactTerminal() {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="name@company.com"
-                  className="w-full h-11 px-3.5 text-[0.875rem] bg-white border border-[#013366]/18 rounded-[0.2rem] text-[#013366] placeholder:text-[#7E8FA2] focus:outline-none focus:border-[#013366] focus:ring-1 focus:ring-[#013366]/15 transition-colors"
+                  className="w-full h-11 px-3.5 text-[0.875rem] bg-white border border-[#00317e]/18 rounded-[0.2rem] text-[#00317e] placeholder:text-[#7E8FA2] focus:outline-none focus:border-[#00317e] focus:ring-1 focus:ring-[#00317e]/15 transition-colors"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-notes"
-                  className="block text-[0.8125rem] font-semibold text-[#013366] mb-1.5"
+                  className="block text-[0.8125rem] font-semibold text-[#00317e] mb-1.5"
                 >
                   Project brief and load requirements
                 </label>
                 <textarea
                   id="contact-notes"
                   required
-                  rows={4}
+                  rows={3}
                   value={form.notes}
                   onChange={(e) => setForm({ ...form, notes: e.target.value })}
                   placeholder="Include the unit type, quantity, project location, required loads and target delivery date."
-                  className="w-full px-3.5 py-2.5 text-[0.875rem] bg-white border border-[#013366]/18 rounded-[0.2rem] text-[#013366] placeholder:text-[#7E8FA2] focus:outline-none focus:border-[#013366] focus:ring-1 focus:ring-[#013366]/15 transition-colors resize-y min-h-[6.75rem]"
+                  className="w-full px-3.5 py-2 text-[0.875rem] bg-white border border-[#00317e]/18 rounded-[0.2rem] text-[#00317e] placeholder:text-[#7E8FA2] focus:outline-none focus:border-[#00317e] focus:ring-1 focus:ring-[#00317e]/15 transition-colors resize-y min-h-[5.25rem]"
                 />
               </div>
 
@@ -242,7 +242,7 @@ export function ContactTerminal() {
                 </span>
                 <button
                   type="submit"
-                  className="h-11 px-6 rounded-[0.2rem] bg-[#C90B17] hover:bg-[#9F0812] text-white text-[0.875rem] font-medium inline-flex items-center gap-2.5 transition-colors cursor-pointer"
+                  className="h-11 px-6 rounded-[0.2rem] bg-[#006EF1] hover:bg-[#0054BC] text-white text-[0.875rem] font-medium inline-flex items-center gap-2.5 transition-colors cursor-pointer"
                 >
                   Send inquiry
                   <ArrowRight className="w-4 h-4" />
@@ -258,7 +258,7 @@ export function ContactTerminal() {
 
 export function Footer() {
   return (
-    <footer className="w-full bg-[#002247] text-white select-none">
+    <footer className="w-full bg-[#002054] text-white select-none">
       {/* Top Identity Row */}
       <div className="max-w-[90rem] mx-auto px-5 sm:px-8 md:px-[5.5rem] py-7 border-b border-white/10">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -266,7 +266,7 @@ export function Footer() {
             <img
               src="/images/logo-light.png"
               alt="Precast Engineers — Empowering Precasters"
-              className="h-12 sm:h-14 w-auto object-contain"
+              className="h-14 sm:h-[4.25rem] w-auto object-contain"
             />
             <p className="text-sm text-white/75 leading-relaxed">
               Dedicated exclusively to advancing structural precast technology, 50-state PE stamping, production shop drawings, and industrial foundry systems across the <strong className="text-white">United States and Canada</strong>.
@@ -274,16 +274,16 @@ export function Footer() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono text-[0.6875rem]">
-            <div className="p-2.5 rounded-[0.25rem] border border-white/10 bg-[#001833]">
-              <div className="text-[0.5625rem] text-[#C90B17] font-bold uppercase tracking-widest">Inquiries</div>
+            <div className="p-2.5 rounded-[0.25rem] border border-white/10 bg-[#00173d]">
+              <div className="text-[0.5625rem] text-[#006EF1] font-bold uppercase tracking-widest">Inquiries</div>
               <div className="font-bold text-white mt-0.5 break-all">{COMPANY.email}</div>
             </div>
-            <div className="p-2.5 rounded-[0.25rem] border border-white/10 bg-[#001833]">
-              <div className="text-[0.5625rem] text-[#C90B17] font-bold uppercase tracking-widest">Phone (USA)</div>
+            <div className="p-2.5 rounded-[0.25rem] border border-white/10 bg-[#00173d]">
+              <div className="text-[0.5625rem] text-[#006EF1] font-bold uppercase tracking-widest">Phone (USA)</div>
               <div className="font-bold text-white mt-0.5">{COMPANY.phone}</div>
             </div>
-            <div className="p-2.5 rounded-[0.25rem] border border-white/10 bg-[#001833]">
-              <div className="text-[0.5625rem] text-[#C90B17] font-bold uppercase tracking-widest">Head Office</div>
+            <div className="p-2.5 rounded-[0.25rem] border border-white/10 bg-[#00173d]">
+              <div className="text-[0.5625rem] text-[#006EF1] font-bold uppercase tracking-widest">Head Office</div>
               <div className="font-bold text-white mt-0.5">Melville, NY 11747</div>
             </div>
           </div>
@@ -295,7 +295,7 @@ export function Footer() {
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-5">
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.title}>
-              <h3 className="font-mono text-[0.625rem] font-bold uppercase tracking-[0.2em] text-[#C90B17] pb-1.5 mb-2 border-b border-white/10">
+              <h3 className="font-mono text-[0.625rem] font-bold uppercase tracking-[0.2em] text-[#006EF1] pb-1.5 mb-2 border-b border-white/10">
                 {col.title}
               </h3>
               <ul className="space-y-1.5">
@@ -321,7 +321,7 @@ export function Footer() {
           <span className="font-mono text-[0.625rem] font-bold uppercase tracking-[0.22em] text-white/70">
             Our Group Dedicated to Precast
           </span>
-          <span className="font-mono text-[0.625rem] uppercase text-[#C90B17] font-bold">
+          <span className="font-mono text-[0.625rem] uppercase text-[#006EF1] font-bold">
             Select Portal Plate
           </span>
         </div>
@@ -330,10 +330,10 @@ export function Footer() {
             <a
               key={p.code}
               href={p.href}
-              className="group p-2.5 rounded-[0.25rem] border border-white/10 bg-[#001833] hover:border-[#C90B17]/60 transition-colors flex flex-col justify-between"
+              className="group p-2.5 rounded-[0.25rem] border border-white/10 bg-[#00173d] hover:border-[#006EF1]/60 transition-colors flex flex-col justify-between"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="px-1.5 py-0.5 bg-[#C90B17] text-white font-mono text-[0.5625rem] font-bold">
+                <span className="px-1.5 py-0.5 bg-[#006EF1] text-white font-mono text-[0.5625rem] font-bold">
                   {p.code}
                 </span>
                 <ArrowUpRight className="w-3 h-3 text-white/40 group-hover:text-white" />
@@ -348,7 +348,7 @@ export function Footer() {
       </div>
 
       {/* Legal Bar */}
-      <div className="bg-[#001833]">
+      <div className="bg-[#00173d]">
         <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 py-3.5 flex flex-col md:flex-row items-center justify-between gap-3 font-mono text-[0.625rem] uppercase tracking-wider text-white/65">
           <div>
             © 2026 PRECAST ENGINEERS™ • EMPOWERING PRECASTERS • ALL RIGHTS RESERVED
@@ -377,11 +377,11 @@ export function FloatingDock({ onOpenQuote }) {
   if (!visible) return null;
 
   return (
-    <div className="fixed right-4 bottom-4 z-40 flex flex-col rounded-[0.375rem] border border-[#013366]/15 overflow-hidden shadow-[0_0.5rem_1.5rem_rgba(1,51,102,0.18)] divide-y divide-white/10">
+    <div className="fixed right-4 bottom-4 z-40 flex flex-col rounded-[0.375rem] border border-[#00317e]/15 overflow-hidden shadow-[0_0.5rem_1.5rem_rgba(0,49,126,0.18)] divide-y divide-white/10">
       <a
         href={COMPANY.phoneHref}
         aria-label="Call Precast Engineers"
-        className="w-11 h-11 bg-[#013366] hover:bg-[#C90B17] text-white flex items-center justify-center transition-colors"
+        className="w-11 h-11 bg-[#00317e] hover:bg-[#006EF1] text-white flex items-center justify-center transition-colors"
       >
         <Phone className="w-4 h-4" />
       </a>
@@ -389,7 +389,7 @@ export function FloatingDock({ onOpenQuote }) {
         type="button"
         onClick={() => onOpenQuote(null)}
         aria-label="Request Quote"
-        className="w-11 h-11 bg-[#C90B17] hover:bg-[#9F0812] text-white flex items-center justify-center transition-colors cursor-pointer"
+        className="w-11 h-11 bg-[#006EF1] hover:bg-[#0054BC] text-white flex items-center justify-center transition-colors cursor-pointer"
       >
         <Mail className="w-4 h-4" />
       </button>
@@ -397,7 +397,7 @@ export function FloatingDock({ onOpenQuote }) {
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="Back to top"
-        className="w-11 h-11 bg-white hover:bg-[#013366] text-[#013366] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+        className="w-11 h-11 bg-white hover:bg-[#00317e] text-[#00317e] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
       >
         <ArrowUp className="w-4 h-4" />
       </button>

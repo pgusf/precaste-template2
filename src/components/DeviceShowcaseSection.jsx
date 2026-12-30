@@ -55,36 +55,36 @@ const MINI_CATEGORIES = [
 
 function DesktopSiteReel() {
   return (
-    <div className="w-full bg-white text-[#013366] select-none font-sans">
+    <div className="w-full bg-white text-[#00317e] select-none font-sans">
       {/* Mini Header */}
-      <div className="bg-[#013366] text-white px-4 py-1.5 flex items-center justify-between text-[0.42rem] uppercase tracking-wider">
+      <div className="bg-[#00317e] text-white px-4 py-1.5 flex items-center justify-between text-[0.42rem] uppercase tracking-wider">
         <span>precastengineers.org</span>
         <span>US · CA · 50-State PE</span>
       </div>
-      <div className="bg-white border-b border-[#013366]/10 px-4 py-2 flex items-center justify-between">
-        <img src="/images/logo.png" alt="Precast Engineers" className="h-4 w-auto object-contain" />
-        <div className="flex items-center gap-2 text-[0.44rem] font-semibold uppercase text-[#013366]">
+      <div className="bg-white border-b border-[#00317e]/10 px-4 py-2 flex items-center justify-between">
+        <img src="/images/logo.png" alt="Precast Engineers" className="h-5 w-auto object-contain" />
+        <div className="flex items-center gap-2 text-[0.44rem] font-semibold uppercase text-[#00317e]">
           <span>Catalog</span>
           <span>Drawings</span>
           <span>Flipbook</span>
-          <span className="px-2 py-0.5 rounded-[0.125rem] bg-[#C90B17] text-white">Quote</span>
+          <span className="px-2 py-0.5 rounded-[0.125rem] bg-[#006EF1] text-white">Quote</span>
         </div>
       </div>
 
       {/* Mini Engineering Drawing CAD Showcase */}
-      <div className="bg-white px-4 py-3 grid grid-cols-12 gap-3 items-center border-b border-[#013366]/8">
+      <div className="bg-white px-4 py-3 grid grid-cols-12 gap-3 items-center border-b border-[#00317e]/8">
         <div className="col-span-4 space-y-1">
-          <div className="text-[0.38rem] font-semibold uppercase text-[#C90B17]">
+          <div className="text-[0.38rem] font-semibold uppercase text-[#006EF1]">
             Drawing Desk
           </div>
-          <div className="text-[0.7rem] font-bold uppercase leading-tight text-[#013366]">
+          <div className="text-[0.7rem] font-bold uppercase leading-tight text-[#00317e]">
             Catch Basin &amp; Manhole CAD
           </div>
           <div className="text-[0.4rem] text-[#5B6E82]">
             ASTM C478 · HL-93 stamped sheets with exploded parts.
           </div>
         </div>
-        <div className="col-span-8 rounded-[0.2rem] overflow-hidden border border-[#013366]/12 bg-[#F4F7FB]">
+        <div className="col-span-8 rounded-[0.2rem] overflow-hidden border border-[#00317e]/12 bg-[#F4F7FB]">
           <img
             src="/images/drawings/peg-template-4-blue.webp"
             alt="Catch Basin CAD Drawing"
@@ -94,12 +94,12 @@ function DesktopSiteReel() {
       </div>
 
       {/* Mini Product Systems Grid */}
-      <div className="bg-[#F4F8FC] px-4 py-3 border-b border-[#013366]/8">
+      <div className="bg-[#F4F8FC] px-4 py-3 border-b border-[#00317e]/8">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-[0.58rem] font-bold uppercase text-[#013366]">
+          <span className="text-[0.58rem] font-bold uppercase text-[#00317e]">
             Master Product Catalog · 24 Units
           </span>
-          <span className="text-[0.38rem] text-[#C90B17] font-semibold uppercase">
+          <span className="text-[0.38rem] text-[#006EF1] font-semibold uppercase">
             Quote Only
           </span>
         </div>
@@ -107,17 +107,17 @@ function DesktopSiteReel() {
           {MINI_PRODUCTS.map((p) => (
             <div
               key={p.code}
-              className="bg-white rounded-[0.2rem] border border-[#013366]/10 p-1.5 text-center"
+              className="bg-white rounded-[0.2rem] border border-[#00317e]/10 p-1.5 text-center"
             >
               <img
                 src={p.img}
                 alt={p.name}
                 className="w-full h-11 object-contain pe-render-clean"
               />
-              <div className="text-[0.36rem] text-[#C90B17] font-semibold mt-1">
+              <div className="text-[0.36rem] text-[#006EF1] font-semibold mt-1">
                 {p.code}
               </div>
-              <div className="text-[0.4rem] font-semibold uppercase text-[#013366] truncate">
+              <div className="text-[0.4rem] font-semibold uppercase text-[#00317e] truncate">
                 {p.name}
               </div>
             </div>
@@ -126,7 +126,7 @@ function DesktopSiteReel() {
       </div>
 
       {/* Mini Hero Video Strip */}
-      <div className="bg-[#013366] text-white px-4 py-3 grid grid-cols-12 gap-3 items-center">
+      <div className="bg-[#00317e] text-white px-4 py-3 grid grid-cols-12 gap-3 items-center">
         <div className="col-span-5 space-y-1.5">
           <div className="text-[0.38rem] font-medium uppercase tracking-widest text-white/70">
             50-State PE Desk
@@ -153,14 +153,14 @@ function DesktopSiteReel() {
       </div>
 
       {/* Mini Round Categories Row */}
-      <div className="bg-white border-b border-[#013366]/8 px-4 py-2.5">
+      <div className="bg-white border-b border-[#00317e]/8 px-4 py-2.5">
         <div className="grid grid-cols-6 gap-2">
           {MINI_CATEGORIES.map((c) => (
             <div key={c.name} className="flex flex-col items-center text-center">
               <div className="w-9 h-9 bg-white flex items-center justify-center overflow-hidden p-0.5">
                 <img src={c.img} alt={c.name} className="w-full h-full object-contain" />
               </div>
-              <span className="mt-1 text-[0.38rem] font-semibold text-[#013366]">
+              <span className="mt-1 text-[0.38rem] font-semibold text-[#00317e]">
                 {c.name}
               </span>
             </div>
@@ -170,7 +170,7 @@ function DesktopSiteReel() {
 
       {/* Mini Vertical Catalog + Trench Video Strip */}
       <div className="bg-[#F4F8FC] px-4 py-3 grid grid-cols-12 gap-3 items-center">
-        <div className="col-span-5 rounded-[0.2rem] overflow-hidden bg-white border border-[#013366]/10 p-1">
+        <div className="col-span-5 rounded-[0.2rem] overflow-hidden bg-white border border-[#00317e]/10 p-1">
           <img
             src="/images/flipbook-peg/page-001.png"
             alt="Product Catalogue Cover"
@@ -178,10 +178,10 @@ function DesktopSiteReel() {
           />
         </div>
         <div className="col-span-7 space-y-2">
-          <div className="text-[0.38rem] text-[#C90B17] font-semibold uppercase tracking-widest">
+          <div className="text-[0.38rem] text-[#006EF1] font-semibold uppercase tracking-widest">
             15-Sheet Catalog + 3D Video
           </div>
-          <div className="text-[0.7rem] font-bold text-[#013366] leading-tight">
+          <div className="text-[0.7rem] font-bold text-[#00317e] leading-tight">
             12&apos; Interlocking Trench Channel
           </div>
           <video
@@ -192,10 +192,10 @@ function DesktopSiteReel() {
             muted
             playsInline
             preload="metadata"
-            className="w-full aspect-[16/9] object-contain bg-white rounded-[0.2rem] border border-[#013366]/10"
+            className="w-full aspect-[16/9] object-contain bg-white rounded-[0.2rem] border border-[#00317e]/10"
           />
           <div className="flex items-center gap-1.5 text-[0.38rem] uppercase text-[#5B6E82]">
-            <ShieldCheck className="w-2.5 h-2.5 text-[#C90B17]" />
+            <ShieldCheck className="w-2.5 h-2.5 text-[#006EF1]" />
             <span>ASTM C1433 · HL-93 Commercial</span>
           </div>
         </div>
@@ -206,24 +206,24 @@ function DesktopSiteReel() {
 
 function MobileSiteReel() {
   return (
-    <div className="w-full bg-white text-[#013366] select-none font-sans">
+    <div className="w-full bg-white text-[#00317e] select-none font-sans">
       {/* Mobile Brand Bar */}
-      <div className="bg-[#013366] text-white px-2.5 pt-4 pb-1.5 flex items-center justify-between">
-        <img src="/images/logo-light.png" alt="Precast Engineers" className="h-3 w-auto object-contain" />
-        <span className="px-1.5 py-0.5 bg-[#C90B17] rounded-[0.1rem] text-[0.32rem] font-semibold uppercase">
+      <div className="bg-[#00317e] text-white px-2.5 pt-4 pb-1.5 flex items-center justify-between">
+        <img src="/images/logo-light.png" alt="Precast Engineers" className="h-4 w-auto object-contain" />
+        <span className="px-1.5 py-0.5 bg-[#006EF1] rounded-[0.1rem] text-[0.32rem] font-semibold uppercase">
           RFQ
         </span>
       </div>
 
       {/* Mobile Categories */}
-      <div className="bg-[#F4F8FC] px-2 py-2 border-b border-[#013366]/8">
+      <div className="bg-[#F4F8FC] px-2 py-2 border-b border-[#00317e]/8">
         <div className="grid grid-cols-3 gap-1.5">
           {MINI_CATEGORIES.slice(0, 3).map((c) => (
             <div key={c.name} className="flex flex-col items-center">
-              <div className="w-7 h-7 bg-white rounded-full border border-[#013366]/10 p-0.5 flex items-center justify-center overflow-hidden">
+              <div className="w-7 h-7 bg-white rounded-full border border-[#00317e]/10 p-0.5 flex items-center justify-center overflow-hidden">
                 <img src={c.img} alt={c.name} className="w-full h-full object-contain" />
               </div>
-              <span className="mt-0.5 text-[0.3rem] font-semibold text-[#013366]">
+              <span className="mt-0.5 text-[0.3rem] font-semibold text-[#00317e]">
                 {c.name}
               </span>
             </div>
@@ -232,24 +232,24 @@ function MobileSiteReel() {
       </div>
 
       {/* Mobile CAD Drawing Sheet */}
-      <div className="px-2 py-2 border-b border-[#013366]/8">
-        <div className="text-[0.3rem] font-semibold uppercase text-[#C90B17] mb-1">
+      <div className="px-2 py-2 border-b border-[#00317e]/8">
+        <div className="text-[0.3rem] font-semibold uppercase text-[#006EF1] mb-1">
           PE-MH-24 · CAD Sheet
         </div>
         <img
           src="/images/drawings/temp-04.webp"
           alt="Manhole CAD Drawing"
-          className="w-full aspect-[4/3] object-contain rounded-[0.15rem] border border-[#013366]/12 bg-white p-0.5"
+          className="w-full aspect-[4/3] object-contain rounded-[0.15rem] border border-[#00317e]/12 bg-white p-0.5"
         />
       </div>
 
       {/* Mobile Product Grid */}
       <div className="bg-[#F4F8FC] px-2 py-2 grid grid-cols-2 gap-1.5">
         {MINI_PRODUCTS.map((p) => (
-          <div key={p.code} className="bg-white rounded-[0.15rem] border border-[#013366]/10 p-1 text-center">
+          <div key={p.code} className="bg-white rounded-[0.15rem] border border-[#00317e]/10 p-1 text-center">
             <img src={p.img} alt={p.name} className="w-full h-7 object-contain pe-render-clean" />
-            <div className="text-[0.28rem] text-[#C90B17] font-semibold">{p.code}</div>
-            <div className="text-[0.3rem] font-semibold uppercase text-[#013366] truncate">
+            <div className="text-[0.28rem] text-[#006EF1] font-semibold">{p.code}</div>
+            <div className="text-[0.3rem] font-semibold uppercase text-[#00317e] truncate">
               {p.name}
             </div>
           </div>
@@ -257,7 +257,7 @@ function MobileSiteReel() {
       </div>
 
       {/* Mobile Video Card */}
-      <div className="bg-[#013366] px-2 py-2 space-y-1">
+      <div className="bg-[#00317e] px-2 py-2 space-y-1">
         <div className="text-[0.3rem] text-white/75 uppercase">H812 Duct Bank</div>
         <div className="bg-white rounded-[0.15rem] overflow-hidden p-0.5">
           <video
@@ -279,7 +279,7 @@ function MobileSiteReel() {
         <img
           src="/images/flipbook-peg/page-003.png"
           alt="Catalog Sheet"
-          className="w-full aspect-[8.5/11] object-contain bg-white rounded-[0.15rem] border border-[#013366]/10 p-0.5"
+          className="w-full aspect-[8.5/11] object-contain bg-white rounded-[0.15rem] border border-[#00317e]/10 p-0.5"
         />
       </div>
     </div>
@@ -294,42 +294,42 @@ export default function DeviceShowcaseSection({ onOpenQuote }) {
     <section
       id="device-showcase"
       aria-label="Upgrade Your Precast Drawings — Desktop and Mobile Preview"
-      className="relative w-full font-sans bg-white border-y border-[#013366]/10 scroll-mt-16"
+      className="relative w-full font-sans bg-white border-y border-[#00317e]/10 scroll-mt-16"
     >
       <div className="max-w-[90rem] mx-auto grid grid-cols-1 md:grid-cols-12 items-stretch">
         {/* LEFT PANEL: Crisp White Editorial Overview (never clips at any viewport height) */}
-        <div className="md:col-span-5 bg-white px-5 sm:px-8 md:pl-[5.5rem] md:pr-10 py-8 sm:py-9 md:py-10 flex flex-col justify-center">
+        <div className="md:col-span-5 bg-white px-5 sm:px-8 md:pl-[5.5rem] md:pr-10 py-4 flex flex-col justify-center">
           <div className="flex items-center gap-3">
-            <span className="w-6 h-[1.5px] bg-[#C90B17] shrink-0" />
-            <span className="font-sans text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-[#013366]">
+            <span className="w-6 h-[1.5px] bg-[#006EF1] shrink-0" />
+            <span className="font-sans text-[0.6875rem] font-semibold uppercase tracking-[0.16em] text-[#00317e]">
               Engineering Library
             </span>
           </div>
 
-          <h2 className="mt-3.5 font-sans text-[2.15rem] sm:text-[2.6rem] md:text-[2.85rem] font-bold tracking-[-0.03em] leading-[1.06] text-[#013366]">
+          <h2 className="mt-2 font-sans text-[1.85rem] sm:text-[2.15rem] md:text-[2.35rem] font-bold tracking-[-0.03em] leading-[1.06] text-[#00317e]">
             Upgrade Your
             <br />
-            <span className="text-[#C90B17]">Precast Drawings</span>
+            <span className="text-[#006EF1]">Precast Drawings</span>
           </h2>
 
-          <p className="mt-3 font-sans text-[0.9rem] font-normal text-[#4E6178] leading-[1.55] max-w-[25rem]">
+          <p className="mt-2 font-sans text-[0.84rem] font-normal text-[#4E6178] leading-[1.45] max-w-[25rem]">
             Review CAD sheets, 3D product videos and digital catalogs on your desktop or phone.
           </p>
 
           {/* 3 Clean Hairline-Divided Rows */}
-          <div className="mt-5 divide-y divide-[#013366]/10 border-t border-b border-[#013366]/10 max-w-[26rem]">
+          <div className="mt-2.5 divide-y divide-[#00317e]/10 border-t border-b border-[#00317e]/10 max-w-[26rem]">
             {HIGHLIGHTS.map((item) => {
               const Icon = item.icon;
               return (
                 <a
                   key={item.id}
                   href={item.href}
-                  className="group flex items-center justify-between gap-3 py-3 transition-colors hover:text-[#C90B17]"
+                  className="group flex items-center justify-between gap-3 py-1.5 transition-colors hover:text-[#006EF1]"
                 >
                   <div className="flex items-start gap-3 min-w-0">
-                    <Icon className="w-4 h-4 text-[#013366] group-hover:text-[#C90B17] shrink-0 mt-0.5 stroke-[1.65] transition-colors" />
+                    <Icon className="w-4 h-4 text-[#00317e] group-hover:text-[#006EF1] shrink-0 mt-0.5 stroke-[1.65] transition-colors" />
                     <div className="min-w-0">
-                      <div className="font-sans text-[0.875rem] font-semibold text-[#013366] group-hover:text-[#C90B17] transition-colors">
+                      <div className="font-sans text-[0.875rem] font-semibold text-[#00317e] group-hover:text-[#006EF1] transition-colors">
                         {item.title}
                       </div>
                       <div className="font-sans text-[0.75rem] font-normal text-[#5B6E82] mt-0.5 leading-snug">
@@ -337,17 +337,17 @@ export default function DeviceShowcaseSection({ onOpenQuote }) {
                       </div>
                     </div>
                   </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#013366]/60 group-hover:text-[#C90B17] shrink-0 transition-colors" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#00317e]/60 group-hover:text-[#006EF1] shrink-0 transition-colors" />
                 </a>
               );
             })}
           </div>
 
-          <div className="mt-6">
+          <div className="mt-3">
             <button
               type="button"
               onClick={() => onOpenQuote?.(null)}
-              className="inline-flex items-center gap-2.5 h-[2.65rem] px-5 rounded-[0.25rem] bg-[#C90B17] hover:bg-[#9F0812] text-white font-sans text-sm font-medium transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2.5 h-[2.2rem] px-5 rounded-[0.25rem] bg-[#006EF1] hover:bg-[#0054BC] text-white font-sans text-sm font-medium transition-colors cursor-pointer"
             >
               Request sample drawings
               <ArrowRight className="w-4 h-4 stroke-[1.75]" />
@@ -356,22 +356,22 @@ export default function DeviceShowcaseSection({ onOpenQuote }) {
         </div>
 
         {/* RIGHT PANEL: Airy Light-Gray Studio with Floating Silver iMac & Silver iPhone */}
-        <div className="md:col-span-7 flex flex-col justify-between bg-[#F3F6FA] md:border-l md:border-[#013366]/8 px-5 sm:px-8 md:px-10 pt-8 pb-5">
+        <div className="md:col-span-7 flex flex-col justify-between bg-[#F3F6FA] md:border-l md:border-[#00317e]/8 px-5 sm:px-8 md:px-10 pt-4 pb-2.5">
           {/* Hardware Stage (continuous auto-scroll even when hovered) */}
-          <div className="relative flex-1 flex items-center justify-center min-h-[20rem] sm:min-h-[22rem] pb-3">
+          <div className="relative flex-1 flex items-center justify-center min-h-[15.5rem] sm:min-h-[17rem] pb-1.5">
             {/* SILVER APPLE iMAC DESKTOP PC */}
             <div
               className={`relative flex flex-col items-center transition-all duration-300 ${
                 viewMode === 'mobile'
                   ? 'hidden'
                   : viewMode === 'desktop'
-                    ? 'w-full max-w-[32rem]'
-                    : 'w-full sm:w-[76%] sm:-translate-x-8'
+                    ? 'w-full max-w-[29rem]'
+                    : 'w-full sm:w-[70%] sm:-translate-x-8'
               }`}
             >
               {/* All-in-One Silver Display Enclosure */}
               <div
-                className="relative w-full rounded-[0.7rem] p-[0.45rem] sm:p-[0.55rem] pb-0 border border-[#cfd7e2] shadow-[0_1.35rem_2.6rem_rgba(1,51,102,0.14),inset_0_1px_0_rgba(255,255,255,0.95)] overflow-hidden"
+                className="relative w-full rounded-[0.7rem] p-[0.45rem] sm:p-[0.55rem] pb-0 border border-[#cfd7e2] shadow-[0_1.35rem_2.6rem_rgba(0,49,126,0.14),inset_0_1px_0_rgba(255,255,255,0.95)] overflow-hidden"
                 style={{
                   background:
                     'linear-gradient(155deg, #f7f9fc 0%, #dce3ec 50%, #eef2f7 100%)',
@@ -392,7 +392,7 @@ export default function DeviceShowcaseSection({ onOpenQuote }) {
 
                 {/* Brushed Silver iMac Chin with Apple Symbol */}
                 <div
-                  className="relative h-8 sm:h-9 flex items-center justify-center border-t border-white/75"
+                  className="relative h-6 sm:h-7 flex items-center justify-center border-t border-white/75"
                   style={{
                     background:
                       'linear-gradient(180deg, #e9eef4 0%, #d4dce6 58%, #c2ccd9 100%)',
@@ -411,7 +411,7 @@ export default function DeviceShowcaseSection({ onOpenQuote }) {
 
               {/* Tapered Silver Stand Neck */}
               <div
-                className="relative w-[22%] h-8 sm:h-10"
+                className="relative w-[22%] h-5 sm:h-6"
                 style={{
                   background:
                     'linear-gradient(180deg, #9aa6b5 0%, #cfd8e3 28%, #f1f5f9 72%, #c3cdd9 100%)',
@@ -421,7 +421,7 @@ export default function DeviceShowcaseSection({ onOpenQuote }) {
 
               {/* Curved Silver Foot */}
               <div
-                className="relative w-[38%] h-2.5 rounded-t-[0.25rem] rounded-b-[0.125rem] border-t border-white/95 shadow-[0_0.55rem_1.2rem_rgba(1,51,102,0.18)]"
+                className="relative w-[38%] h-2.5 rounded-t-[0.25rem] rounded-b-[0.125rem] border-t border-white/95 shadow-[0_0.55rem_1.2rem_rgba(0,49,126,0.18)]"
                 style={{
                   background:
                     'linear-gradient(180deg, #f8fafd 0%, #dce4ee 55%, #a7b2c0 100%)',
@@ -440,7 +440,7 @@ export default function DeviceShowcaseSection({ onOpenQuote }) {
               }`}
             >
               <div
-                className="relative rounded-[1.5rem] p-[0.34rem] border border-[#cfd7e2] shadow-[0_1.25rem_2.5rem_rgba(1,51,102,0.22),inset_0_1px_0_rgba(255,255,255,0.95)]"
+                className="relative rounded-[1.5rem] p-[0.34rem] border border-[#cfd7e2] shadow-[0_1.25rem_2.5rem_rgba(0,49,126,0.22),inset_0_1px_0_rgba(255,255,255,0.95)]"
                 style={{
                   background:
                     'linear-gradient(145deg, #f7f9fc 0%, #cbd3de 48%, #edf1f6 100%)',
@@ -474,7 +474,7 @@ export default function DeviceShowcaseSection({ onOpenQuote }) {
           </div>
 
           {/* Minimal Bottom Control Bar (exact match to light mockup) */}
-          <div className="mt-5 pt-3.5 border-t border-[#013366]/12 flex items-center justify-between gap-4">
+          <div className="mt-2.5 pt-2 border-t border-[#00317e]/12 flex items-center justify-between gap-4">
             <div className="flex items-center gap-5 sm:gap-7">
               {[
                 { id: 'both', label: 'Both', Icon: MonitorSmartphone },
@@ -489,14 +489,14 @@ export default function DeviceShowcaseSection({ onOpenQuote }) {
                     onClick={() => setViewMode(id)}
                     className={`relative pb-1 inline-flex items-center gap-1.5 font-sans text-xs sm:text-[0.8125rem] transition-colors cursor-pointer ${
                       active
-                        ? 'text-[#013366] font-semibold'
-                        : 'text-[#5B6E82] hover:text-[#013366] font-normal'
+                        ? 'text-[#00317e] font-semibold'
+                        : 'text-[#5B6E82] hover:text-[#00317e] font-normal'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
                     <span>{label}</span>
                     {active && (
-                      <span className="absolute inset-x-0 -bottom-0.5 h-[0.125rem] bg-[#C90B17]" />
+                      <span className="absolute inset-x-0 -bottom-0.5 h-[0.125rem] bg-[#006EF1]" />
                     )}
                   </button>
                 );
@@ -506,7 +506,7 @@ export default function DeviceShowcaseSection({ onOpenQuote }) {
             <button
               type="button"
               onClick={() => setPlaying((p) => !p)}
-              className="inline-flex items-center gap-1.5 font-sans text-xs sm:text-[0.8125rem] font-medium text-[#013366] hover:text-[#C90B17] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-sans text-xs sm:text-[0.8125rem] font-medium text-[#00317e] hover:text-[#006EF1] transition-colors cursor-pointer"
             >
               {playing ? (
                 <>

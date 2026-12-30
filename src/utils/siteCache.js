@@ -1,8 +1,13 @@
 import { PRODUCT_CATEGORIES, PRODUCTS } from '../data/catalog';
 import { COMPANY, HERO_MODES, REGIONS } from '../data/siteContent';
 
-const STORAGE_KEY = 'precast_site_cache_v10';
-const CACHE_VERSION = 'v10';
+const STORAGE_KEY = 'precast_site_cache_v13';
+const CACHE_VERSION = 'v13';
+
+const NEW_DATA_MEDIA = [
+  encodeURI('/new-data/WhatsApp Image 2026-12-28 at 4.28.25 PM.jpeg'),
+  encodeURI('/new-data/WhatsApp Video 2026-12-29 at 4.55.35 PM.mp4'),
+];
 
 const BULLETIN_IMAGES = [
   '/images/bulletins/bulletin-hl93.jpg',
@@ -69,6 +74,10 @@ export function collectSiteMediaUrls() {
 
   for (const m of VAULT_MEDIA) {
     urls.add(m);
+  }
+
+  for (const item of NEW_DATA_MEDIA) {
+    urls.add(item);
   }
 
   for (const img of BULLETIN_IMAGES) {

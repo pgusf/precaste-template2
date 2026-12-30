@@ -102,15 +102,15 @@ export default function MoldShowcaseSection({ onOpenQuote }) {
           <div className="md:col-span-5 space-y-3.5 sm:space-y-4">
             <div className="pe-eyebrow-dark">
               <span className="relative flex w-1.5 h-1.5">
-                <span className={`absolute inset-0 bg-[#C90B17] rounded-full ${paused ? '' : 'animate-ping'}`} />
-                <span className="relative w-1.5 h-1.5 bg-[#C90B17] rounded-full" />
+                <span className={`absolute inset-0 bg-[#006EF1] rounded-full ${paused ? '' : 'animate-ping'}`} />
+                <span className="relative w-1.5 h-1.5 bg-[#006EF1] rounded-full" />
               </span>
               {paused ? 'Sequence Paused' : 'Live 3D Mold & Demolding Studio'}
             </div>
 
             <h2 className="font-display text-[2rem] sm:text-4xl md:text-[2.9rem] font-bold uppercase tracking-tight leading-[0.95]">
               Engineered{' '}
-              <span className="inline-block bg-[#C90B17] text-white px-2.5 py-0.5">
+              <span className="inline-block bg-[#006EF1] text-white px-2.5 py-0.5">
                 Steel
               </span>
               <br />
@@ -128,7 +128,7 @@ export default function MoldShowcaseSection({ onOpenQuote }) {
                     onClick={() => selectSlide(idx)}
                     className={`px-3 py-1.5 rounded-[0.25rem] font-mono text-[0.625rem] font-bold uppercase tracking-wider transition-all cursor-pointer ${
                       isCurr
-                        ? 'bg-[#C90B17] text-white shadow-sm'
+                        ? 'bg-[#006EF1] text-white shadow-sm'
                         : 'text-white/65 hover:text-white hover:bg-white/10'
                     }`}
                   >
@@ -146,7 +146,7 @@ export default function MoldShowcaseSection({ onOpenQuote }) {
               <button
                 type="button"
                 onClick={() => onOpenQuote(null)}
-                className="group inline-flex items-center gap-2 h-9 px-4 bg-[#C90B17] hover:bg-white text-white hover:text-[#013366] rounded-[0.25rem] font-mono text-[0.6875rem] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer"
+                className="group inline-flex items-center gap-2 h-9 px-4 bg-[#006EF1] hover:bg-white text-white hover:text-[#00317e] rounded-[0.25rem] font-mono text-[0.6875rem] font-bold uppercase tracking-[0.14em] transition-colors cursor-pointer"
               >
                 Request Mold Quote
                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -182,14 +182,14 @@ export default function MoldShowcaseSection({ onOpenQuote }) {
 
           {/* RIGHT: 3D Steel Mold Animation Cinema Stage */}
           <div className="md:col-span-7">
-            <div className="rounded-[0.375rem] border border-white/12 bg-[#001833] shadow-[0_1rem_2.5rem_rgba(0,18,41,0.34)] overflow-hidden">
-              <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-[#001833] border-b border-white/10 font-mono text-[0.625rem]">
+            <div className="rounded-[0.375rem] border border-white/12 bg-[#00173d] shadow-[0_1rem_2.5rem_rgba(0,18,41,0.34)] overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 bg-[#00173d] border-b border-white/10 font-mono text-[0.625rem]">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className={`w-2 h-2 bg-[#C90B17] shrink-0 ${paused ? '' : 'animate-pulse'}`} />
+                  <span className={`w-2 h-2 bg-[#006EF1] shrink-0 ${paused ? '' : 'animate-pulse'}`} />
                   <span className="text-white font-bold uppercase tracking-wider truncate">
                     {active.code}
                   </span>
-                  <span className="hidden md:inline px-1.5 py-0.5 bg-[#013366] text-white/85 text-[0.5625rem] uppercase">
+                  <span className="hidden md:inline px-1.5 py-0.5 bg-[#00317e] text-white/85 text-[0.5625rem] uppercase">
                     {active.resolution}
                   </span>
                 </div>
@@ -203,7 +203,7 @@ export default function MoldShowcaseSection({ onOpenQuote }) {
                       type="button"
                       onClick={prev}
                       aria-label="Previous animation"
-                      className="p-1.5 hover:bg-[#C90B17] transition-colors cursor-pointer"
+                      className="p-1.5 hover:bg-[#006EF1] transition-colors cursor-pointer"
                     >
                       <ChevronLeft className="w-3.5 h-3.5" />
                     </button>
@@ -211,7 +211,7 @@ export default function MoldShowcaseSection({ onOpenQuote }) {
                       type="button"
                       onClick={() => setPaused((p) => !p)}
                       aria-label={paused ? 'Play animation' : 'Pause animation'}
-                      className="p-1.5 hover:bg-[#C90B17] transition-colors cursor-pointer"
+                      className="p-1.5 hover:bg-[#006EF1] transition-colors cursor-pointer"
                     >
                       {paused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
                     </button>
@@ -219,7 +219,7 @@ export default function MoldShowcaseSection({ onOpenQuote }) {
                       type="button"
                       onClick={handleReplay}
                       aria-label="Replay animation"
-                      className="p-1.5 hover:bg-[#C90B17] transition-colors cursor-pointer"
+                      className="p-1.5 hover:bg-[#006EF1] transition-colors cursor-pointer"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                     </button>
@@ -227,7 +227,7 @@ export default function MoldShowcaseSection({ onOpenQuote }) {
                       type="button"
                       onClick={next}
                       aria-label="Next animation"
-                      className="p-1.5 hover:bg-[#C90B17] transition-colors cursor-pointer"
+                      className="p-1.5 hover:bg-[#006EF1] transition-colors cursor-pointer"
                     >
                       <ChevronRight className="w-3.5 h-3.5" />
                     </button>
@@ -237,14 +237,14 @@ export default function MoldShowcaseSection({ onOpenQuote }) {
 
               <div className="relative bg-white aspect-[16/10] sm:aspect-[16/9] max-h-[20.5rem] w-full flex items-center justify-center overflow-hidden">
                 <div className="pointer-events-none absolute top-4 left-4 z-10 flex items-center gap-2">
-                  <span className="font-mono text-[0.5625rem] font-bold uppercase tracking-widest text-white bg-[#013366] px-2 py-1">
+                  <span className="font-mono text-[0.5625rem] font-bold uppercase tracking-widest text-white bg-[#00317e] px-2 py-1">
                     {active.sheet}
                   </span>
-                  <span className="hidden sm:inline font-mono text-[0.5625rem] font-bold uppercase tracking-widest text-[#013366] bg-[#F0F4F8] px-2 py-1">
+                  <span className="hidden sm:inline font-mono text-[0.5625rem] font-bold uppercase tracking-widest text-[#00317e] bg-[#F0F4F8] px-2 py-1">
                     3D CAD MOTION
                   </span>
                 </div>
-                <div className="pointer-events-none absolute top-4 right-4 z-10 font-mono text-[0.5625rem] font-bold uppercase tracking-widest text-white bg-[#C90B17] px-2 py-1">
+                <div className="pointer-events-none absolute top-4 right-4 z-10 font-mono text-[0.5625rem] font-bold uppercase tracking-widest text-white bg-[#006EF1] px-2 py-1">
                   {active.load}
                 </div>
 
@@ -264,29 +264,29 @@ export default function MoldShowcaseSection({ onOpenQuote }) {
                 />
 
                 <div className="pointer-events-none absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between gap-2">
-                  <span className="font-mono text-[0.625rem] font-bold uppercase text-[#013366] bg-[#F0F4F8]/95 px-2.5 py-1">
+                  <span className="font-mono text-[0.625rem] font-bold uppercase text-[#00317e] bg-[#F0F4F8]/95 px-2.5 py-1">
                     MIX: {active.psi}
                   </span>
-                  <span className="font-mono text-[0.625rem] font-bold uppercase text-white bg-[#013366] px-2.5 py-1">
+                  <span className="font-mono text-[0.625rem] font-bold uppercase text-white bg-[#00317e] px-2.5 py-1">
                     {active.label}
                   </span>
                 </div>
 
-                <div className="pointer-events-none absolute bottom-0 inset-x-0 h-[0.125rem] bg-[#013366]/15 z-20">
+                <div className="pointer-events-none absolute bottom-0 inset-x-0 h-[0.125rem] bg-[#00317e]/15 z-20">
                   <div
-                    className="h-full bg-[#C90B17] transition-[width] duration-100 ease-linear"
+                    className="h-full bg-[#006EF1] transition-[width] duration-100 ease-linear"
                     style={{ width: `${progress}%` }}
                   />
                 </div>
               </div>
 
-              <div className="px-3.5 py-2 bg-[#001833] border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div className="px-3.5 py-2 bg-[#00173d] border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <p className="text-[0.6875rem] text-white/80 leading-snug max-w-lg line-clamp-2">
                   {active.description}
                 </p>
                 <a
                   href="#flipbook"
-                  className="shrink-0 inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-[0.25rem] bg-white text-[#013366] hover:bg-[#C90B17] hover:text-white font-mono text-[0.5625rem] font-bold uppercase tracking-wider transition-colors"
+                  className="shrink-0 inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-[0.25rem] bg-white text-[#00317e] hover:bg-[#006EF1] hover:text-white font-mono text-[0.5625rem] font-bold uppercase tracking-wider transition-colors"
                 >
                   Open Flipbook
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -304,7 +304,7 @@ export default function MoldShowcaseSection({ onOpenQuote }) {
       </div>
 
       {/* Bottom 3-Video Interactive Playlist Bar */}
-      <div className="relative z-10 bg-[#002247] border-t border-white/10">
+      <div className="relative z-10 bg-[#002054] border-t border-white/10">
         <div className="max-w-[90rem] mx-auto px-4 sm:px-6 md:px-8 flex items-stretch gap-2 py-2">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1">
             {HERO_MODES.map((m, idx) => {
@@ -317,14 +317,14 @@ export default function MoldShowcaseSection({ onOpenQuote }) {
                   onClick={() => selectSlide(idx)}
                   className={`relative text-left px-3.5 py-2 rounded-[0.25rem] border cursor-pointer transition-all overflow-hidden ${
                     isCurr
-                      ? 'bg-[#013366] border-white/20'
+                      ? 'bg-[#00317e] border-white/20'
                       : 'bg-white/[0.03] border-white/8 hover:bg-white/[0.07]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span
                       className={`font-display text-lg sm:text-xl font-bold leading-none ${
- isCurr ? 'text-[#C90B17]' : 'text-white/35'
+ isCurr ? 'text-[#006EF1]' : 'text-white/35'
  }`}
                     >
                       0{idx + 1}
@@ -338,7 +338,7 @@ export default function MoldShowcaseSection({ onOpenQuote }) {
                   </div>
                   <div
                     className={`mt-1 font-mono text-[0.5625rem] font-bold uppercase tracking-[0.18em] ${
- isCurr ? 'text-[#C90B17]' : 'text-white/50'
+ isCurr ? 'text-[#006EF1]' : 'text-white/50'
  }`}
                   >
                     {m.kicker.split('·')[1]}
@@ -353,7 +353,7 @@ export default function MoldShowcaseSection({ onOpenQuote }) {
                   {isCurr && (
                     <span
                       style={{ width: `${progress}%` }}
-                      className="block absolute bottom-0 left-0 h-[0.125rem] bg-[#C90B17] transition-[width] duration-100 ease-linear"
+                      className="block absolute bottom-0 left-0 h-[0.125rem] bg-[#006EF1] transition-[width] duration-100 ease-linear"
                     />
                   )}
                 </button>
@@ -365,7 +365,7 @@ export default function MoldShowcaseSection({ onOpenQuote }) {
             type="button"
             onClick={() => setPaused((p) => !p)}
             aria-label={paused ? 'Resume animation' : 'Pause animation'}
-            className="w-12 sm:w-14 shrink-0 rounded-[0.25rem] border border-white/12 flex flex-col items-center justify-center gap-1 bg-[#001833] hover:bg-[#C90B17] hover:border-[#C90B17] text-white transition-colors cursor-pointer"
+            className="w-12 sm:w-14 shrink-0 rounded-[0.25rem] border border-white/12 flex flex-col items-center justify-center gap-1 bg-[#00173d] hover:bg-[#006EF1] hover:border-[#006EF1] text-white transition-colors cursor-pointer"
           >
             {paused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
             <span className="font-mono text-[0.5625rem] uppercase tracking-wider">

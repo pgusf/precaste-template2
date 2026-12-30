@@ -16,7 +16,7 @@ const segProgress = (t, a, b) => clamp((t - a) / (b - a));
 const easeInOutCubic = (x) =>
   x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 
-const EDGE_COLOR = new THREE.Color('#013366');
+const EDGE_COLOR = new THREE.Color('#00317e');
 const METAL_EDGE_MUTED = new THREE.Color('#8FA1B5');
 
 class PartBuilder {
@@ -499,7 +499,7 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
           transparent: true,
         }),
         pipe: new THREE.MeshStandardMaterial({
-          color: '#1E4C86',
+          color: '#1A4B9C',
           roughness: 0.34,
           side: THREE.DoubleSide,
           transparent: true,
@@ -756,36 +756,36 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
     <section
       id="engineering-drawings"
       aria-label="Interactive 3D Precast Engineering Drawings"
-      className="w-full font-sans bg-white border-y border-[#013366]/10 scroll-mt-16 overflow-hidden"
+      className="w-full font-sans bg-white border-y border-[#00317e]/10 scroll-mt-16 overflow-hidden"
     >
-      <div className="max-w-[90rem] mx-auto grid grid-cols-1 md:grid-cols-12 items-stretch md:h-[80vh] md:min-h-[30rem] md:max-h-[42rem]">
+      <div className="max-w-[90rem] mx-auto grid grid-cols-1 md:grid-cols-12 items-stretch md:h-[26rem] md:min-h-[24.5rem] md:max-h-[27.5rem]">
         {/* LEFT PANEL: Clean White Overview + Structure Tabs */}
-        <div className="md:col-span-5 bg-white px-5 sm:px-8 md:pl-[5.5rem] md:pr-10 py-10 md:py-12 flex flex-col justify-center space-y-5">
-          <div className="font-sans text-[0.6875rem] font-medium uppercase tracking-[0.2em] text-[#C90B17]">
+        <div className="md:col-span-5 bg-white px-5 sm:px-8 md:pl-[5.5rem] md:pr-10 py-5 md:py-6 flex flex-col justify-center space-y-3">
+          <div className="font-sans text-[0.6875rem] font-medium uppercase tracking-[0.2em] text-[#006EF1]">
             Dedicated Drawing Desk
           </div>
 
-          <h2 className="font-sans text-[2.25rem] sm:text-[2.75rem] md:text-[3.1rem] font-semibold tracking-[-0.025em] leading-[1.08] text-[#013366]">
+          <h2 className="font-sans text-[2rem] sm:text-[2.4rem] md:text-[2.65rem] font-semibold tracking-[-0.025em] leading-[1.06] text-[#00317e]">
             Precast Engineering
             <br />
-            <span className="text-[#C90B17]">Drawings</span>
+            <span className="text-[#006EF1]">Drawings</span>
           </h2>
 
-          <p className="font-sans text-[0.9375rem] font-normal text-[#4E6178] leading-[1.6] max-w-[26rem]">
+          <p className="font-sans text-[0.875rem] font-normal text-[#4E6178] leading-[1.5] max-w-[26rem]">
             Choose a structure to watch it assemble in 3D. Pause at any stage to check a part or review the corresponding CAD sheet.
           </p>
 
           {/* Clean dot-separated metadata */}
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-xs sm:text-[0.8125rem] font-semibold text-[#013366]">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-xs sm:text-[0.8125rem] font-semibold text-[#00317e]">
             <span>4 structures</span>
-            <span className="text-[#013366]/30">·</span>
+            <span className="text-[#00317e]/30">·</span>
             <span>16 3D parts</span>
-            <span className="text-[#013366]/30">·</span>
+            <span className="text-[#00317e]/30">·</span>
             <span>4 CAD sheets</span>
           </div>
 
           {/* 4 Structure Tabs right on the white panel */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[#013366]/10 pt-2">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1.5 border-b border-[#00317e]/10 pt-1">
             {DRAWING_STRUCTURES.map((item, idx) => {
               const active = idx === productIdx;
               return (
@@ -793,13 +793,13 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
                   key={item.id}
                   type="button"
                   onClick={() => handleSelectProduct(idx)}
-                  className={`relative pb-2.5 font-sans text-xs sm:text-[0.8125rem] font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                    active ? 'text-[#C90B17] font-semibold' : 'text-[#6B7E93] hover:text-[#013366]'
+                  className={`relative pb-2 font-sans text-xs sm:text-[0.8125rem] font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                    active ? 'text-[#006EF1] font-semibold' : 'text-[#6B7E93] hover:text-[#00317e]'
                   }`}
                 >
                   {item.tab}
                   {active && (
-                    <span className="absolute inset-x-0 -bottom-[1px] h-[0.125rem] bg-[#C90B17]" />
+                    <span className="absolute inset-x-0 -bottom-[1px] h-[0.125rem] bg-[#006EF1]" />
                   )}
                 </button>
               );
@@ -807,11 +807,11 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
           </div>
 
           {/* Clean Action Row */}
-          <div className="flex flex-wrap items-center gap-6 pt-2">
+          <div className="flex flex-wrap items-center gap-6 pt-1">
             <button
               type="button"
               onClick={() => setSheetOpen(true)}
-              className="h-[2.75rem] px-5 rounded-[0.25rem] bg-[#C90B17] hover:bg-[#9F0812] text-white font-sans text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer shadow-[0_0.375rem_1rem_rgba(201,11,23,0.18)]"
+              className="h-[2.45rem] px-5 rounded-[0.25rem] bg-[#006EF1] hover:bg-[#0054BC] text-white font-sans text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer shadow-[0_0.375rem_1rem_rgba(0,110,241,0.18)]"
             >
               <FileText className="w-4 h-4 stroke-[1.75]" />
               Open CAD sheet
@@ -825,7 +825,7 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
                   categoryLabel: 'Engineering Drawing',
                 })
               }
-              className="inline-flex items-center gap-1.5 text-[#013366] hover:text-[#C90B17] font-sans text-sm font-medium transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-[#00317e] hover:text-[#006EF1] font-sans text-sm font-medium transition-colors cursor-pointer"
             >
               Quote {product.code}
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -835,10 +835,10 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
 
         {/* RIGHT PANEL: Airy Light Ice-Blue CAD Blueprint Stage */}
         <div
-          className="md:col-span-7 flex flex-col bg-[#F1F5FA] md:border-l md:border-[#013366]/8"
+          className="md:col-span-7 flex flex-col bg-[#F1F5FA] md:border-l md:border-[#00317e]/8"
           style={{
             backgroundImage:
-              'linear-gradient(to right, rgba(1,51,102,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(1,51,102,0.045) 1px, transparent 1px)',
+              'linear-gradient(to right, rgba(0,49,126,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,49,126,0.045) 1px, transparent 1px)',
             backgroundSize: '2.5rem 2.5rem',
           }}
         >
@@ -849,7 +849,7 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             onPointerLeave={handlePointerUp}
-            className="relative flex-1 min-h-[22rem] sm:min-h-[25rem] md:min-h-0 w-full overflow-hidden select-none cursor-grab active:cursor-grabbing"
+            className="relative flex-1 min-h-[21rem] sm:min-h-[23rem] md:min-h-0 w-full overflow-hidden select-none cursor-grab active:cursor-grabbing"
           >
             {/* Quiet SKU label top-left */}
             <div className="pointer-events-none absolute top-5 left-6 z-20 font-sans text-xs font-medium text-[#4E6178] tracking-[0.06em]">
@@ -865,7 +865,7 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
                 }}
                 title="Reset 3D angle"
                 aria-label="Reset 3D rotation"
-                className="absolute top-4 right-5 z-20 w-7 h-7 rounded-[0.2rem] text-[#5B6E82] hover:text-[#013366] hover:bg-[#013366]/5 flex items-center justify-center transition-colors cursor-pointer"
+                className="absolute top-4 right-5 z-20 w-7 h-7 rounded-[0.2rem] text-[#5B6E82] hover:text-[#00317e] hover:bg-[#00317e]/5 flex items-center justify-center transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>
@@ -900,10 +900,10 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
                         isLeft ? 'flex-row-reverse text-right' : 'flex-row text-left'
                       }`}
                     >
-                      <span className="block w-2 h-2 rounded-full bg-[#C90B17] ring-2 ring-white shrink-0" />
-                      <span className="block w-12 sm:w-16 h-[1px] bg-[#013366]/35 shrink-0" />
+                      <span className="block w-2 h-2 rounded-full bg-[#006EF1] ring-2 ring-white shrink-0" />
+                      <span className="block w-12 sm:w-16 h-[1px] bg-[#00317e]/35 shrink-0" />
                       <div className={isLeft ? 'mr-2.5 leading-tight' : 'ml-2.5 leading-tight'}>
-                        <div className="font-sans text-[0.8125rem] font-semibold text-[#013366]">
+                        <div className="font-sans text-[0.8125rem] font-semibold text-[#00317e]">
                           {part.label}
                         </div>
                         <div className="font-sans text-[0.6875rem] font-normal text-[#5B6E82] mt-0.5">
@@ -921,14 +921,14 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
               ref={sheetOverlayRef}
               style={{ opacity: 0, pointerEvents: 'none' }}
               onClick={() => setSheetOpen(true)}
-              className="absolute inset-4 z-30 rounded-[0.25rem] bg-white flex items-center justify-center p-2 cursor-zoom-in transition-opacity duration-200 border border-[#013366]/10 shadow-sm"
+              className="absolute inset-4 z-30 rounded-[0.25rem] bg-white flex items-center justify-center p-2 cursor-zoom-in transition-opacity duration-200 border border-[#00317e]/10 shadow-sm"
             >
               <img
                 src={product.sheet}
                 alt={`${product.name} CAD submittal sheet ${product.code}`}
                 className="max-w-full max-h-full object-contain"
               />
-              <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-[0.2rem] bg-[#013366]/90 text-white font-sans text-[0.625rem] font-medium inline-flex items-center gap-1">
+              <span className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-[0.2rem] bg-[#00317e]/90 text-white font-sans text-[0.625rem] font-medium inline-flex items-center gap-1">
                 <Maximize2 className="w-3 h-3" />
                 Expand sheet
               </span>
@@ -936,7 +936,7 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
           </div>
 
           {/* Bottom Timeline Scrubber & Minimal Controls (exact light mockup style) */}
-          <div className="px-5 sm:px-8 pb-5 pt-2 flex items-center gap-4">
+          <div className="px-5 sm:px-8 pb-3.5 pt-2 flex items-center gap-4">
             <button
               type="button"
               onClick={() => {
@@ -944,7 +944,7 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
                 setPaused((p) => !p);
               }}
               aria-label={paused ? 'Play animation' : 'Pause animation'}
-              className="shrink-0 text-[#013366] hover:text-[#C90B17] transition-colors cursor-pointer"
+              className="shrink-0 text-[#00317e] hover:text-[#006EF1] transition-colors cursor-pointer"
             >
               {paused ? <Play className="w-4 h-4 fill-current" /> : <Pause className="w-4 h-4 fill-current" />}
             </button>
@@ -968,17 +968,17 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
                 }}
                 className="relative h-3.5 flex items-center cursor-pointer"
               >
-                <div className="w-full h-[0.125rem] bg-[#013366]/15 rounded-full overflow-hidden">
+                <div className="w-full h-[0.125rem] bg-[#00317e]/15 rounded-full overflow-hidden">
                   <div
                     ref={progressBarRef}
-                    className="h-full w-full bg-[#C90B17] origin-left"
+                    className="h-full w-full bg-[#006EF1] origin-left"
                     style={{ transform: 'scaleX(0.56)' }}
                   />
                 </div>
                 <span
                   ref={progressDotRef}
                   style={{ left: '56%' }}
-                  className="pointer-events-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#C90B17] ring-2 ring-[#F1F5FA]"
+                  className="pointer-events-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#006EF1] ring-2 ring-[#F1F5FA]"
                 />
               </div>
 
@@ -993,8 +993,8 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
                       onClick={() => jumpToMode(m)}
                       className={`font-sans text-[0.75rem] transition-colors cursor-pointer ${
                         active
-                          ? 'text-[#C90B17] font-semibold'
-                          : 'text-[#5B6E82] hover:text-[#013366] font-normal'
+                          ? 'text-[#006EF1] font-semibold'
+                          : 'text-[#5B6E82] hover:text-[#00317e] font-normal'
                       }`}
                     >
                       {m.label}
@@ -1009,7 +1009,7 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
               onClick={() => setSheetOpen(true)}
               aria-label="Open full CAD drawing sheet"
               title="Open full CAD sheet"
-              className="shrink-0 text-[#013366] hover:text-[#C90B17] transition-colors cursor-pointer"
+              className="shrink-0 text-[#00317e] hover:text-[#006EF1] transition-colors cursor-pointer"
             >
               <Maximize2 className="w-4 h-4" />
             </button>
@@ -1020,9 +1020,9 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
             {partMeta.map((part, idx) => (
               <div
                 key={`m-${part.id}`}
-                className="rounded-[0.2rem] border border-[#013366]/10 bg-white px-2.5 py-1.5"
+                className="rounded-[0.2rem] border border-[#00317e]/10 bg-white px-2.5 py-1.5"
               >
-                <div className="font-sans text-[0.625rem] font-semibold text-[#C90B17]">
+                <div className="font-sans text-[0.625rem] font-semibold text-[#006EF1]">
                   0{idx + 1} · {part.label}
                 </div>
                 <div className="font-sans text-[0.5625rem] text-[#5B6E82] truncate">
@@ -1037,16 +1037,16 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
       {/* Fullscreen CAD Drawing Lightbox */}
       {sheetOpen && (
         <div
-          className="fixed inset-0 z-[180] bg-[#001833]/85 backdrop-blur-[0.125rem] flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-[180] bg-[#00173d]/85 backdrop-blur-[0.125rem] flex items-center justify-center p-4 sm:p-8"
           onClick={() => setSheetOpen(false)}
         >
           <div
-            className="relative w-full max-w-6xl bg-white rounded-[0.375rem] border border-[#013366]/15 overflow-hidden shadow-2xl"
+            className="relative w-full max-w-6xl bg-white rounded-[0.375rem] border border-[#00317e]/15 overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-4 py-2.5 bg-[#013366] text-white">
+            <div className="flex items-center justify-between px-4 py-2.5 bg-[#00317e] text-white">
               <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase">
-                <span className="px-1.5 py-0.5 bg-[#C90B17] text-[0.625rem]">
+                <span className="px-1.5 py-0.5 bg-[#006EF1] text-[0.625rem]">
                   {product.code}
                 </span>
                 <span>{product.name} — Submittal Drawing</span>
@@ -1055,7 +1055,7 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
                 type="button"
                 onClick={() => setSheetOpen(false)}
                 aria-label="Close drawing modal"
-                className="w-7 h-7 rounded-[0.25rem] bg-white/10 hover:bg-[#C90B17] flex items-center justify-center transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-[0.25rem] bg-white/10 hover:bg-[#006EF1] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1064,7 +1064,7 @@ export default function EngineeringDrawings3D({ onOpenQuote, liteMode = false })
               <img
                 src={product.sheet}
                 alt={`${product.name} full engineering drawing sheet`}
-                className="w-full h-auto max-h-[76vh] object-contain bg-white border border-[#013366]/10"
+                className="w-full h-auto max-h-[76vh] object-contain bg-white border border-[#00317e]/10"
               />
             </div>
           </div>

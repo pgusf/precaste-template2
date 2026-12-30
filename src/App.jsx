@@ -13,6 +13,10 @@ import DeviceShowcaseSection from './components/DeviceShowcaseSection';
 import InfrastructureVaultShowcase from './components/InfrastructureVaultShowcase';
 import ServicesSection from './components/ServicesSection';
 import { ProcessWorkflow } from './components/FeaturedAndProcess';
+import MoldAnimationSection from './components/MoldAnimationSection';
+import CutawayCompareSection from './components/CutawayCompareSection';
+import ManholeProfilesSection from './components/ManholeProfilesSection';
+import JunctionSpotlightSection from './components/JunctionSpotlightSection';
 import { BulletinsSection, KpiBanner, SpecWizard } from './components/SpecsAndBulletins';
 import { ContactTerminal, FloatingDock, Footer } from './components/ContactAndFooter';
 import { BulletinModal, ProductSpecModal, QuoteModal } from './components/Modals';
@@ -39,7 +43,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#013366]">
+    <div className="min-h-screen flex flex-col bg-white text-[#00317e]">
       <PageLoader />
       <Header
         activeRegion={activeRegion}
@@ -49,7 +53,7 @@ export default function App() {
         onSelectCategory={setActiveCategory}
       />
 
-      <main className="flex-1 bg-white">
+      <main className="flex-1 bg-white flex flex-col gap-[30px]">
         <HeroSection onOpenQuote={handleOpenQuote} />
         <CategoryStripSection
           onSelectCategory={setActiveCategory}
@@ -57,10 +61,22 @@ export default function App() {
           onOpenQuote={handleOpenQuote}
         />
         <EngineeringDrawings3D onOpenQuote={handleOpenQuote} />
+        <FlipbookSection
+          onOpenQuote={handleOpenQuote}
+          onViewProduct={(p) => setActiveProduct(p)}
+        />
+        <CalendarFlipbookSection onOpenQuote={handleOpenQuote} />
         <StandardsMarquee />
         <PrecastProductsSection onViewProduct={(p) => setActiveProduct(p)} />
+        <MoldAnimationSection onOpenQuote={handleOpenQuote} />
         <ProcessWorkflow onOpenQuote={handleOpenQuote} />
-        {/*
+        <JunctionSpotlightSection onViewProduct={(p) => setActiveProduct(p)} />
+        <ManholeProfilesSection
+          onViewProduct={(p) => setActiveProduct(p)}
+          onOpenQuote={handleOpenQuote}
+        />
+        <ServicesSection onOpenQuote={handleOpenQuote} />
+        <CutawayCompareSection />
         <InfrastructureVaultShowcase onOpenQuote={handleOpenQuote} />
         <KpiBanner />
         <DeviceShowcaseSection onOpenQuote={handleOpenQuote} />
@@ -73,16 +89,9 @@ export default function App() {
             onViewProduct={(p) => setActiveProduct(p)}
           />
         </div>
-        <CalendarFlipbookSection onOpenQuote={handleOpenQuote} />
-        <FlipbookSection
-          onOpenQuote={handleOpenQuote}
-          onViewProduct={(p) => setActiveProduct(p)}
-        />
-        <ServicesSection onOpenQuote={handleOpenQuote} />
         <SpecWizard activeRegion={activeRegion} />
         <BulletinsSection onReadBulletin={(b) => setActiveBulletin(b)} />
         <ContactTerminal />
-        */}
       </main>
 
       <Footer />

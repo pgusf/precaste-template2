@@ -1,10 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
-  ArrowRight,
-  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
-  Plus,
   RotateCcw,
   Search,
   X,
@@ -13,84 +10,86 @@ import { PRODUCTS } from '../data/catalog';
 
 const REFERENCE_CATEGORIES = [
   {
-    id: 'manholes',
-    name: 'Manholes',
-    image: '/images/categories/sanitary-ring.webp',
-    targetCategory: 'manholes',
-    cropStyle: { height: '90%', width: 'auto', maxWidth: 'none', transform: 'translateX(33%)' },
-  },
-  {
     id: 'catch-basins',
     name: 'Catch Basins',
-    image: '/images/categories/catch-basin.webp',
+    image: encodeURI('/new-data/WhatsApp Image 2026-12-28 at 4.29.48 PM (2).jpeg'),
     targetCategory: 'catch-basins',
   },
   {
-    id: 'septic-tanks',
-    name: 'Septic Tanks',
-    image: '/images/categories/septic-tank.webp',
-    targetCategory: 'septic',
-    cropStyle: { height: '90%', width: 'auto', maxWidth: 'none', transform: 'translateX(35%)' },
-  },
-  {
-    id: 'grease-traps',
-    name: 'Grease Traps',
-    image: '/images/categories/septic-tank.webp',
-    targetCategory: 'septic',
-    cropStyle: { height: '90%', width: 'auto', maxWidth: 'none', transform: 'translateX(-33%)' },
-  },
-  {
-    id: 'leaching-galleys',
-    name: 'Leaching Galleys',
-    image: '/images/categories/leaching-galley.webp',
-    targetCategory: 'trench',
-    cropStyle: { height: '86%', width: 'auto', maxWidth: 'none', transform: 'translateX(-27%)' },
-  },
-  {
-    id: 'solid-rings',
-    name: 'Solid Rings',
-    image: '/images/categories/solid-ring.webp',
+    id: 'manholes',
+    name: 'Manholes',
+    image: encodeURI('/new-data/WhatsApp Image 2026-12-28 at 9.46.26 PM.jpeg'),
     targetCategory: 'manholes',
-    cropStyle: { height: '86%', width: 'auto', maxWidth: 'none', transform: 'translateX(30%)' },
   },
   {
-    id: 'distribution-boxes',
-    name: 'Distribution Boxes',
-    image: '/images/categories/distribution-box.webp',
-    targetCategory: 'vaults',
-  },
-  {
-    id: 'dry-wells',
-    name: 'Dry Wells',
-    image: '/images/categories/storm-ring.webp',
+    id: 'curb-inlets',
+    name: 'Curb Inlets',
+    image: encodeURI('/new-data/WhatsApp Image 2026-12-28 at 4.29.49 PM (1).jpeg'),
     targetCategory: 'catch-basins',
-    cropStyle: { height: '84%', width: 'auto', maxWidth: 'none', transform: 'translateX(-29%)' },
+    targetCodes: ['TX-C2', 'TX-C2-TR', 'CB-TG26', 'CB-FG28', 'CB-VCI18'],
   },
   {
-    id: 'domes',
-    name: 'Domes',
-    image: '/images/categories/high-dome.webp',
+    id: 'manhole-bases',
+    name: 'Manhole Bases',
+    image: encodeURI('/new-data/WhatsApp Image 2026-12-29 at 4.41.51 PM.jpeg'),
     targetCategory: 'manholes',
-    cropStyle: { height: '82%', width: 'auto', maxWidth: 'none', transform: 'translateX(30.5%)' },
+    targetCodes: ['MI-MHB2-R4E', 'MI-MHB1-R2D', 'OH-MH3-48'],
   },
   {
-    id: 'curb-stops',
-    name: 'Curb Stops',
-    image: '/images/categories/curb-stop.webp',
-    targetCategory: 'trench',
+    id: 'tee-manholes',
+    name: 'Tee Manholes',
+    image: encodeURI('/new-data/WhatsApp Image 2026-12-29 at 4.41.51 PM (1).jpeg'),
+    targetCategory: 'manholes',
+    targetCodes: ['OH-MH4', 'OH-MH4-TR', 'MI-MHT-R3B'],
   },
   {
-    id: 'circular-slabs',
-    name: 'Circular Slabs',
-    image: '/images/categories/precast-slab.webp',
-    targetCategory: 'vaults',
-    cropStyle: { height: '66%', width: 'auto', maxWidth: 'none', transform: 'translateX(-26.5%)' },
+    id: 'ditch-basins',
+    name: 'Ditch Basins',
+    image: encodeURI('/new-data/WhatsApp Image 2026-12-28 at 4.29.49 PM.jpeg'),
+    targetCategory: 'catch-basins',
+    targetCodes: ['OH-SDCB7', 'OH-SDCB9'],
   },
   {
-    id: 'retaining-blocks',
-    name: 'Retaining Blocks',
-    image: '/images/categories/stone-block.png',
-    targetCategory: 'vaults',
+    id: 'stacked-basins',
+    name: 'Stacked Basins',
+    image: encodeURI('/new-data/WhatsApp Image 2026-12-28 at 4.29.48 PM (1).jpeg'),
+    targetCategory: 'catch-basins',
+    targetCodes: ['OH-CB23', 'CB-EG30', 'CB-RG42'],
+  },
+  {
+    id: 'flat-slab-mh',
+    name: 'Flat Slab MH',
+    image: encodeURI('/new-data/WhatsApp Image 2026-12-28 at 10.00.16 PM.jpeg'),
+    targetCategory: 'manholes',
+    targetCodes: ['OH-MH3-FS', 'MI-MH-FS', 'OH-MH3-48'],
+  },
+  {
+    id: 'double-grates',
+    name: 'Double Grates',
+    image: encodeURI('/new-data/WhatsApp Image 2026-12-28 at 4.29.48 PM.jpeg'),
+    targetCategory: 'catch-basins',
+    targetCodes: ['OH-CB3', 'CB-HD24', 'CB-DG2'],
+  },
+  {
+    id: 'flush-grates',
+    name: 'Flush Grates',
+    image: encodeURI('/new-data/WhatsApp Image 2026-12-28 at 4.29.48 PM (3).jpeg'),
+    targetCategory: 'catch-basins',
+    targetCodes: ['OH-CB5', 'CB-FG28', 'CB-MG24'],
+  },
+  {
+    id: 'saddle-bases',
+    name: 'Saddle Bases',
+    image: encodeURI('/new-data/WhatsApp Image 2026-12-29 at 8.39.21 PM.jpeg'),
+    targetCategory: 'manholes',
+    targetCodes: ['MI-MHB1-R2D', 'MI-MHB2-R4E', 'MI-MH1-R1G'],
+  },
+  {
+    id: 'cutaway-views',
+    name: 'Cutaway Views',
+    image: encodeURI('/new-data/WhatsApp Image 2026-12-28 at 4.29.49 PM (2).jpeg'),
+    targetCategory: 'catch-basins',
+    targetCodes: ['TX-C2-TR', 'OH-MH4-TR'],
   },
 ];
 
@@ -99,9 +98,11 @@ const PAGE_SIZE = 6;
 
 const STATE_OPTIONS = [
   { id: 'ALL', label: 'All states' },
+  { id: 'OH', label: 'Ohio' },
+  { id: 'MI', label: 'Michigan' },
+  { id: 'TX', label: 'Texas' },
   { id: 'IN', label: 'Indiana' },
   { id: 'IL', label: 'Illinois' },
-  { id: 'OH', label: 'Ohio' },
 ];
 
 // Regional DOT specification coverage for filtering catalog products by state
@@ -135,19 +136,14 @@ const STATE_AVAILABILITY = {
 const ENRICHED_PRODUCTS = PRODUCTS.map((p) => ({
   ...p,
   firstLetter: p.name.trim().charAt(0).toUpperCase(),
-  states: STATE_AVAILABILITY[p.code] || ['IN', 'IL', 'OH'],
+  states: p.state ? [p.state] : STATE_AVAILABILITY[p.code] || ['IN', 'IL', 'OH'],
 }));
 
 const AVAILABLE_LETTERS = new Set(ENRICHED_PRODUCTS.map((p) => p.firstLetter));
 
-function getShortSpec(product) {
-  return `${product.code} · ${product.loadRating}`;
-}
-
 export default function CategoryStripSection({
   onSelectCategory,
   onViewProduct,
-  onOpenQuote,
 }) {
   const [catPage, setCatPage] = useState(0);
   const [lockedLetter, setLockedLetter] = useState('C');
@@ -169,7 +165,13 @@ export default function CategoryStripSection({
   const preStateMatches = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return ENRICHED_PRODUCTS.filter((p) => {
-      if (selectedCategory && p.category !== selectedCategory.targetCategory) return false;
+      if (selectedCategory) {
+        if (selectedCategory.targetCodes) {
+          if (!selectedCategory.targetCodes.includes(p.code)) return false;
+        } else if (p.category !== selectedCategory.targetCategory) {
+          return false;
+        }
+      }
       if (!selectedCategory && activeLetter !== 'ALL' && p.firstLetter !== activeLetter) return false;
       if (
         q &&
@@ -185,7 +187,7 @@ export default function CategoryStripSection({
 
   // Dynamic counts per state option
   const stateCounts = useMemo(() => {
-    const counts = { ALL: preStateMatches.length, IN: 0, IL: 0, OH: 0 };
+    const counts = { ALL: preStateMatches.length, OH: 0, MI: 0, TX: 0, IN: 0, IL: 0 };
     for (const p of preStateMatches) {
       for (const st of p.states) {
         if (counts[st] !== undefined) counts[st] += 1;
@@ -200,9 +202,8 @@ export default function CategoryStripSection({
     return preStateMatches.filter((p) => p.states.includes(selectedState));
   }, [preStateMatches, selectedState]);
 
-  const isUnfilteredAll =
-    !selectedCategory && activeLetter === 'ALL' && !searchQuery.trim() && !showAllRows;
-  const displayedProducts = isUnfilteredAll ? filteredProducts.slice(0, 6) : filteredProducts;
+  const shouldClamp = !showAllRows && filteredProducts.length > 10;
+  const displayedProducts = shouldClamp ? filteredProducts.slice(0, 10) : filteredProducts;
 
   const headingLabel = (() => {
     if (selectedCategory) return selectedCategory.name;
@@ -242,52 +243,31 @@ export default function CategoryStripSection({
     <section
       id="categories"
       aria-label="Product Categories"
-      className="w-full font-sans bg-[#F4F7FB] border-b border-[#013366]/10 py-6 sm:py-8 scroll-mt-16"
+      className="w-full font-sans bg-[#F4F7FB] border-y border-[#00317e]/10 py-4 sm:py-5 scroll-mt-16"
     >
       <div className="max-w-[90rem] mx-auto px-5 sm:px-8 md:px-[5.5rem]">
-        {/* Header Row */}
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-          <div>
-            <h2 className="font-sans text-[2rem] sm:text-[2.25rem] font-bold tracking-[-0.03em] leading-[1.08] text-[#013366]">
-              Product <span className="text-[#C90B17]">Categories</span>
-            </h2>
-            <p className="mt-1.5 font-sans text-[0.875rem] font-normal text-[#4E6178]">
-              Hover over a letter to preview products, or click to keep your selection.
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => onOpenQuote?.(null)}
-            className="w-fit inline-flex items-center gap-2 h-10 px-5 rounded-[0.2rem] bg-[#C90B17] hover:bg-[#9F0812] text-white font-sans text-[0.8125rem] font-semibold transition-colors cursor-pointer shrink-0"
-          >
-            <span>Request a quote</span>
-            <ArrowUpRight className="w-4 h-4 stroke-[1.8]" />
-          </button>
-        </div>
-
-        {/* Main Split: Left A–Z + State Sidebar | Right Categories + Matching Products */}
-        <div className="mt-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
-          {/* LEFT PANEL: Browse by letter (navy) + Filter by state (white) */}
-          <aside className="md:col-span-4 rounded-[0.3rem] border border-[#013366]/10 overflow-hidden bg-white flex flex-col">
-            {/* Dark navy A–Z picker */}
-            <div className="bg-[#01264D] text-white p-5">
+        {/* Main Split: Left Stacked Filter Cards | Right Categories + Compact 5-Column Product Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-start">
+          {/* LEFT SIDEBAR: Separate rounded dark navy A–Z card + white state filter card */}
+          <aside className="md:col-span-3 flex flex-col gap-2">
+            {/* Dark navy A–Z picker with crisp white tiles */}
+            <div className="rounded-[0.5rem] bg-[#002561] text-white p-2.5 shadow-[0_0.35rem_1rem_rgba(0,37,97,0.12)]">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-[0.95rem] font-bold tracking-[-0.01em] text-white">
+                <h3 className="text-[0.875rem] font-bold tracking-[-0.01em] text-white">
                   Browse by letter
                 </h3>
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-white/75 hover:text-white transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[0.7rem] font-medium text-white/80 hover:text-white transition-colors cursor-pointer"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
+                  <RotateCcw className="w-3 h-3" />
                   <span>Reset</span>
                 </button>
               </div>
 
               <div
-                className="mt-4 grid grid-cols-7 gap-1.5"
+                className="mt-1.5 grid grid-cols-7 gap-1"
                 onMouseLeave={() => setHoverLetter(null)}
               >
                 {ALPHABET.map((letter) => {
@@ -303,12 +283,12 @@ export default function CategoryStripSection({
                         if (hasItems) setHoverLetter(letter);
                       }}
                       onClick={() => handleLetterClick(letter)}
-                      className={`h-9 rounded-[0.2rem] border text-xs font-semibold transition-all tabular-nums ${
+                      className={`h-[1.35rem] rounded-[0.2rem] text-[0.68rem] font-bold transition-all tabular-nums ${
                         isActive
-                          ? 'bg-[#C90B17] border-[#C90B17] text-white shadow-[0_0.2rem_0.65rem_rgba(201,11,23,0.35)] cursor-pointer'
+                          ? 'bg-[#006EF1] text-white shadow-[0_0.15rem_0.5rem_rgba(0,110,241,0.4)] cursor-pointer'
                           : hasItems
-                          ? 'bg-white/[0.04] border-white/25 text-white hover:bg-white/[0.14] hover:border-white/50 cursor-pointer'
-                          : 'bg-transparent border-white/10 text-white/28 cursor-default'
+                          ? 'bg-white text-[#002561] hover:bg-[#F0F6FF] hover:text-[#006EF1] cursor-pointer'
+                          : 'bg-white/40 text-[#002561]/55 cursor-default'
                       }`}
                     >
                       {letter}
@@ -321,10 +301,10 @@ export default function CategoryStripSection({
                   aria-pressed={!selectedCategory && activeLetter === 'ALL'}
                   onMouseEnter={() => setHoverLetter('ALL')}
                   onClick={() => handleLetterClick('ALL')}
-                  className={`col-span-2 h-9 rounded-[0.2rem] border text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`col-span-2 h-[1.35rem] rounded-[0.2rem] text-[0.68rem] font-bold transition-colors cursor-pointer ${
                     !selectedCategory && activeLetter === 'ALL'
-                      ? 'bg-[#C90B17] border-[#C90B17] text-white'
-                      : 'bg-white/[0.04] border-white/25 text-white hover:bg-white/[0.14] hover:border-white/50'
+                      ? 'bg-[#006EF1] text-white'
+                      : 'bg-white text-[#002561] hover:bg-[#F0F6FF] hover:text-[#006EF1]'
                   }`}
                 >
                   All
@@ -332,11 +312,11 @@ export default function CategoryStripSection({
               </div>
             </div>
 
-            {/* White State / Region Filter */}
-            <div className="bg-white p-5 flex-1">
-              <h3 className="text-[0.875rem] font-bold text-[#013366]">Filter by state</h3>
+            {/* Separate White State Filter Card */}
+            <div className="rounded-[0.5rem] border border-[#00317e]/10 bg-white p-2.5">
+              <h3 className="text-[0.85rem] font-bold text-[#00317e]">Filter by state</h3>
 
-              <div className="mt-3 divide-y divide-[#013366]/8">
+              <div className="mt-1 divide-y divide-[#00317e]/8">
                 {STATE_OPTIONS.map((st) => {
                   const isActive = selectedState === st.id;
                   const count = stateCounts[st.id] ?? 0;
@@ -346,23 +326,23 @@ export default function CategoryStripSection({
                       type="button"
                       aria-pressed={isActive}
                       onClick={() => setSelectedState(st.id)}
-                      className="w-full py-2.5 flex items-center justify-between gap-3 text-left group cursor-pointer"
+                      className="w-full py-1 flex items-center justify-between gap-3 text-left group cursor-pointer"
                     >
                       <span className="inline-flex items-center gap-2.5">
                         <span
                           className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
                             isActive
-                              ? 'border-[#C90B17]'
-                              : 'border-[#013366]/30 group-hover:border-[#013366]/60'
+                              ? 'border-[#006EF1]'
+                              : 'border-[#00317e]/30 group-hover:border-[#00317e]/60'
                           }`}
                         >
-                          {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#C90B17]" />}
+                          {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#006EF1]" />}
                         </span>
                         <span
-                          className={`text-[0.84rem] transition-colors ${
+                          className={`text-[0.8125rem] transition-colors ${
                             isActive
-                              ? 'font-semibold text-[#013366]'
-                              : 'font-normal text-[#4E6178] group-hover:text-[#013366]'
+                              ? 'font-semibold text-[#00317e]'
+                              : 'font-normal text-[#4E6178] group-hover:text-[#00317e]'
                           }`}
                         >
                           {st.label}
@@ -372,7 +352,7 @@ export default function CategoryStripSection({
                       <span
                         className={`text-xs tabular-nums ${
                           isActive
-                            ? 'font-bold text-[#C90B17]'
+                            ? 'font-bold text-[#006EF1]'
                             : 'font-medium text-[#6B7E93]'
                         }`}
                       >
@@ -385,12 +365,12 @@ export default function CategoryStripSection({
             </div>
           </aside>
 
-          {/* RIGHT WORKSPACE: Browse categories strip + Filtered product cards */}
-          <div className="md:col-span-8 flex flex-col gap-5 min-w-0">
+          {/* RIGHT WORKSPACE: Browse categories strip + Compact 5-column product cards */}
+          <div className="md:col-span-9 flex flex-col gap-2 min-w-0">
             {/* Top Category Strip Card */}
-            <div className="rounded-[0.3rem] border border-[#013366]/10 bg-white px-5 py-4">
-              <div className="flex items-center justify-between gap-3 mb-3">
-                <h3 className="text-[0.95rem] font-bold tracking-[-0.01em] text-[#013366]">
+            <div className="rounded-[0.5rem] border border-[#00317e]/10 bg-white px-4 py-2">
+              <div className="flex items-center justify-between gap-3 mb-1">
+                <h3 className="text-[0.875rem] font-bold tracking-[-0.01em] text-[#00317e]">
                   Browse categories
                 </h3>
 
@@ -403,7 +383,7 @@ export default function CategoryStripSection({
                     disabled={catPage === 0}
                     onClick={() => setCatPage((p) => Math.max(0, p - 1))}
                     aria-label="Previous categories"
-                    className="w-7 h-7 rounded-[0.2rem] border border-[#013366]/15 bg-white hover:border-[#013366]/40 disabled:opacity-35 text-[#013366] flex items-center justify-center transition-colors cursor-pointer disabled:cursor-not-allowed"
+                    className="w-7 h-7 rounded-[0.2rem] border border-[#00317e]/15 bg-white hover:border-[#00317e]/40 disabled:opacity-35 text-[#00317e] flex items-center justify-center transition-colors cursor-pointer disabled:cursor-not-allowed"
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
                   </button>
@@ -412,7 +392,7 @@ export default function CategoryStripSection({
                     disabled={catPage >= maxCatPage}
                     onClick={() => setCatPage((p) => Math.min(maxCatPage, p + 1))}
                     aria-label="Next categories"
-                    className="w-7 h-7 rounded-[0.2rem] border border-[#013366]/15 bg-white hover:border-[#013366]/40 disabled:opacity-35 text-[#013366] flex items-center justify-center transition-colors cursor-pointer disabled:cursor-not-allowed"
+                    className="w-7 h-7 rounded-[0.2rem] border border-[#00317e]/15 bg-white hover:border-[#00317e]/40 disabled:opacity-35 text-[#00317e] flex items-center justify-center transition-colors cursor-pointer disabled:cursor-not-allowed"
                   >
                     <ChevronRight className="w-3.5 h-3.5" />
                   </button>
@@ -430,33 +410,32 @@ export default function CategoryStripSection({
                       key={item.id}
                       type="button"
                       onClick={() => handleCategoryClick(item)}
-                      className={`group relative flex flex-col items-center text-center px-2 py-1.5 cursor-pointer focus:outline-none ${
-                        showDivider ? 'md:border-r md:border-[#013366]/10' : ''
+                      className={`group relative flex flex-col items-center text-center px-2 py-0.5 cursor-pointer focus:outline-none ${
+                        showDivider ? 'md:border-r md:border-[#00317e]/10' : ''
                       }`}
                     >
-                      <div className="w-[4.25rem] h-[4.25rem] overflow-hidden flex items-center justify-center">
+                      <div className="w-[3.75rem] h-[2.85rem] p-0.5 overflow-hidden flex items-center justify-center">
                         <img
                           src={item.image}
                           alt={item.name}
                           loading="eager"
                           decoding="async"
-                          style={item.cropStyle}
-                          className={`transition-transform duration-300 group-hover:scale-105 ${
-                            item.cropStyle ? 'shrink-0' : 'w-full h-full object-contain'
+                          className={`max-w-full max-h-full object-contain pe-render-clean transition-transform duration-300 group-hover:scale-105 ${
+                            item.id === 'curb-inlets' ? 'scale-[1.18]' : ''
                           }`}
                         />
                       </div>
                       <span
-                        className={`mt-2 text-[0.75rem] leading-tight transition-colors ${
+                        className={`mt-1 text-[0.7rem] leading-tight transition-colors ${
                           isSelected
-                            ? 'font-bold text-[#C90B17]'
-                            : 'font-semibold text-[#013366] group-hover:text-[#C90B17]'
+                            ? 'font-bold text-[#006EF1]'
+                            : 'font-semibold text-[#00317e] group-hover:text-[#006EF1]'
                         }`}
                       >
                         {item.name}
                       </span>
                       {isSelected && (
-                        <span className="mt-1 h-[2px] w-7 bg-[#C90B17] rounded-full" />
+                        <span className="mt-1 h-[2px] w-7 bg-[#006EF1] rounded-full" />
                       )}
                     </button>
                   );
@@ -467,14 +446,14 @@ export default function CategoryStripSection({
             {/* Filtered Products Header + Name Filter + Live Count */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
-                <h3 className="text-[1.1rem] font-bold tracking-[-0.02em] text-[#013366] truncate">
+                <h3 className="text-[1.1rem] font-bold tracking-[-0.02em] text-[#00317e] truncate">
                   {headingLabel}
                 </h3>
                 {selectedCategory && (
                   <button
                     type="button"
                     onClick={() => setSelectedCategory(null)}
-                    className="inline-flex items-center gap-1 text-[0.6875rem] font-medium text-[#C90B17] hover:underline cursor-pointer shrink-0"
+                    className="inline-flex items-center gap-1 text-[0.6875rem] font-medium text-[#006EF1] hover:underline cursor-pointer shrink-0"
                   >
                     <X className="w-3 h-3" />
                     Clear
@@ -497,14 +476,14 @@ export default function CategoryStripSection({
                     }}
                     placeholder="Filter by name..."
                     aria-label="Filter products by name"
-                    className="h-8 w-40 sm:w-44 pl-8 pr-7 rounded-[0.2rem] border border-[#013366]/14 bg-white text-xs text-[#013366] placeholder:text-[#7E8FA2] focus:outline-none focus:border-[#013366] transition-colors"
+                    className="h-8 w-40 sm:w-44 pl-8 pr-7 rounded-[0.2rem] border border-[#00317e]/14 bg-white text-xs text-[#00317e] placeholder:text-[#7E8FA2] focus:outline-none focus:border-[#00317e] transition-colors"
                   />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={() => setSearchQuery('')}
                       aria-label="Clear name filter"
-                      className="absolute right-2 top-1/2 -translate-y-1/2 text-[#6B7E93] hover:text-[#013366] cursor-pointer"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-[#6B7E93] hover:text-[#00317e] cursor-pointer"
                     >
                       <X className="w-3 h-3" />
                     </button>
@@ -517,10 +496,10 @@ export default function CategoryStripSection({
               </div>
             </div>
 
-            {/* 3-Column Horizontal Product Cards */}
+            {/* Compact 5-Column Vertical Product Cards */}
             {displayedProducts.length === 0 ? (
-              <div className="flex-1 rounded-[0.3rem] border border-[#013366]/10 bg-white p-8 flex flex-col items-center justify-center text-center">
-                <p className="text-sm font-medium text-[#013366]">
+              <div className="rounded-[0.5rem] border border-[#00317e]/10 bg-white p-8 flex flex-col items-center justify-center text-center">
+                <p className="text-sm font-medium text-[#00317e]">
                   No products match this filter combination.
                 </p>
                 <p className="text-xs text-[#5B6E82] mt-1">
@@ -529,76 +508,44 @@ export default function CategoryStripSection({
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="mt-4 h-8 px-4 rounded-[0.2rem] bg-[#01264D] hover:bg-[#C90B17] text-white text-xs font-medium transition-colors cursor-pointer"
+                  className="mt-4 h-8 px-4 rounded-[0.2rem] bg-[#002561] hover:bg-[#006EF1] text-white text-xs font-medium transition-colors cursor-pointer"
                 >
                   Reset filters
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
                 {displayedProducts.map((product) => (
-                  <article
+                  <button
                     key={product.id}
-                    className="group rounded-[0.3rem] border border-[#013366]/10 hover:border-[#C90B17]/35 bg-white p-3.5 flex items-center gap-3 transition-all hover:shadow-[0_0.375rem_1.25rem_rgba(1,51,102,0.08)]"
+                    type="button"
+                    onClick={() => onViewProduct?.(product)}
+                    title={`${product.name} (${product.code}) — Click for specs & quote`}
+                    className="group h-full rounded-[0.45rem] border border-[#00317e]/10 hover:border-[#006EF1]/45 bg-white px-2 py-1.5 flex flex-col items-center justify-between text-center transition-all hover:shadow-[0_0.3rem_1rem_rgba(0,49,126,0.08)] hover:-translate-y-0.5 cursor-pointer"
                   >
-                    <button
-                      type="button"
-                      onClick={() => onViewProduct?.(product)}
-                      className="w-[4.25rem] h-[4.25rem] shrink-0 flex items-center justify-center bg-white cursor-pointer"
-                      aria-label={`Preview ${product.name}`}
-                    >
+                    <div className="w-full h-[3.9rem] flex items-center justify-center p-0.5">
                       <img
                         src={product.image}
                         alt={product.name}
-                        className="max-w-full max-h-full object-contain pe-render-clean transition-transform duration-300 group-hover:scale-105"
+                        className="max-w-[3.75rem] max-h-[3.25rem] w-auto h-auto object-contain pe-render-clean transition-transform duration-300 group-hover:scale-105"
                       />
-                    </button>
-
-                    <div className="min-w-0 flex-1 flex flex-col justify-between">
-                      <div>
-                        <button
-                          type="button"
-                          onClick={() => onViewProduct?.(product)}
-                          className="text-left text-[0.8125rem] font-bold text-[#013366] group-hover:text-[#C90B17] leading-[1.25] line-clamp-2 transition-colors cursor-pointer"
-                        >
-                          {product.name}
-                        </button>
-                        <div className="mt-0.5 text-[0.6875rem] text-[#5B6E82] truncate">
-                          {getShortSpec(product)}
-                        </div>
-                      </div>
-
-                      <div className="mt-2.5 flex items-center gap-3 text-[0.72rem] font-semibold">
-                        <button
-                          type="button"
-                          onClick={() => onViewProduct?.(product)}
-                          className="inline-flex items-center gap-1 text-[#013366] hover:text-[#C90B17] transition-colors cursor-pointer"
-                        >
-                          <span>Preview</span>
-                          <ArrowRight className="w-3 h-3" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => onOpenQuote?.(product)}
-                          className="inline-flex items-center gap-0.5 text-[#C90B17] hover:text-[#9F0812] transition-colors cursor-pointer"
-                        >
-                          <Plus className="w-3 h-3 stroke-[2.5]" />
-                          <span>Quote</span>
-                        </button>
-                      </div>
                     </div>
-                  </article>
+
+                    <span className="mt-1 min-h-[1.55rem] flex items-start justify-center text-[0.66rem] font-bold leading-[1.18] text-[#00317e] group-hover:text-[#006EF1] line-clamp-2 transition-colors">
+                      {product.name}
+                    </span>
+                  </button>
                 ))}
               </div>
             )}
 
-            {/* Expand toggle when viewing unfiltered All */}
-            {!selectedCategory && activeLetter === 'ALL' && !searchQuery.trim() && filteredProducts.length > 6 && (
-              <div className="flex justify-center pt-1">
+            {/* Expand toggle when more than 10 products match */}
+            {filteredProducts.length > 10 && (
+              <div className="flex justify-center pt-0.5">
                 <button
                   type="button"
                   onClick={() => setShowAllRows((v) => !v)}
-                  className="h-8 px-4 rounded-[0.2rem] border border-[#013366]/18 bg-white hover:border-[#013366] text-xs font-semibold text-[#013366] transition-colors cursor-pointer"
+                  className="h-7 px-3.5 rounded-[0.2rem] border border-[#00317e]/18 bg-white hover:border-[#00317e] text-[0.72rem] font-semibold text-[#00317e] transition-colors cursor-pointer"
                 >
                   {showAllRows ? 'Show fewer products' : `Show all ${filteredProducts.length} products`}
                 </button>

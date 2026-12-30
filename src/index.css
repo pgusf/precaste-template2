@@ -2,24 +2,24 @@
 
 /*
  * PRECAST ENGINEERS™ — STRICT LOGO BRAND PALETTE
- * Exact dominant colors sampled from the logo:
- *   Logo Navy Blue: #013366
- *   Logo Crimson Red: #C90B17
- * Derived tints & shades come strictly from #013366, #C90B17, and #FFFFFF.
+ * Exact dominant colors sampled from public/logo/peg_logo (4).png:
+ *   Logo Deep Royal Navy: #00317E
+ *   Logo Electric Blue: #006EF1
+ * Derived tints & shades come strictly from #00317E, #006EF1, and #FFFFFF.
  */
 @theme {
-  --color-pe-blue: #013366;
-  --color-pe-blue-dark: #002247;
-  --color-pe-blue-deep: #001833;
-  --color-pe-blue-mid: #0b437d;
+  --color-pe-blue: #00317e;
+  --color-pe-blue-dark: #002054;
+  --color-pe-blue-deep: #00173d;
+  --color-pe-blue-mid: #0a3f96;
   --color-pe-blue-ice: #f4f8fc;
   --color-pe-blue-mist: #e6edf5;
   --color-pe-blue-line: #d4e0ec;
 
-  --color-pe-red: #c90b17;
-  --color-pe-red-dark: #9f0812;
-  --color-pe-red-tint: #fcedee;
-  --color-pe-red-line: #ebb8bb;
+  --color-pe-red: #006ef1;
+  --color-pe-red-dark: #0054bc;
+  --color-pe-red-tint: #ebf3ff;
+  --color-pe-red-line: #b3d2fa;
 
   --font-display: "Inter", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
@@ -35,7 +35,7 @@
     font-size: 16px;
     font-family: var(--font-sans);
     background-color: #ffffff;
-    color: #013366;
+    color: #00317e;
     overflow-x: clip;
   }
 
@@ -50,7 +50,7 @@
   body {
     font-family: var(--font-sans);
     background-color: #ffffff;
-    color: #013366;
+    color: #00317e;
     overflow-x: clip;
   }
 
@@ -84,7 +84,7 @@
 
 /* Clean modern brand surfaces (subtle radial spotlight on dark — zero heavy grid lines) */
 .pe-grid-dark {
-  background-color: #013366;
+  background-color: #00317e;
   background-image: radial-gradient(
     ellipse 65% 55% at 72% 28%,
     rgba(255, 255, 255, 0.065) 0%,
@@ -94,12 +94,12 @@
 
 /* Architectural square CAD grid & precast blueprint background for hero (ultra-thin 1px hairlines) */
 .pe-hero-blueprint {
-  background-color: #013366;
+  background-color: #00317e;
   background-image:
     /* Ambient spotlights: subtle cool glow behind 3D stage + whisper of crimson accent at top-left */
     radial-gradient(ellipse 46% 62% at 74% 48%, rgba(255, 255, 255, 0.095) 0%, transparent 72%),
-    radial-gradient(ellipse 38% 48% at 14% 26%, rgba(201, 11, 23, 0.14) 0%, transparent 70%),
-    radial-gradient(ellipse 55% 45% at 50% 105%, rgba(0, 24, 51, 0.55) 0%, transparent 70%),
+    radial-gradient(ellipse 38% 48% at 14% 26%, rgba(0, 110, 241, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 45% at 50% 105%, rgba(0, 23, 61, 0.55) 0%, transparent 70%),
     /* Major structural square boxes (every 9rem = 4 minor squares) */
     linear-gradient(to right, rgba(255, 255, 255, 0.072) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.072) 1px, transparent 1px),
@@ -183,7 +183,7 @@
 }
 
 .pe-grid-red {
-  background-color: #c90b17;
+  background-color: #006ef1;
   background-image: radial-gradient(
     ellipse 60% 90% at 50% 0%,
     rgba(255, 255, 255, 0.09) 0%,
@@ -198,9 +198,9 @@
   gap: 0.4rem;
   padding: 0.25rem 0.625rem;
   background-color: #f0f4f8;
-  color: #c90b17;
-  border: 1px solid rgba(1, 51, 102, 0.08);
-  border-left: 1px solid #c90b17;
+  color: #006ef1;
+  border: 1px solid rgba(0, 49, 126, 0.08);
+  border-left: 1px solid #006ef1;
   border-radius: 0.25rem;
   font-family: var(--font-mono);
   font-size: 0.625rem;
@@ -217,7 +217,7 @@
   background-color: rgba(255, 255, 255, 0.09);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  border-left: 1px solid #c90b17;
+  border-left: 1px solid #006ef1;
   border-radius: 0.25rem;
   font-family: var(--font-mono);
   font-size: 0.625rem;
@@ -239,8 +239,8 @@
 
 .pe-book-cover-shadow {
   box-shadow:
-    0 0.875rem 2.5rem rgba(0, 24, 51, 0.36),
-    0 0.125rem 0.375rem rgba(0, 24, 51, 0.18);
+    0 0.875rem 2.5rem rgba(0, 23, 61, 0.36),
+    0 0.125rem 0.375rem rgba(0, 23, 61, 0.18);
 }
 
 /* Physical center-hinge 3D turning leaf */
@@ -296,28 +296,28 @@
 @keyframes peLeafFlipNext {
   0% {
     transform: rotateY(0deg);
-    box-shadow: -0.5rem 0 1.75rem rgba(0, 24, 51, 0.16);
+    box-shadow: -0.5rem 0 1.75rem rgba(0, 23, 61, 0.16);
   }
   45% {
-    box-shadow: -1.75rem 0 3.25rem rgba(0, 24, 51, 0.36);
+    box-shadow: -1.75rem 0 3.25rem rgba(0, 23, 61, 0.36);
   }
   100% {
     transform: rotateY(-180deg);
-    box-shadow: 0.375rem 0 1.125rem rgba(0, 24, 51, 0.12);
+    box-shadow: 0.375rem 0 1.125rem rgba(0, 23, 61, 0.12);
   }
 }
 
 @keyframes peLeafFlipPrev {
   0% {
     transform: rotateY(0deg);
-    box-shadow: 0.5rem 0 1.75rem rgba(0, 24, 51, 0.16);
+    box-shadow: 0.5rem 0 1.75rem rgba(0, 23, 61, 0.16);
   }
   45% {
-    box-shadow: 1.75rem 0 3.25rem rgba(0, 24, 51, 0.36);
+    box-shadow: 1.75rem 0 3.25rem rgba(0, 23, 61, 0.36);
   }
   100% {
     transform: rotateY(180deg);
-    box-shadow: -0.375rem 0 1.125rem rgba(0, 24, 51, 0.12);
+    box-shadow: -0.375rem 0 1.125rem rgba(0, 23, 61, 0.12);
   }
 }
 
@@ -354,8 +354,8 @@
   right: 0;
   width: 0;
   height: 0;
-  background: linear-gradient(135deg, #ffffff 48%, #dce5ef 50%, #013366 100%);
-  box-shadow: -0.1875rem -0.1875rem 0.625rem rgba(0, 24, 51, 0.22);
+  background: linear-gradient(135deg, #ffffff 48%, #dce5ef 50%, #00317e 100%);
+  box-shadow: -0.1875rem -0.1875rem 0.625rem rgba(0, 23, 61, 0.22);
   transition: width 0.22s ease, height 0.22s ease;
   pointer-events: none;
   z-index: 25;
@@ -375,8 +375,8 @@
   left: 0;
   width: 0;
   height: 0;
-  background: linear-gradient(225deg, #ffffff 48%, #dce5ef 50%, #013366 100%);
-  box-shadow: 0.1875rem -0.1875rem 0.625rem rgba(0, 24, 51, 0.22);
+  background: linear-gradient(225deg, #ffffff 48%, #dce5ef 50%, #00317e 100%);
+  box-shadow: 0.1875rem -0.1875rem 0.625rem rgba(0, 23, 61, 0.22);
   transition: width 0.22s ease, height 0.22s ease;
   pointer-events: none;
   z-index: 25;
@@ -514,113 +514,144 @@
   perspective: 112.5rem;
 }
 
-.pe-cal-hanger {
-  width: 5.5rem;
-  height: 1.125rem;
-  border-top: 0.1875rem solid #9bb0c6;
-  border-left: 0.1875rem solid #9bb0c6;
-  border-right: 0.1875rem solid #9bb0c6;
-  border-top-left-radius: 2.75rem;
-  border-top-right-radius: 2.75rem;
-  position: relative;
+.pe-cal-stage {
+  perspective: 95rem;
 }
 
-.pe-cal-hanger::after {
+.pe-cal-stack {
+  box-shadow:
+    0 0.85rem 1.85rem -0.6rem rgba(1, 24, 51, 0.28),
+    0 0.2rem 0.45rem rgba(1, 24, 51, 0.14);
+}
+
+.pe-cal-front-sheet::after {
   content: "";
+  pointer-events: none;
   position: absolute;
-  top: -0.3125rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0.625rem;
-  height: 0.625rem;
-  border-radius: 9999px;
-  background: #c90b17;
-  box-shadow: 0 0 0 0.125rem #ffffff;
+  inset: auto 0 0 0;
+  height: 2.25rem;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(1, 24, 51, 0.045) 100%
+  );
+  transition: opacity 0.28s ease, height 0.28s ease;
 }
 
-.pe-cal-rings {
-  height: 1.375rem;
-  background-color: #013366;
-  background-image: repeating-linear-gradient(
-    to right,
-    transparent 0,
-    transparent 0.95rem,
-    #dce5ef 0.95rem,
-    #dce5ef 1.15rem,
-    #94a8be 1.15rem,
-    #94a8be 1.28rem,
-    transparent 1.28rem,
-    transparent 2.15rem
+.pe-cal-stage:hover .pe-cal-front-sheet::after {
+  height: 3.25rem;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(1, 24, 51, 0.085) 100%
   );
-  background-position: center bottom;
-  background-repeat: repeat-x;
-  border-top-left-radius: 0.25rem;
-  border-top-right-radius: 0.25rem;
-  position: relative;
 }
 
-.pe-cal-rings::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0.1875rem;
-  height: 0.375rem;
-  background-image: repeating-linear-gradient(
-    to right,
-    transparent 0,
-    transparent 0.85rem,
-    #001833 0.85rem,
-    #001833 1.38rem,
-    transparent 1.38rem,
-    transparent 2.15rem
-  );
-  opacity: 0.7;
+.pe-cal-shadow-sweep {
+  animation: peCalCastShadow 0.62s cubic-bezier(0.32, 0.04, 0.22, 1) forwards;
+}
+
+@keyframes peCalCastShadow {
+  0% {
+    opacity: 0.42;
+    transform: translateY(0%);
+  }
+  55% {
+    opacity: 0.2;
+    transform: translateY(-28%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
 }
 
 @keyframes peCalFlipUpNext {
   0% {
-    transform: rotateX(0deg);
-    opacity: 1;
-    box-shadow: 0 0.75rem 2rem rgba(0, 24, 51, 0.24);
+    transform: perspective(90rem) rotateX(0deg) translateZ(0.05rem);
+    filter: brightness(1);
+    box-shadow: 0 0.4rem 1.25rem rgba(0, 23, 61, 0.2);
   }
-  55% {
-    opacity: 0.92;
-    box-shadow: 0 1.5rem 3rem rgba(0, 24, 51, 0.36);
+  42% {
+    transform: perspective(90rem) rotateX(56deg) scaleX(1.015) translateZ(0.35rem);
+    filter: brightness(0.92);
+    box-shadow: 0 1.75rem 3rem rgba(0, 23, 61, 0.34);
   }
   100% {
-    transform: rotateX(102deg);
+    transform: perspective(90rem) rotateX(118deg) scaleX(0.98) translateZ(0);
     opacity: 0;
-    box-shadow: 0 0 0 rgba(0, 24, 51, 0);
+    filter: brightness(0.8);
+    box-shadow: 0 0 0 rgba(0, 23, 61, 0);
   }
 }
 
 @keyframes peCalFlipDownPrev {
   0% {
-    transform: rotateX(102deg);
+    transform: perspective(90rem) rotateX(118deg) scaleX(0.98);
     opacity: 0;
+    filter: brightness(0.82);
   }
-  45% {
-    opacity: 0.94;
-    box-shadow: 0 1.5rem 3rem rgba(0, 24, 51, 0.32);
+  55% {
+    transform: perspective(90rem) rotateX(34deg) scaleX(1.01);
+    opacity: 0.96;
+    filter: brightness(0.94);
+    box-shadow: 0 1.5rem 2.75rem rgba(0, 23, 61, 0.28);
   }
   100% {
-    transform: rotateX(0deg);
+    transform: perspective(90rem) rotateX(0deg) scaleX(1);
     opacity: 1;
-    box-shadow: 0 0.5rem 1.5rem rgba(0, 24, 51, 0.18);
+    filter: brightness(1);
+    box-shadow: 0 0.35rem 1rem rgba(0, 23, 61, 0.14);
   }
 }
 
 .pe-cal-leaf-next {
   transform-origin: top center;
   backface-visibility: hidden;
-  animation: peCalFlipUpNext 0.56s cubic-bezier(0.32, 0.04, 0.22, 1) forwards;
+  border-bottom-left-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+  animation: peCalFlipUpNext 0.62s cubic-bezier(0.32, 0.04, 0.22, 1) forwards;
 }
 
 .pe-cal-leaf-prev {
   transform-origin: top center;
   backface-visibility: hidden;
-  animation: peCalFlipDownPrev 0.56s cubic-bezier(0.22, 0.65, 0.32, 1) forwards;
+  border-bottom-left-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+  animation: peCalFlipDownPrev 0.6s cubic-bezier(0.22, 0.65, 0.32, 1) forwards;
+}
+
+/* Slim crimson scrubber slider for light editorial flipbook */
+.pe-flip-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 0.125rem;
+  border-radius: 9999px;
+  outline: none;
+}
+.pe-flip-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  background: #006ef1;
+  border: 0.125rem solid #ffffff;
+  box-shadow: 0 0.0625rem 0.25rem rgba(0, 37, 97, 0.28);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.pe-flip-range::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+.pe-flip-range::-moz-range-thumb {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  background: #006ef1;
+  border: 0.125rem solid #ffffff;
+  box-shadow: 0 0.0625rem 0.25rem rgba(0, 37, 97, 0.28);
+  cursor: pointer;
 }
 
 /* Subtle custom scrollbar strictly in logo blue */
@@ -632,8 +663,8 @@
   background: #f4f8fc;
 }
 ::-webkit-scrollbar-thumb {
-  background: #013366;
+  background: #00317e;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #c90b17;
+  background: #006ef1;
 }
